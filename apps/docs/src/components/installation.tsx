@@ -13,7 +13,8 @@ interface InstallationProps {
   name: string
   vibeDeps?: string
   npmDeps?: string
-  children: React.ReactNode
+  liveCode?: string
+  children?: React.ReactNode
 }
 
 function getTextFromChildren(children: React.ReactNode): string {
@@ -37,6 +38,7 @@ export function Installation({
   name,
   vibeDeps,
   npmDeps,
+  liveCode,
   children,
 }: InstallationProps) {
   const { resolvedTheme } = useTheme()
@@ -121,7 +123,9 @@ export function Installation({
 
   const currentCommand = commands[pkgManager]
   const currentNpmCommand = npmInstallCommands[pkgManager]
-  const rawCode = getTextFromChildren(children).trim()
+  const rawCode = (
+    liveCode !== undefined ? liveCode : getTextFromChildren(children)
+  ).trim()
   const activeCode = lang === 'js' ? stripTypeScript(rawCode) : rawCode
 
   const copyToClipboard = (text: string, isNpm: boolean = false) => {

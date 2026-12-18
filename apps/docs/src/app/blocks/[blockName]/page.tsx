@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { BlockDetailView } from './block-detail-view'
 import { BLOCKS_METADATA, VALID_BLOCK_SLUGS } from './blocks-data'
+import { getRegistryBlockFiles } from '../../../lib/registry-source'
 
 interface PageProps {
   params: Promise<{
@@ -89,6 +90,7 @@ export default async function BlockDetailPage({ params }: PageProps) {
   }
 
   const block = BLOCKS_METADATA[blockName]
+  const liveBlockCode = getRegistryBlockFiles(blockName)
   const canonicalUrl = `https://vibe-ui-kit.vercel.app/blocks/${blockName}`
   const imageUrl = `https://vibe-ui-kit.vercel.app/images/blocks/${blockName}.png`
 
@@ -148,7 +150,7 @@ export default async function BlockDetailPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
       />
-      <BlockDetailView blockName={blockName} />
+      <BlockDetailView blockName={blockName} code={liveBlockCode} />
     </>
   )
 }

@@ -6,6 +6,7 @@ import { REGISTRY_URL } from '../utils/constants.js'
 import { transpileToJs } from '../utils/transpile.js'
 import { installDependencies } from '../utils/pm.js'
 import { validateSafePath, validateRegistryPayload } from '../utils/fs.js'
+import { applyComponentCss } from '../utils/css.js'
 
 export function registerAddCommand(program: Command): void {
   program
@@ -16,6 +17,7 @@ export function registerAddCommand(program: Command): void {
     .option('-o, --overwrite', 'Overwrite existing component files', false)
     .option('-f, --force', 'Force overwrite of existing files (alias for --overwrite)', false)
     .option('-a, --all', 'Install all available components and blocks', false)
+    .option('-d, --dry-run', 'Preview changes without writing files or installing dependencies', false)
     .action(async (components, options) => {
       try {
         // 1. Fetch index registry
@@ -207,23 +209,33 @@ export function registerAddCommand(program: Command): void {
               css: cssPathInput,
             },
           }
-          try {
-            fs.writeJsonSync(configPath, configData, { spaces: 2 })
+          if (!options.dryRun) {
+            try {
+              fs.writeJsonSync(configPath, configData, { spaces: 2 })
+              console.log(
+                `ℹ Auto-detected configuration (using ${language}, components at ${componentPathInput}). Saved config to components.json.`,
+              )
+            } catch {
+              // ignore
+            }
+          } else {
             console.log(
-              `ℹ Auto-detected configuration (using ${language}, components at ${componentPathInput}). Saved config to components.json.`,
+              `[dry-run] Would save auto-detected components.json (${language}, ${componentPathInput})`,
             )
-          } catch {
-            // ignore
           }
         }
 
         const componentPath = validateSafePath(baseDir, componentPathInput)
         const utilsPath = validateSafePath(baseDir, utilsPathInput)
+        const cssPath = validateSafePath(baseDir, cssPathInput)
         const overwrite = Boolean(options.overwrite || options.force)
+        const dryRun = Boolean(options.dryRun)
 
-        // Ensure directory structures exist
-        await fs.ensureDir(componentPath)
-        await fs.ensureDir(path.dirname(utilsPath))
+        if (!dryRun) {
+          // Ensure directory structures exist
+          await fs.ensureDir(componentPath)
+          await fs.ensureDir(path.dirname(utilsPath))
+        }
 
         let hasInstalledUtils = false
         const allDependencies = new Set<string>()
@@ -279,8 +291,14 @@ export function registerAddCommand(program: Command): void {
                   utilsContent = transpileToJs(utilsContent, false)
                 }
 
-                await fs.writeFile(utilsPath, utilsContent)
-                console.log(`✓ Created utilities helper at ${utilsPathInput}`)
+                if (dryRun) {
+                  console.log(
+                    `[dry-run] Would write utilities helper at ${utilsPathInput}`,
+                  )
+                } else {
+                  await fs.writeFile(utilsPath, utilsContent)
+                  console.log(`✓ Created utilities helper at ${utilsPathInput}`)
+                }
               }
             } else {
               console.log(
@@ -306,7 +324,12 @@ export function registerAddCommand(program: Command): void {
 
             const fileExists = fs.existsSync(targetFilePath)
             if (fileExists && !overwrite) {
-              if (!options.yes) {
+              if (dryRun) {
+                console.log(
+                  `[dry-run] Would skip existing ${path.join(componentPathInput, fileName)}`,
+                )
+                continue
+              } else if (!options.yes) {
                 const confirm = await prompts({
                   type: 'confirm',
                   name: 'overwrite',
@@ -369,11 +392,32 @@ export function registerAddCommand(program: Command): void {
               return relPath
             })
 
-            await fs.ensureDir(path.dirname(targetFilePath))
-            await fs.writeFile(targetFilePath, content)
-            console.log(
-              `✓ Created component file at ${path.join(componentPathInput, fileName)}`,
-            )
+            if (dryRun) {
+              console.log(
+                `[dry-run] Would ${fileExists ? 'overwrite' : 'create'} ${path.join(componentPathInput, fileName)}`,
+              )
+            } else {
+              await fs.ensureDir(path.dirname(targetFilePath))
+              await fs.writeFile(targetFilePath, content)
+              console.log(
+                `✓ Created component file at ${path.join(componentPathInput, fileName)}`,
+              )
+            }
+          }
+
+          // Inject component CSS variables and keyframes into project stylesheet
+          const cssResult = await applyComponentCss(
+            cssPath,
+            componentData,
+            dryRun,
+          )
+          if (cssResult.addedVars.length > 0 || cssResult.addedRules.length > 0) {
+            const prefix = dryRun ? '[dry-run] Would update' : '✓ Updated'
+            const details = [
+              ...cssResult.addedVars,
+              ...cssResult.addedRules,
+            ].join(', ')
+            console.log(`${prefix} stylesheet (${cssPathInput}): ${details}`)
           }
 
           // Accumulate dependencies
@@ -386,11 +430,13 @@ export function registerAddCommand(program: Command): void {
 
         if (allDependencies.size > 0) {
           const deps = Array.from(allDependencies)
-          await installDependencies(deps, options)
+          await installDependencies(deps, { ...options, dryRun })
         }
 
         console.log(
-          `\n✓ Success! Selected components added to your project successfully.`,
+          dryRun
+            ? `\n✓ Dry run complete. No files were modified.`
+            : `\n✓ Success! Selected components added to your project successfully.`,
         )
       } catch (err: any) {
         console.error('Error during component installation:', err.message)

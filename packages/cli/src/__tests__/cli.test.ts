@@ -7,6 +7,9 @@ import {
   transpileToJs,
   getPackageManager,
   filterMissingDependencies,
+  validateNpmPackageName,
+  applyComponentCss,
+  handleMcpRequest,
 } from '../index'
 
 describe('vibe-ui-kit CLI Program & Commands', () => {
@@ -178,6 +181,110 @@ describe('vibe-ui-kit CLI Program & Commands', () => {
       expect(parsed.aliases.components).toBe('@/components')
       expect(parsed.aliases.utils).toBe('@/lib/utils')
       expect(parsed.tsx).toBe(true)
+    })
+  })
+
+  describe('CLI --preset, --dry-run, safe pm, and CSS injection', () => {
+    let tempDir: string
+
+    beforeEach(async () => {
+      tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibe-css-test-'))
+    })
+
+    afterEach(async () => {
+      await fs.remove(tempDir)
+    })
+
+    it('registers --preset on init and --dry-run on add', () => {
+      const initCmd = program.commands.find((cmd) => cmd.name() === 'init')
+      const addCmd = program.commands.find((cmd) => cmd.name() === 'add')
+      expect(
+        initCmd?.options.some((opt) => opt.flags.includes('--preset')),
+      ).toBe(true)
+      expect(
+        addCmd?.options.some((opt) => opt.flags.includes('--dry-run')),
+      ).toBe(true)
+    })
+
+    it('validates npm package names strictly to prevent shell injection', () => {
+      expect(validateNpmPackageName('lucide-react')).toBe(true)
+      expect(validateNpmPackageName('@radix-ui/react-dialog')).toBe(true)
+      expect(validateNpmPackageName('tailwind-variants')).toBe(true)
+      expect(validateNpmPackageName('react && rm -rf /')).toBe(false)
+      expect(validateNpmPackageName('pkg; whoami')).toBe(false)
+      expect(validateNpmPackageName('')).toBe(false)
+    })
+
+    it('injects missing @theme vars and @keyframes into CSS and respects dryRun', async () => {
+      const cssFile = path.join(tempDir, 'globals.css')
+      await fs.writeFile(
+        cssFile,
+        '@import "tailwindcss";\n\n@theme {\n  --radius: 0.75rem;\n}\n',
+      )
+
+      const payload = {
+        name: 'border-beam',
+        files: [{ name: 'border-beam.tsx', content: 'export {}' }],
+        cssVars: {
+          theme: {
+            'animate-border-beam':
+              'border-beam var(--duration, 15s) infinite linear',
+          },
+        },
+        css: {
+          '@keyframes border-beam': {
+            '100%': { 'offset-distance': '100%' },
+          },
+        },
+      }
+
+      const dryResult = await applyComponentCss(cssFile, payload, true)
+      expect(dryResult.addedVars).toEqual(['--animate-border-beam'])
+      expect(dryResult.addedRules).toEqual(['@keyframes border-beam'])
+      const afterDry = await fs.readFile(cssFile, 'utf8')
+      expect(afterDry).not.toContain('border-beam')
+
+      const realResult = await applyComponentCss(cssFile, payload, false)
+      expect(realResult.addedVars).toEqual(['--animate-border-beam'])
+      expect(realResult.addedRules).toEqual(['@keyframes border-beam'])
+      const afterReal = await fs.readFile(cssFile, 'utf8')
+      expect(afterReal).toContain('--animate-border-beam:')
+      expect(afterReal).toContain('@keyframes border-beam')
+
+      // Idempotent on second run
+      const secondRun = await applyComponentCss(cssFile, payload, false)
+      expect(secondRun.addedVars).toEqual([])
+      expect(secondRun.addedRules).toEqual([])
+    })
+
+    it('registers mcp command and handles JSON-RPC initialize, tools/list, and get_install_command', async () => {
+      const mcpCmd = program.commands.find((cmd) => cmd.name() === 'mcp')
+      expect(mcpCmd).toBeDefined()
+
+      const initRes = await handleMcpRequest({ id: 1, method: 'initialize' })
+      expect(initRes?.result?.serverInfo?.name).toBe('vibe-ui-kit')
+
+      const listRes = await handleMcpRequest({ id: 2, method: 'tools/list' })
+      const toolNames = listRes?.result?.tools?.map((t: any) => t.name)
+      expect(toolNames).toContain('list_components')
+      expect(toolNames).toContain('get_component')
+      expect(toolNames).toContain('get_install_command')
+
+      const callRes = await handleMcpRequest({
+        id: 3,
+        method: 'tools/call',
+        params: {
+          name: 'get_install_command',
+          arguments: {
+            names: ['button', 'border-beam'],
+            packageManager: 'pnpm',
+            dryRun: true,
+          },
+        },
+      })
+      expect(callRes?.result?.content?.[0]?.text).toBe(
+        'pnpm dlx vibe-ui-kit@latest add button border-beam --dry-run',
+      )
     })
   })
 })

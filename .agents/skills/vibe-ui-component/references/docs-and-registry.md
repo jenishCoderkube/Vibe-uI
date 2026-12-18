@@ -8,13 +8,13 @@ Every new component must be wired into the registry and the `apps/docs` Next.js 
 
 1. **`packages/ui/src/index.ts`**:
    Add `export * from './components/<name>'` (and any new hooks/types if applicable).
-2. **`packages/cli/src/utils/categories.ts`**:
-   Add `<name>` to `animations`, `backgrounds`, or `blocks` inside `getComponentCategory()` if it is not a standard UI primitive (`components` is the fallback).
+2. **`packages/cli/src/utils/categories.ts` & `packages/registry/src/css-presets.ts`**:
+   Add `<name>` to `animations`, `backgrounds`, or `blocks` in both files if it is not a standard UI primitive (`components` is the fallback). Add any component-specific `--animate-*` / `@keyframes` entries to `COMPONENT_CSS_MAP` in `packages/registry/src/css-presets.ts` so `vibe-ui-kit add <name>` injects them automatically.
 3. **`packages/registry/src/index.ts` rules**:
    - Scans `packages/ui/src/components/*.tsx` automatically.
    - Detects npm deps from `from '<pkg>'` imports (ignoring `react`, `react-dom`, and relative paths).
    - Detects `registryDependencies` from `from './<comp>'` imports (excluding `./utils` and self). **Do not** import from `../` other than `../lib/utils` (or `../hooks/use-mobile` handled specially for `sidebar`), otherwise `validateRegistry()` will fail.
-   - Run `pnpm --filter @vibe-ui/registry build` to regenerate `apps/docs/public/registry/` and validate the dependency graph.
+   - Run `pnpm --filter @vibe-ui/registry build` to regenerate `apps/docs/public/registry/`, `registry.json`, `llms.txt`, and `mcp.json`, and validate the dependency graph.
 
 ---
 
@@ -56,14 +56,7 @@ export default function MyComponentDemo() {
 
 </ComponentPreview>
 
-<Installation name="my-component" npmDeps="@radix-ui/react-slot, tailwind-variants">
-
-```tsx
-// @/components/ui/my-component.tsx
-// Paste full copy-pasteable source using `@/lib/utils` for `cn`
-```
-
-</Installation>
+<Installation name="my-component" />
 
 ## Preset Variations
 
@@ -96,4 +89,4 @@ export default function MyComponentDemo() {
 </PropsTable>
 ```
 
-> **Note**: In the manual `<Installation>` code block, replace `from '../lib/utils'` with `from '@/lib/utils'` to match what `vibe-ui-kit add` writes into a user's project.
+> **Note**: `<Installation name="..." />` automatically resolves live component source code, `npmDeps`, and `vibeDeps` from `apps/docs/public/registry/components/<name>.json` via `apps/docs/src/lib/registry-source.ts` (rewriting `../lib/utils` to `@/lib/utils`), so you never need to duplicate component source code inside `.mdx` files.

@@ -14,66 +14,32 @@ import {
   Pricing01Block,
   Kanban01Block,
 } from '../../../components/vibe-blocks'
-import {
-  dashboard01Code,
-  ecommerce01Code,
-  ecommerce02Code,
-  chat01Code,
-  auth01Code,
-  cryptoGlass01Code,
-  pricing01Code,
-  kanban01Code,
-} from '../../../components/vibe-blocks-code'
 import { BLOCKS_METADATA, VALID_BLOCK_SLUGS } from './blocks-data'
 
 export { BLOCKS_METADATA, VALID_BLOCK_SLUGS }
 
-const BLOCKS_COMPONENT_MAP: Record<
-  string,
-  {
-    code: any
-    previewComponent: React.ReactNode
-  }
-> = {
-  'dashboard-01': {
-    code: dashboard01Code,
-    previewComponent: <Dashboard01Block />,
-  },
-  'ecommerce-01': {
-    code: ecommerce01Code,
-    previewComponent: <Ecommerce01Block />,
-  },
-  'ecommerce-02': {
-    code: ecommerce02Code,
-    previewComponent: <Ecommerce02Block />,
-  },
-  'chat-01': {
-    code: chat01Code,
-    previewComponent: <Chat01Block />,
-  },
-  'auth-01': {
-    code: auth01Code,
-    previewComponent: <Auth01Block />,
-  },
-  'crypto-glass-01': {
-    code: cryptoGlass01Code,
-    previewComponent: <CryptoGlass01Block />,
-  },
-  'pricing-01': {
-    code: pricing01Code,
-    previewComponent: <Pricing01Block />,
-  },
-  'kanban-01': {
-    code: kanban01Code,
-    previewComponent: <Kanban01Block />,
-  },
+const BLOCKS_PREVIEW_MAP: Record<string, React.ReactNode> = {
+  'dashboard-01': <Dashboard01Block />,
+  'ecommerce-01': <Ecommerce01Block />,
+  'ecommerce-02': <Ecommerce02Block />,
+  'chat-01': <Chat01Block />,
+  'auth-01': <Auth01Block />,
+  'crypto-glass-01': <CryptoGlass01Block />,
+  'pricing-01': <Pricing01Block />,
+  'kanban-01': <Kanban01Block />,
 }
 
-export function BlockDetailView({ blockName }: { blockName: string }) {
+export function BlockDetailView({
+  blockName,
+  code,
+}: {
+  blockName: string
+  code?: string | Record<string, string>
+}) {
   const meta = BLOCKS_METADATA[blockName]
-  const componentInfo = BLOCKS_COMPONENT_MAP[blockName]
+  const previewComponent = BLOCKS_PREVIEW_MAP[blockName]
 
-  if (!meta || !componentInfo) {
+  if (!meta || !previewComponent) {
     return null
   }
 
@@ -86,8 +52,8 @@ export function BlockDetailView({ blockName }: { blockName: string }) {
             title={meta.title}
             description={meta.description}
             urlPath={blockName}
-            code={componentInfo.code}
-            previewComponent={componentInfo.previewComponent}
+            code={code ?? ''}
+            previewComponent={previewComponent}
             vibeDeps={meta.vibeDeps}
           />
         </div>

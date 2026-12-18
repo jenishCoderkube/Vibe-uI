@@ -1,6 +1,9 @@
 [
   {
     "name": "accordion",
+    "title": "Accordion",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "accordion.tsx"
     ],
@@ -17,6 +20,9 @@
   },
   {
     "name": "alert-dialog",
+    "title": "Alert Dialog",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "alert-dialog.tsx"
     ],
@@ -33,6 +39,9 @@
   },
   {
     "name": "alert",
+    "title": "Alert",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "alert.tsx"
     ],
@@ -47,6 +56,9 @@
   },
   {
     "name": "animated-gradient-text",
+    "title": "Animated Gradient Text",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "animated-gradient-text.tsx"
     ],
@@ -61,6 +73,9 @@
   },
   {
     "name": "animated-shiny-text",
+    "title": "Animated Shiny Text",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "animated-shiny-text.tsx"
     ],
@@ -75,6 +90,9 @@
   },
   {
     "name": "aspect-ratio",
+    "title": "Aspect Ratio",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "aspect-ratio.tsx"
     ],
@@ -89,6 +107,9 @@
   },
   {
     "name": "aurora-text",
+    "title": "Aurora Text",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "aurora-text.tsx"
     ],
@@ -103,6 +124,9 @@
   },
   {
     "name": "avatar",
+    "title": "Avatar",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "avatar.tsx"
     ],
@@ -118,6 +142,9 @@
   },
   {
     "name": "badge",
+    "title": "Badge",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "badge.tsx"
     ],
@@ -133,6 +160,9 @@
   },
   {
     "name": "bento-grid",
+    "title": "Bento Grid",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "bento-grid.tsx"
     ],
@@ -149,6 +179,9 @@
   },
   {
     "name": "blur-fade",
+    "title": "Blur Fade",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "blur-fade.tsx"
     ],
@@ -164,6 +197,9 @@
   },
   {
     "name": "border-beam",
+    "title": "Border Beam",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "border-beam.tsx"
     ],
@@ -179,6 +215,9 @@
   },
   {
     "name": "breadcrumb",
+    "title": "Breadcrumb",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "breadcrumb.tsx"
     ],
@@ -195,6 +234,9 @@
   },
   {
     "name": "button-group",
+    "title": "Button Group",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "button-group.tsx"
     ],
@@ -210,6 +252,9 @@
   },
   {
     "name": "button",
+    "title": "Button",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "button.tsx"
     ],
@@ -225,6 +270,9 @@
   },
   {
     "name": "calendar",
+    "title": "Calendar",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "calendar.tsx"
     ],
@@ -242,6 +290,9 @@
   },
   {
     "name": "card",
+    "title": "Card",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "card.tsx"
     ],
@@ -257,6 +308,9 @@
   },
   {
     "name": "carousel",
+    "title": "Carousel",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "carousel.tsx"
     ],
@@ -274,6 +328,9 @@
   },
   {
     "name": "chart",
+    "title": "Chart",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "chart.tsx"
     ],
@@ -289,6 +346,9 @@
   },
   {
     "name": "checkbox",
+    "title": "Checkbox",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "checkbox.tsx"
     ],
@@ -305,6 +365,9 @@
   },
   {
     "name": "collapsible",
+    "title": "Collapsible",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "collapsible.tsx"
     ],
@@ -320,6 +383,9 @@
   },
   {
     "name": "combobox",
+    "title": "Combobox",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "combobox.tsx"
     ],
@@ -337,6 +403,9 @@
   },
   {
     "name": "comic-text",
+    "title": "Comic Text",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "comic-text.tsx"
     ],
@@ -352,6 +421,9 @@
   },
   {
     "name": "command",
+    "title": "Command",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "command.tsx"
     ],
@@ -369,6 +441,9 @@
   },
   {
     "name": "context-menu",
+    "title": "Context Menu",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "context-menu.tsx"
     ],
@@ -385,6 +460,9 @@
   },
   {
     "name": "dashboard-02",
+    "title": "Dashboard 02",
+    "type": "registry:block",
+    "category": "blocks",
     "files": [
       "dashboard-02.tsx"
     ],
@@ -406,6 +484,9 @@
   },
   {
     "name": "date-picker",
+    "title": "Date Picker",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "date-picker.tsx"
     ],
@@ -426,6 +507,9 @@
   },
   {
     "name": "dia-text-reveal",
+    "title": "Dia Text Reveal",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "dia-text-reveal.tsx"
     ],
@@ -441,6 +525,9 @@
   },
   {
     "name": "dialog",
+    "title": "Dialog",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "dialog.tsx"
     ],
@@ -457,6 +544,9 @@
   },
   {
     "name": "drawer",
+    "title": "Drawer",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "drawer.tsx"
     ],
@@ -472,6 +562,9 @@
   },
   {
     "name": "dropdown-menu",
+    "title": "Dropdown Menu",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "dropdown-menu.tsx"
     ],
@@ -488,6 +581,9 @@
   },
   {
     "name": "empty",
+    "title": "Empty",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "empty.tsx"
     ],
@@ -502,6 +598,9 @@
   },
   {
     "name": "form",
+    "title": "Form",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "form.tsx"
     ],
@@ -519,6 +618,9 @@
   },
   {
     "name": "hover-card",
+    "title": "Hover Card",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "hover-card.tsx"
     ],
@@ -534,6 +636,9 @@
   },
   {
     "name": "hyper-text",
+    "title": "Hyper Text",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "hyper-text.tsx"
     ],
@@ -549,6 +654,9 @@
   },
   {
     "name": "infinite-scroll",
+    "title": "Infinite Scroll",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "infinite-scroll.tsx"
     ],
@@ -564,6 +672,9 @@
   },
   {
     "name": "input-otp",
+    "title": "Input Otp",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "input-otp.tsx"
     ],
@@ -579,6 +690,9 @@
   },
   {
     "name": "input",
+    "title": "Input",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "input.tsx"
     ],
@@ -593,6 +707,9 @@
   },
   {
     "name": "item",
+    "title": "Item",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "item.tsx"
     ],
@@ -608,6 +725,9 @@
   },
   {
     "name": "kbd",
+    "title": "Kbd",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "kbd.tsx"
     ],
@@ -623,6 +743,9 @@
   },
   {
     "name": "kinetic-text",
+    "title": "Kinetic Text",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "kinetic-text.tsx"
     ],
@@ -637,6 +760,9 @@
   },
   {
     "name": "label",
+    "title": "Label",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "label.tsx"
     ],
@@ -652,6 +778,9 @@
   },
   {
     "name": "layout-shell",
+    "title": "Layout Shell",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "layout-shell.tsx"
     ],
@@ -667,6 +796,9 @@
   },
   {
     "name": "light-tunnel",
+    "title": "Light Tunnel",
+    "type": "registry:ui",
+    "category": "backgrounds",
     "files": [
       "light-tunnel.tsx"
     ],
@@ -682,6 +814,9 @@
   },
   {
     "name": "lightfall",
+    "title": "Lightfall",
+    "type": "registry:ui",
+    "category": "backgrounds",
     "files": [
       "lightfall.tsx"
     ],
@@ -697,6 +832,9 @@
   },
   {
     "name": "line-shadow-text",
+    "title": "Line Shadow Text",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "line-shadow-text.tsx"
     ],
@@ -712,6 +850,9 @@
   },
   {
     "name": "marker",
+    "title": "Marker",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "marker.tsx"
     ],
@@ -727,6 +868,9 @@
   },
   {
     "name": "marquee",
+    "title": "Marquee",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "marquee.tsx"
     ],
@@ -741,6 +885,9 @@
   },
   {
     "name": "menubar",
+    "title": "Menubar",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "menubar.tsx"
     ],
@@ -757,6 +904,9 @@
   },
   {
     "name": "message-scroller",
+    "title": "Message Scroller",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "message-scroller.tsx"
     ],
@@ -773,6 +923,9 @@
   },
   {
     "name": "message",
+    "title": "Message",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "message.tsx"
     ],
@@ -787,6 +940,9 @@
   },
   {
     "name": "morphing-text",
+    "title": "Morphing Text",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "morphing-text.tsx"
     ],
@@ -801,6 +957,9 @@
   },
   {
     "name": "multi-select",
+    "title": "Multi Select",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "multi-select.tsx"
     ],
@@ -816,6 +975,9 @@
   },
   {
     "name": "number-ticker",
+    "title": "Number Ticker",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "number-ticker.tsx"
     ],
@@ -831,6 +993,9 @@
   },
   {
     "name": "pagination",
+    "title": "Pagination",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "pagination.tsx"
     ],
@@ -847,6 +1012,9 @@
   },
   {
     "name": "popover",
+    "title": "Popover",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "popover.tsx"
     ],
@@ -862,6 +1030,9 @@
   },
   {
     "name": "progress",
+    "title": "Progress",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "progress.tsx"
     ],
@@ -877,6 +1048,9 @@
   },
   {
     "name": "radio-group",
+    "title": "Radio Group",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "radio-group.tsx"
     ],
@@ -892,6 +1066,9 @@
   },
   {
     "name": "scanner",
+    "title": "Scanner",
+    "type": "registry:ui",
+    "category": "backgrounds",
     "files": [
       "scanner.tsx"
     ],
@@ -907,6 +1084,9 @@
   },
   {
     "name": "scroll-area",
+    "title": "Scroll Area",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "scroll-area.tsx"
     ],
@@ -922,6 +1102,9 @@
   },
   {
     "name": "scroll-based-velocity",
+    "title": "Scroll Based Velocity",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "scroll-based-velocity.tsx"
     ],
@@ -937,6 +1120,9 @@
   },
   {
     "name": "select",
+    "title": "Select",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "select.tsx"
     ],
@@ -953,6 +1139,9 @@
   },
   {
     "name": "separator",
+    "title": "Separator",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "separator.tsx"
     ],
@@ -968,6 +1157,9 @@
   },
   {
     "name": "sheet",
+    "title": "Sheet",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "sheet.tsx"
     ],
@@ -984,6 +1176,9 @@
   },
   {
     "name": "sidebar",
+    "title": "Sidebar",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "sidebar.tsx",
       "hooks/use-mobile.ts"
@@ -1007,6 +1202,9 @@
   },
   {
     "name": "skeleton",
+    "title": "Skeleton",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "skeleton.tsx"
     ],
@@ -1021,6 +1219,9 @@
   },
   {
     "name": "sliced-waves",
+    "title": "Sliced Waves",
+    "type": "registry:ui",
+    "category": "backgrounds",
     "files": [
       "sliced-waves.tsx"
     ],
@@ -1036,6 +1237,9 @@
   },
   {
     "name": "slider",
+    "title": "Slider",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "slider.tsx"
     ],
@@ -1051,6 +1255,9 @@
   },
   {
     "name": "sparkles-text",
+    "title": "Sparkles Text",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "sparkles-text.tsx"
     ],
@@ -1066,6 +1273,9 @@
   },
   {
     "name": "spinner",
+    "title": "Spinner",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "spinner.tsx"
     ],
@@ -1080,6 +1290,9 @@
   },
   {
     "name": "spinning-text",
+    "title": "Spinning Text",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "spinning-text.tsx"
     ],
@@ -1095,6 +1308,9 @@
   },
   {
     "name": "spotlight-card",
+    "title": "Spotlight Card",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "spotlight-card.tsx"
     ],
@@ -1110,6 +1326,9 @@
   },
   {
     "name": "switch",
+    "title": "Switch",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "switch.tsx"
     ],
@@ -1125,6 +1344,9 @@
   },
   {
     "name": "table",
+    "title": "Table",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "table.tsx"
     ],
@@ -1139,6 +1361,9 @@
   },
   {
     "name": "tabs",
+    "title": "Tabs",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "tabs.tsx"
     ],
@@ -1153,6 +1378,9 @@
   },
   {
     "name": "text-3d-flip",
+    "title": "Text 3d Flip",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "text-3d-flip.tsx"
     ],
@@ -1168,6 +1396,9 @@
   },
   {
     "name": "text-animate",
+    "title": "Text Animate",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "text-animate.tsx"
     ],
@@ -1183,6 +1414,9 @@
   },
   {
     "name": "text-glitch",
+    "title": "Text Glitch",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "text-glitch.tsx"
     ],
@@ -1197,6 +1431,9 @@
   },
   {
     "name": "text-reveal",
+    "title": "Text Reveal",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "text-reveal.tsx"
     ],
@@ -1212,6 +1449,9 @@
   },
   {
     "name": "textarea",
+    "title": "Textarea",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "textarea.tsx"
     ],
@@ -1226,6 +1466,9 @@
   },
   {
     "name": "theme-switcher",
+    "title": "Theme Switcher",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "theme-switcher.tsx"
     ],
@@ -1242,6 +1485,9 @@
   },
   {
     "name": "toast",
+    "title": "Toast",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "toast.tsx"
     ],
@@ -1258,6 +1504,9 @@
   },
   {
     "name": "toggle",
+    "title": "Toggle",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "toggle.tsx"
     ],
@@ -1273,6 +1522,9 @@
   },
   {
     "name": "tooltip",
+    "title": "Tooltip",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "tooltip.tsx"
     ],
@@ -1288,6 +1540,9 @@
   },
   {
     "name": "typing-animation",
+    "title": "Typing Animation",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "typing-animation.tsx"
     ],
@@ -1303,6 +1558,9 @@
   },
   {
     "name": "uploader",
+    "title": "Uploader",
+    "type": "registry:ui",
+    "category": "components",
     "files": [
       "uploader.tsx"
     ],
@@ -1320,6 +1578,9 @@
   },
   {
     "name": "video-text",
+    "title": "Video Text",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "video-text.tsx"
     ],
@@ -1334,6 +1595,9 @@
   },
   {
     "name": "web-threads",
+    "title": "Web Threads",
+    "type": "registry:ui",
+    "category": "backgrounds",
     "files": [
       "web-threads.tsx"
     ],
@@ -1349,6 +1613,9 @@
   },
   {
     "name": "word-rotate",
+    "title": "Word Rotate",
+    "type": "registry:ui",
+    "category": "animations",
     "files": [
       "word-rotate.tsx"
     ],
@@ -1364,6 +1631,9 @@
   },
   {
     "name": "auth-01",
+    "title": "Auth 01",
+    "type": "registry:block",
+    "category": "blocks",
     "files": [
       "auth-01/components/forgot-password-form.tsx",
       "auth-01/components/login-form.tsx",
@@ -1392,6 +1662,9 @@
   },
   {
     "name": "chat-01",
+    "title": "Chat 01",
+    "type": "registry:block",
+    "category": "blocks",
     "files": [
       "chat-01/components/chat-composer.tsx",
       "chat-01/components/chat-message-item.tsx",
@@ -1422,6 +1695,9 @@
   },
   {
     "name": "crypto-glass-01",
+    "title": "Crypto Glass 01",
+    "type": "registry:block",
+    "category": "blocks",
     "files": [
       "crypto-glass-01/AssetsRatesView.tsx",
       "crypto-glass-01/DashboardView.tsx",
@@ -1451,6 +1727,9 @@
   },
   {
     "name": "dashboard-01",
+    "title": "Dashboard 01",
+    "type": "registry:block",
+    "category": "blocks",
     "files": [
       "dashboard-01/components/app-sidebar.tsx",
       "dashboard-01/components/chart-analytics.tsx",
@@ -1490,6 +1769,9 @@
   },
   {
     "name": "ecommerce-01",
+    "title": "Ecommerce 01",
+    "type": "registry:block",
+    "category": "blocks",
     "files": [
       "ecommerce-01/components/ecommerce-footer.tsx",
       "ecommerce-01/components/ecommerce-hero.tsx",
@@ -1519,6 +1801,9 @@
   },
   {
     "name": "ecommerce-02",
+    "title": "Ecommerce 02",
+    "type": "registry:block",
+    "category": "blocks",
     "files": [
       "ecommerce-02/components/product-gallery.tsx",
       "ecommerce-02/components/product-info.tsx",
@@ -1548,6 +1833,9 @@
   },
   {
     "name": "kanban-01",
+    "title": "Kanban 01",
+    "type": "registry:block",
+    "category": "blocks",
     "files": [
       "kanban-01/page.tsx"
     ],
@@ -1580,6 +1868,9 @@
   },
   {
     "name": "pricing-01",
+    "title": "Pricing 01",
+    "type": "registry:block",
+    "category": "blocks",
     "files": [
       "pricing-01/page.tsx"
     ],

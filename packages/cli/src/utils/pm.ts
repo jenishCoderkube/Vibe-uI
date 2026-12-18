@@ -1,6 +1,13 @@
 import fs from 'fs-extra'
 import path from 'path'
-import { execSync } from 'child_process'
+import { spawnSync } from 'child_process'
+
+const VALID_NPM_PKG_RE =
+  /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*(?:@[a-z0-9-._^~>=<*]+)?$/i
+
+export function validateNpmPackageName(pkg: string): boolean {
+  return typeof pkg === 'string' && VALID_NPM_PKG_RE.test(pkg.trim())
+}
 
 export function getPackageManager(): string {
   const userAgent = process.env.npm_config_user_agent || ''
@@ -43,31 +50,44 @@ export function filterMissingDependencies(
 
 export async function installDependencies(
   dependencies: string[],
-  _options?: { yes?: boolean },
+  _options?: { yes?: boolean; dryRun?: boolean },
 ) {
   const missingDeps = filterMissingDependencies(dependencies)
   if (missingDeps.length === 0) {
     return
   }
 
+  const invalidDeps = missingDeps.filter((dep) => !validateNpmPackageName(dep))
+  if (invalidDeps.length > 0) {
+    throw new Error(
+      `Refusing to install invalid dependency name(s): ${invalidDeps.join(', ')}`,
+    )
+  }
+
   const pm = getPackageManager()
-  const installCmd =
-    pm === 'npm'
-      ? `npm install ${missingDeps.join(' ')}`
-      : pm === 'yarn'
-        ? `yarn add ${missingDeps.join(' ')}`
-        : pm === 'pnpm'
-          ? `pnpm add ${missingDeps.join(' ')}`
-          : `bun add ${missingDeps.join(' ')}`
+  const subcommand = pm === 'npm' ? 'install' : 'add'
+  const args = [subcommand, ...missingDeps]
+  const displayCmd = `${pm} ${args.join(' ')}`
+
+  if (_options?.dryRun) {
+    console.log(`[dry-run] Would install dependencies: ${displayCmd}`)
+    return
+  }
 
   console.log(
     `\nInstalling required dependencies (${missingDeps.join(', ')})...`,
   )
-  try {
-    execSync(installCmd, { stdio: 'ignore' })
-    console.log('✓ Successfully installed dependencies.\n')
-  } catch (err: any) {
-    console.error(`\nFailed to install dependencies: ${err.message}`)
-    console.log(`Please run manually: ${installCmd}\n`)
+  const result = spawnSync(pm, args, {
+    stdio: 'ignore',
+    shell: process.platform === 'win32',
+  })
+
+  if (result.error || result.status !== 0) {
+    const msg = result.error?.message || `exit code ${result.status}`
+    console.error(`\nFailed to install dependencies: ${msg}`)
+    console.log(`Please run manually: ${displayCmd}\n`)
+    return
   }
+
+  console.log('✓ Successfully installed dependencies.\n')
 }

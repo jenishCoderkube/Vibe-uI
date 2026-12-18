@@ -653,58 +653,55 @@ export default function ChartsPage() {
             key={activeTab}
             className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3"
           >
-            {mounted
-              ? chartData[activeTab].map((chart) => (
-                  <div
-                    key={chart.title}
-                    className="group flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-card/45 backdrop-blur-sm shadow-sm transition-all duration-300 hover:border-primary/40 hover:shadow-md"
-                  >
-                    {/* Card Header */}
-                    <div className="p-4 sm:p-5 pb-0">
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <h3 className="font-bold text-sm sm:text-base text-foreground leading-tight">
-                            {chart.title}
-                          </h3>
-                          <p className="text-[11px] sm:text-xs text-muted-foreground mt-1 leading-normal">
-                            {chart.description}
-                          </p>
-                        </div>
-                        <Link
-                          href={`/docs/components/chart#${chart.anchor}`}
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:text-foreground transition-colors shrink-0"
-                          title="View Code & Docs"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
+            {chartData[activeTab].map((chart) => (
+              <div
+                key={chart.title}
+                className="group flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-card/45 backdrop-blur-sm shadow-sm transition-all duration-300 hover:border-primary/40 hover:shadow-md"
+              >
+                {/* Card Header */}
+                <div className="p-4 sm:p-5 pb-0">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h2 className="font-bold text-sm sm:text-base text-foreground leading-tight">
+                        {chart.title}
+                      </h2>
+                      <p className="text-[11px] sm:text-xs text-muted-foreground mt-1 leading-normal">
+                        {chart.description}
+                      </p>
                     </div>
-
-                    {/* Chart Display Area */}
-                    <div className="chart-preview-container flex-1 p-4 sm:p-5 flex items-center justify-center relative overflow-hidden">
-                      <div className="w-full overflow-hidden">
-                        {chart.component}
-                      </div>
-                    </div>
-
-                    {/* Card Footer Actions */}
-                    <div className="border-t border-border/60 bg-muted/10 p-3 px-4 sm:px-5 flex items-center justify-end">
-                      <Link
-                        href={`/docs/components/chart#${chart.anchor}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
-                      >
-                        <span>View Code & Docs</span>
-                        <ArrowRight className="h-3 w-3" />
-                      </Link>
-                    </div>
+                    <Link
+                      href={`/docs/components/chart#${chart.anchor}`}
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:text-foreground transition-colors shrink-0"
+                      title="View Code & Docs"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
-                ))
-              : Array.from({ length: 6 }).map((_, index) => (
-                  <div
-                    key={index}
-                    className="h-[300px] w-full rounded-xl border border-border bg-card/15 animate-pulse"
-                  />
-                ))}
+                </div>
+
+                {/* Chart Display Area */}
+                <div className="chart-preview-container flex-1 p-4 sm:p-5 flex items-center justify-center relative overflow-hidden">
+                  <div className="w-full overflow-hidden">
+                    {mounted ? (
+                      chart.component
+                    ) : (
+                      <div className="h-[220px] w-full rounded-lg bg-muted/20 animate-pulse" />
+                    )}
+                  </div>
+                </div>
+
+                {/* Card Footer Actions */}
+                <div className="border-t border-border/60 bg-muted/10 p-3 px-4 sm:px-5 flex items-center justify-end">
+                  <Link
+                    href={`/docs/components/chart#${chart.anchor}`}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                  >
+                    <span>View Code & Docs</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </main>

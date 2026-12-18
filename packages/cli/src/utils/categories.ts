@@ -24,6 +24,7 @@ export function getComponentCategory(
     'animated-shiny-text',
     'aurora-text',
     'blur-fade',
+    'border-beam',
     'comic-text',
     'dia-text-reveal',
     'hyper-text',

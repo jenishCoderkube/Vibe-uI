@@ -77,6 +77,30 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
+                    href="/blocks"
+                    className="hover:text-foreground transition-colors"
+                  >
+                    Application Blocks
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/charts"
+                    className="hover:text-foreground transition-colors"
+                  >
+                    Charts &amp; Graphs
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/studio"
+                    className="hover:text-foreground transition-colors"
+                  >
+                    Theme Studio
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/docs/introduction#cli-installation"
                     className="hover:text-foreground transition-colors"
                   >

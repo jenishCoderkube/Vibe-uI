@@ -1,7 +1,6 @@
 import React from 'react'
 import './globals.css'
 import { Providers } from './providers'
-import { Preloader } from '../components/preloader'
 import { Customizer } from '../components/customizer'
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
@@ -222,7 +221,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Preloader />
         <Providers>{children}</Providers>
         <Customizer />
       </body>

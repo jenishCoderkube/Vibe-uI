@@ -62,9 +62,10 @@ For exact preset recipes, CSS tokens, and category templates (UI primitive, Radi
 
 ### Step 2: Implement Component Source
 - Create `packages/ui/src/components/<name>.tsx` (or `apps/docs/src/components/blocks/<name>/page.tsx` for blocks).
-- If adding new `@keyframes` or `--animate-*` utilities, add them to **both**:
+- If adding new `@keyframes` or `--animate-*` utilities, add them to **all three**:
   - `packages/ui/src/styles/tokens.css`
   - `apps/docs/src/app/globals.css`
+  - `packages/registry/src/css-presets.ts` (`COMPONENT_CSS_MAP` so CLI `add` auto-injects them via `cssVars`/`css`)
 - If the component is a WebGL shader (`ogl`), separate WebGL context initialization from reactive uniform updates into two `useEffect`s, and handle `ResizeObserver`, `webglcontextlost`/`webglcontextrestored`, and `cancelAnimationFrame` cleanup.
 
 ### Step 3: Export from `packages/ui`
@@ -84,10 +85,10 @@ For exact preset recipes, CSS tokens, and category templates (UI primitive, Radi
   5. Ref forwarding (`React.createRef`) where applicable
 
 ### Step 5: Register Category & Build Registry
-- If the item belongs to `animations`, `backgrounds`, or `blocks`, add its slug to `packages/cli/src/utils/categories.ts` (`components` is the default fallback).
+- If the item belongs to `animations`, `backgrounds`, or `blocks`, add its slug to both `packages/cli/src/utils/categories.ts` and `packages/registry/src/css-presets.ts` (`components` is the default fallback).
 - Run `pnpm --filter @vibe-ui/registry build` (or `pnpm build`) so `packages/registry/src/index.ts`:
-  - Emits `apps/docs/public/registry/components/<name>.json`
-  - Updates `apps/docs/public/registry/index.json`
+  - Emits `apps/docs/public/registry/components/<name>.json` (with `type`, `title`, `cssVars`, `css`)
+  - Updates `apps/docs/public/registry/index.json`, `apps/docs/public/registry.json`, `apps/docs/public/llms.txt`, and `apps/docs/public/mcp.json`
   - Runs `validateRegistry()` to verify zero broken transitive or relative imports.
 
 ### Step 6: Wire Up Documentation (`apps/docs`)
@@ -95,7 +96,7 @@ See [Docs & Registry Wiring Guide](./references/docs-and-registry.md) for exact 
 1. **Demo component(s)**: Export `'use client'` demos in `apps/docs/src/components/new-components-demos.tsx` (or a dedicated `*-demo.tsx` file).
 2. **MDX scope**: Import and register the component + demos in `apps/docs/src/app/docs/[[...slug]]/page.tsx` (both top-level imports and `MDXRemote` `components` map).
 3. **Sidebar & Search**: Add the nav item (alphabetically within its section) to `apps/docs/src/config/docs.ts` and add an entry to `SEARCH_ITEMS` in `apps/docs/src/components/search.tsx`.
-4. **MDX Page**: Create `apps/docs/src/content/docs/<category>/<name>.mdx` with `# Title`, `<ComponentPreview>`, `<Installation name="<name>" npmDeps="...">`, preset/feature examples, and `<PropsTable>` / `<PropRow>`.
+4. **MDX Page**: Create `apps/docs/src/content/docs/<category>/<name>.mdx` with `# Title`, `<ComponentPreview>`, `<Installation name="<name>" />` (auto-loads live source & deps from registry JSON!), preset/feature examples, and `<PropsTable>` / `<PropRow>`.
 
 ---
 

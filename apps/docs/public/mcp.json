@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "vibe-ui": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "vibe-ui-kit@latest",
+        "mcp"
+      ]
+    }
+  }
+}

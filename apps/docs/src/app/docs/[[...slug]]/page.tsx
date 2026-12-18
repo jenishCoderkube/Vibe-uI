@@ -11,6 +11,7 @@ import { Header } from '../../../components/header'
 import { Sidebar } from '../../../components/sidebar'
 import { ComponentPreview } from '../../../components/component-preview'
 import { Installation } from '../../../components/installation'
+import { getRegistryComponentSource } from '../../../lib/registry-source'
 import { ComponentPlayground } from '../../../components/playground'
 import { ComponentHeader } from '../../../components/component-header'
 import { PropsTable, PropRow } from '../../../components/props-table'
@@ -2325,7 +2326,29 @@ const mdxComponents = {
   LayoutDemoAssets,
   LayoutDemoBilling,
   ComponentPreview,
-  Installation,
+  Installation: ({
+    name,
+    vibeDeps,
+    npmDeps,
+    children,
+  }: {
+    name: string
+    vibeDeps?: string
+    npmDeps?: string
+    children?: React.ReactNode
+  }) => {
+    const resolved = getRegistryComponentSource(name)
+    return (
+      <Installation
+        name={name}
+        vibeDeps={vibeDeps ?? resolved.vibeDeps}
+        npmDeps={npmDeps ?? resolved.npmDeps}
+        liveCode={resolved.code}
+      >
+        {children}
+      </Installation>
+    )
+  },
   PropsTable,
   PropRow,
   ComponentPlayground,

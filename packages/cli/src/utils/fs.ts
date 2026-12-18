@@ -2,14 +2,26 @@ import path from 'path'
 
 export interface RegistryFile {
   name: string
+  path?: string
+  type?: string
   content: string
 }
 
 export interface RegistryComponentPayload {
+  $schema?: string
   name: string
+  type?: string
+  title?: string
+  category?: string
   files: RegistryFile[]
   dependencies?: string[]
   registryDependencies?: string[]
+  cssVars?: {
+    theme?: Record<string, string>
+    light?: Record<string, string>
+    dark?: Record<string, string>
+  }
+  css?: Record<string, Record<string, Record<string, string> | string>>
   [key: string]: unknown
 }
 
@@ -99,6 +111,26 @@ export function validateRegistryPayload(
     if (
       !Array.isArray(payload.registryDependencies) ||
       !payload.registryDependencies.every((d) => typeof d === 'string')
+    ) {
+      return false
+    }
+  }
+
+  if (payload.cssVars !== undefined) {
+    if (
+      !payload.cssVars ||
+      typeof payload.cssVars !== 'object' ||
+      Array.isArray(payload.cssVars)
+    ) {
+      return false
+    }
+  }
+
+  if (payload.css !== undefined) {
+    if (
+      !payload.css ||
+      typeof payload.css !== 'object' ||
+      Array.isArray(payload.css)
     ) {
       return false
     }

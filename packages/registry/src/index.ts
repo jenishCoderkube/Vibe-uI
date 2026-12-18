@@ -1,6 +1,13 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import {
+  COMPONENT_CSS_MAP,
+  formatComponentTitle,
+  getRegistryCategory,
+  type RegistryCssRule,
+  type RegistryCssVars,
+} from './css-presets.js'
 
 // Resolve dirname for ESM compatibility
 const __filename = fileURLToPath(import.meta.url)
@@ -12,14 +19,22 @@ const OUTPUT_DIR = path.resolve(__dirname, '../../../apps/docs/public/registry')
 
 interface RegistryFile {
   name: string
+  path?: string
+  type?: 'registry:ui' | 'registry:block' | 'registry:lib' | 'registry:hook'
   content: string
 }
 
 interface RegistryEntry {
+  $schema: string
   name: string
+  type: 'registry:ui' | 'registry:block' | 'registry:lib'
+  title: string
+  category: 'components' | 'animations' | 'backgrounds' | 'blocks' | 'lib'
   dependencies: string[]
   registryDependencies: string[]
   files: RegistryFile[]
+  cssVars?: RegistryCssVars
+  css?: Record<string, RegistryCssRule>
 }
 
 function getInternalDependencies(code: string, currentName: string): string[] {
@@ -160,12 +175,18 @@ function buildRegistry() {
   if (fs.existsSync(UTILS_FILE)) {
     const utilsContent = fs.readFileSync(UTILS_FILE, 'utf8')
     const utilsEntry: RegistryEntry = {
+      $schema: 'https://ui.shadcn.com/schema/registry-item.json',
       name: 'utils',
+      type: 'registry:lib',
+      title: 'Utils',
+      category: 'lib',
       dependencies: ['clsx', 'tailwind-merge'],
       registryDependencies: [],
       files: [
         {
           name: 'utils.ts',
+          path: 'lib/utils.ts',
+          type: 'registry:lib',
           content: utilsContent,
         },
       ],
@@ -185,17 +206,28 @@ function buildRegistry() {
 
     const deps = getNpmDependencies(content)
     const regDeps = ['utils', ...getInternalDependencies(content, name)]
+    const category = getRegistryCategory(name)
+    const itemType = category === 'blocks' ? 'registry:block' : 'registry:ui'
+    const cssMeta = COMPONENT_CSS_MAP[name]
 
     const entry: RegistryEntry = {
+      $schema: 'https://ui.shadcn.com/schema/registry-item.json',
       name,
+      type: itemType,
+      title: formatComponentTitle(name),
+      category,
       dependencies: deps,
       registryDependencies: regDeps,
       files: [
         {
           name: `${name}.tsx`,
+          path: `components/ui/${name}.tsx`,
+          type: itemType,
           content,
         },
       ],
+      ...(cssMeta?.cssVars ? { cssVars: cssMeta.cssVars } : {}),
+      ...(cssMeta?.css ? { css: cssMeta.css } : {}),
     }
 
     if (name === 'sidebar') {
@@ -205,6 +237,8 @@ function buildRegistry() {
       )
       entry.files.push({
         name: 'hooks/use-mobile.ts',
+        path: 'hooks/use-mobile.ts',
+        type: 'registry:hook',
         content: hookContent,
       })
       // Adjust import path in sidebar.tsx
@@ -222,6 +256,9 @@ function buildRegistry() {
 
     registryEntries.push({
       name,
+      title: entry.title,
+      type: itemType,
+      category,
       files:
         name === 'sidebar'
           ? [`${name}.tsx`, 'hooks/use-mobile.ts']
@@ -250,7 +287,11 @@ function buildRegistry() {
     for (const name of blocks) {
       const blockPath = path.join(BLOCKS_DIR, name)
       if (fs.statSync(blockPath).isDirectory()) {
-        const files = getBlockFiles(blockPath, BLOCKS_DIR)
+        const files = getBlockFiles(blockPath, BLOCKS_DIR).map((f) => ({
+          ...f,
+          path: `blocks/${f.name}`,
+          type: 'registry:block' as const,
+        }))
         const { dependencies: deps, registryDependencies: regDeps } =
           getBlockDependencies(
             files,
@@ -259,7 +300,11 @@ function buildRegistry() {
           )
 
         const entry: RegistryEntry = {
+          $schema: 'https://ui.shadcn.com/schema/registry-item.json',
           name,
+          type: 'registry:block',
+          title: formatComponentTitle(name),
+          category: 'blocks',
           dependencies: deps,
           registryDependencies: regDeps,
           files,
@@ -273,6 +318,9 @@ function buildRegistry() {
 
         registryEntries.push({
           name,
+          title: entry.title,
+          type: 'registry:block',
+          category: 'blocks',
           files: files.map((f) => f.name),
           dependencies: deps,
           registryDependencies: regDeps,
@@ -281,14 +329,121 @@ function buildRegistry() {
     }
   }
 
-  // 4. Write index.json
+  // 4. Write index.json and shadcn-compatible registry.json manifest
   fs.writeFileSync(
     path.join(OUTPUT_DIR, 'index.json'),
     JSON.stringify(registryEntries, null, 2),
   )
-  console.log('Built registry/index.json successfully!')
+  const publicDir = path.dirname(OUTPUT_DIR)
+  fs.writeFileSync(
+    path.join(publicDir, 'registry.json'),
+    JSON.stringify(
+      {
+        $schema: 'https://ui.shadcn.com/schema/registry.json',
+        name: 'vibe-ui',
+        homepage: 'https://vibe-ui-kit.vercel.app',
+        items: registryEntries.map((item) => ({
+          name: item.name,
+          type: item.type,
+          title: item.title,
+          dependencies: item.dependencies,
+          registryDependencies: item.registryDependencies,
+          files: item.files.map((f: string) => ({
+            path:
+              item.type === 'registry:block'
+                ? `blocks/${f}`
+                : `components/ui/${f}`,
+            type: item.type,
+          })),
+        })),
+      },
+      null,
+      2,
+    ),
+  )
+  console.log('Built registry/index.json and registry.json successfully!')
 
-  // 5. Automated validation of all registry items
+  // 5. Generate llms.txt and mcp.json for AI tools
+  const baseUrl = 'https://vibe-ui-kit.vercel.app'
+  const byCategory = (cat: string) =>
+    registryEntries.filter((item) => item.category === cat)
+
+  const formatSection = (
+    heading: string,
+    items: any[],
+    urlBuilder: (name: string) => string,
+  ) =>
+    [
+      `### ${heading}`,
+      '',
+      ...items.map(
+        (item) =>
+          `- [${item.title}](${urlBuilder(item.name)}): \`npx vibe-ui-kit add ${item.name}\``,
+      ),
+      '',
+    ].join('\n')
+
+  const llmsTxt = [
+    '# Vibe UI',
+    '',
+    '> Vibe UI is a React & Next.js copy-and-paste component library built on Radix UI, Tailwind CSS (v3 & v4), tailwind-variants, Motion, and OGL WebGL shaders with built-in multi-aesthetic presets (`default`, `glass`, `glow`, `retro`, `cyberpunk`).',
+    '',
+    '## Quick CLI Reference',
+    '',
+    '- `npx vibe-ui-kit init --preset glass` — Initialize config, utils, and theme preset',
+    '- `npx vibe-ui-kit add <name> --dry-run` — Preview files, CSS keyframes, and npm packages',
+    '- `npx vibe-ui-kit list` — Browse all registry items',
+    '- `npx vibe-ui-kit mcp` — Start the stdio MCP server',
+    '',
+    '## Registry Endpoints',
+    '',
+    `- Master Index: ${baseUrl}/registry/index.json`,
+    `- Shadcn-Compatible Manifest: ${baseUrl}/registry.json`,
+    `- MCP Config: ${baseUrl}/mcp.json`,
+    '',
+    '## Components & Templates',
+    '',
+    formatSection(
+      'UI Primitives',
+      byCategory('components'),
+      (n) => `${baseUrl}/docs/components/${n}.md`,
+    ),
+    formatSection(
+      'Motion & Text Animations',
+      byCategory('animations'),
+      (n) => `${baseUrl}/docs/animations/${n}.md`,
+    ),
+    formatSection(
+      'WebGL Backgrounds',
+      byCategory('backgrounds'),
+      (n) => `${baseUrl}/docs/backgrounds/${n}.md`,
+    ),
+    formatSection(
+      'Application Blocks',
+      byCategory('blocks'),
+      (n) => `${baseUrl}/blocks/${n}`,
+    ),
+  ].join('\n')
+
+  fs.writeFileSync(path.join(publicDir, 'llms.txt'), llmsTxt)
+  fs.writeFileSync(
+    path.join(publicDir, 'mcp.json'),
+    JSON.stringify(
+      {
+        mcpServers: {
+          'vibe-ui': {
+            command: 'npx',
+            args: ['-y', 'vibe-ui-kit@latest', 'mcp'],
+          },
+        },
+      },
+      null,
+      2,
+    ),
+  )
+  console.log('Built llms.txt and mcp.json successfully!')
+
+  // 6. Automated validation of all registry items
   validateRegistry(registryEntries)
 }
 

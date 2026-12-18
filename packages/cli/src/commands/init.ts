@@ -7,12 +7,50 @@ import { transpileToJs } from '../utils/transpile.js'
 import { installDependencies } from '../utils/pm.js'
 import { validateSafePath, validateRegistryPayload } from '../utils/fs.js'
 
+const VALID_PRESETS = ['default', 'glass', 'glow', 'retro', 'cyberpunk'] as const
+type VibePreset = (typeof VALID_PRESETS)[number]
+
+const PRESET_TOKENS: Record<
+  VibePreset,
+  { radius: string; primaryLight: string; primaryDark: string }
+> = {
+  default: {
+    radius: '0.75rem',
+    primaryLight: '270 76% 53%',
+    primaryDark: '270 76% 53%',
+  },
+  glass: {
+    radius: '0.75rem',
+    primaryLight: '262 83% 58%',
+    primaryDark: '263 70% 60%',
+  },
+  glow: {
+    radius: '0.75rem',
+    primaryLight: '270 76% 53%',
+    primaryDark: '270 85% 60%',
+  },
+  retro: {
+    radius: '0rem',
+    primaryLight: '240 5.9% 10%',
+    primaryDark: '0 0% 98%',
+  },
+  cyberpunk: {
+    radius: '0rem',
+    primaryLight: '160 84% 39%',
+    primaryDark: '160 84% 45%',
+  },
+}
+
 export function registerInitCommand(program: Command): void {
   program
     .command('init')
     .description('Initialize Vibe UI theme and workspace utilities configuration')
     .option('-y, --yes', 'Skip confirmation prompts and use default paths', false)
     .option('-f, --force', 'Force overwrite of existing configuration and styles', false)
+    .option(
+      '-p, --preset <preset>',
+      'Default aesthetic preset (default, glass, glow, retro, cyberpunk)',
+    )
     .action(async (options) => {
       try {
         console.log('Initializing Vibe UI workspace configuration...')
@@ -65,9 +103,19 @@ export function registerInitCommand(program: Command): void {
         let componentPathInput = defaultComponentPath
         let utilsPathInput = defaultUtilsPath
         let cssPathInput = defaultCssPath
+        let preset: VibePreset = 'default'
+
+        if (options.preset) {
+          if (!VALID_PRESETS.includes(options.preset)) {
+            throw new Error(
+              `Invalid preset "${options.preset}". Choose one of: ${VALID_PRESETS.join(', ')}`,
+            )
+          }
+          preset = options.preset as VibePreset
+        }
 
         if (!options.yes) {
-          const answers = await prompts([
+          const promptQuestions: prompts.PromptObject[] = [
             {
               type: 'text',
               name: 'componentPath',
@@ -86,10 +134,31 @@ export function registerInitCommand(program: Command): void {
               message: 'Where is your global CSS stylesheet located?',
               initial: defaultCssPath,
             },
-          ])
+          ]
+
+          if (!options.preset) {
+            promptQuestions.push({
+              type: 'select',
+              name: 'preset',
+              message: 'Which aesthetic preset would you like as your default?',
+              choices: [
+                { title: 'Default (Clean modern)', value: 'default' },
+                { title: 'Glass (Frosted translucent)', value: 'glass' },
+                { title: 'Glow (Neon purple radiance)', value: 'glow' },
+                { title: 'Retro (Brutalist hard shadows)', value: 'retro' },
+                { title: 'Cyberpunk (Monospace matrix)', value: 'cyberpunk' },
+              ],
+              initial: 0,
+            })
+          }
+
+          const answers = await prompts(promptQuestions)
           componentPathInput = answers.componentPath || defaultComponentPath
           utilsPathInput = answers.utilsPath || defaultUtilsPath
           cssPathInput = answers.cssPath || defaultCssPath
+          if (!options.preset && answers.preset) {
+            preset = answers.preset as VibePreset
+          }
         }
 
         const componentPath = validateSafePath(baseDir, componentPathInput)
@@ -188,7 +257,7 @@ export function registerInitCommand(program: Command): void {
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
 
-  --radius: 0.75rem;
+  --radius: ${PRESET_TOKENS[preset].radius};
 }
 `
 
@@ -199,7 +268,9 @@ export function registerInitCommand(program: Command): void {
 @tailwind utilities;
 `
 
-        const commonThemeBody = `@layer base {
+        const presetTokens = PRESET_TOKENS[preset]
+        const commonThemeBody = `/* Aesthetic preset: ${preset} */
+@layer base {
   :root {
     --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
@@ -207,7 +278,7 @@ export function registerInitCommand(program: Command): void {
     --card-foreground: 240 10% 3.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
-    --primary: 270 76% 53%;
+    --primary: ${presetTokens.primaryLight};
     --primary-foreground: 0 0% 100%;
     --secondary: 240 4.8% 95.9%;
     --secondary-foreground: 240 5.9% 10%;
@@ -219,8 +290,8 @@ export function registerInitCommand(program: Command): void {
     --destructive-foreground: 0 0% 98%;
     --border: 240 5.9% 90%;
     --input: 240 5.9% 90%;
-    --ring: 270 76% 53%;
-    --radius: 0.75rem;
+    --ring: ${presetTokens.primaryLight};
+    --radius: ${presetTokens.radius};
   }
 
   .dark {
@@ -230,8 +301,8 @@ export function registerInitCommand(program: Command): void {
     --card-foreground: 0 0% 98%;
     --popover: 240 10% 3.9%;
     --popover-foreground: 0 0% 98%;
-    --primary: 270 76% 53%;
-    --primary-foreground: 0 0% 100%;
+    --primary: ${presetTokens.primaryDark};
+    --primary-foreground: ${preset === 'retro' ? '240 5.9% 10%' : '0 0% 100%'};
     --secondary: 240 3.7% 15.9%;
     --secondary-foreground: 0 0% 98%;
     --muted: 240 3.7% 15.9%;
@@ -242,7 +313,7 @@ export function registerInitCommand(program: Command): void {
     --destructive-foreground: 0 0% 98%;
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
-    --ring: 270 76% 53%;
+    --ring: ${presetTokens.primaryDark};
   }
 }
 
@@ -308,6 +379,7 @@ export function registerInitCommand(program: Command): void {
         const configPath = path.join(baseDir, 'components.json')
         const configData = {
           language,
+          preset,
           paths: {
             components: componentPathInput,
             utils: utilsPathInput,
