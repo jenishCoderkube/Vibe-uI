@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shimmer-button",
+  "type": "registry:ui",
+  "title": "Shimmer Button",
+  "category": "animations",
+  "dependencies": [
+    "tailwind-variants",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "shimmer-button.tsx",
+      "path": "components/ui/shimmer-button.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { tv, type VariantProps } from 'tailwind-variants'\nimport { cn } from '../lib/utils'\n\nconst shimmerButtonVariants = tv({\n  base: 'group relative z-0 inline-flex cursor-pointer items-center justify-center overflow-hidden [border-radius:var(--shimmer-radius)] px-6 py-2.5 text-sm font-medium whitespace-nowrap [background:var(--shimmer-bg)] transform-gpu transition-transform duration-300 ease-in-out active:translate-y-px disabled:pointer-events-none disabled:opacity-50',\n  variants: {\n    variant: {\n      default: 'border border-white/15 text-white shadow-sm',\n      glass:\n        'border border-white/30 backdrop-blur-md text-white shadow-md',\n      glow: 'border border-purple-400/50 text-white shadow-[0_0_24px_rgba(168,85,247,0.35)]',\n      retro:\n        'border-2 border-foreground text-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]',\n      cyberpunk:\n        'border border-emerald-500/80 text-emerald-400 font-mono shadow-[0_0_18px_rgba(16,185,129,0.28)]',\n    },\n  },\n  defaultVariants: {\n    variant: 'default',\n  },\n})\n\nconst PRESET_SHIMMER: Record<\n  'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk',\n  { shimmer: string; bg: string; radius: string }\n> = {\n  default: { shimmer: '#ffffff', bg: 'rgba(10, 10, 12, 1)', radius: '9999px' },\n  glass: {\n    shimmer: '#7dd3fc',\n    bg: 'rgba(15, 23, 42, 0.72)',\n    radius: '9999px',\n  },\n  glow: {\n    shimmer: '#e879f9',\n    bg: 'rgba(24, 12, 46, 0.96)',\n    radius: '9999px',\n  },\n  retro: { shimmer: '#f59e0b', bg: 'var(--background)', radius: '0px' },\n  cyberpunk: { shimmer: '#34d399', bg: '#020604', radius: '0px' },\n}\n\nexport interface ShimmerButtonProps\n  extends\n    React.ButtonHTMLAttributes<HTMLButtonElement>,\n    VariantProps<typeof shimmerButtonVariants> {\n  shimmerColor?: string\n  shimmerSize?: string\n  borderRadius?: string\n  shimmerDuration?: string\n  background?: string\n}\n\nconst ShimmerButton = React.forwardRef<HTMLButtonElement, ShimmerButtonProps>(\n  (\n    {\n      variant = 'default',\n      shimmerColor,\n      shimmerSize = '0.06em',\n      shimmerDuration = '3s',\n      borderRadius,\n      background,\n      className,\n      children,\n      style,\n      type = 'button',\n      ...props\n    },\n    ref,\n  ) => {\n    const preset = PRESET_SHIMMER[variant ?? 'default'] ?? PRESET_SHIMMER.default\n\n    return (\n      <button\n        ref={ref}\n        type={type}\n        data-slot=\"shimmer-button\"\n        data-variant={variant}\n        style={\n          {\n            '--spread': '90deg',\n            '--shimmer-color': shimmerColor ?? preset.shimmer,\n            '--shimmer-radius': borderRadius ?? preset.radius,\n            '--speed': shimmerDuration,\n            '--cut': shimmerSize,\n            '--shimmer-bg': background ?? preset.bg,\n            ...style,\n          } as React.CSSProperties\n        }\n        className={cn(shimmerButtonVariants({ variant }), className)}\n        {...props}\n      >\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none -z-30 blur-[2px] motion-reduce:hidden @container-[size] absolute inset-0 overflow-visible\"\n        >\n          <div className=\"animate-shimmer-slide absolute inset-0 aspect-square h-[100cqh] rounded-none [mask:none]\">\n            <div className=\"animate-spin-around absolute -inset-full w-auto [translate:0_0] rotate-0 [background:conic-gradient(from_calc(270deg-(var(--spread)*0.5)),transparent_0,var(--shimmer-color)_var(--spread),transparent_var(--spread))]\" />\n          </div>\n        </div>\n\n        <span className=\"relative z-10 inline-flex items-center gap-2\">\n          {children}\n        </span>\n\n        <div\n          aria-hidden=\"true\"\n          className={cn(\n            'pointer-events-none absolute inset-0 size-full [border-radius:var(--shimmer-radius)] shadow-[inset_0_-8px_10px_#ffffff1f] transform-gpu transition-all duration-300 ease-in-out group-hover:shadow-[inset_0_-6px_10px_#ffffff3f] group-active:shadow-[inset_0_-10px_10px_#ffffff3f]',\n            variant === 'retro' && 'shadow-none group-hover:shadow-none',\n          )}\n        />\n\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-[var(--cut)] -z-20 [border-radius:var(--shimmer-radius)] [background:var(--shimmer-bg)]\"\n        />\n      </button>\n    )\n  },\n)\nShimmerButton.displayName = 'ShimmerButton'\n\nexport { ShimmerButton, shimmerButtonVariants }\n"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-shimmer-slide": "shimmer-slide var(--speed, 3s) ease-in-out infinite alternate",
+      "animate-spin-around": "spin-around calc(var(--speed, 3s) * 2) infinite linear"
+    }
+  },
+  "css": {
+    "@keyframes shimmer-slide": {
+      "to": {
+        "transform": "translate(calc(100cqw - 100%), 0)"
+      }
+    },
+    "@keyframes spin-around": {
+      "0%": {
+        "transform": "translateZ(0) rotate(0)"
+      },
+      "15%, 35%": {
+        "transform": "translateZ(0) rotate(90deg)"
+      },
+      "65%, 85%": {
+        "transform": "translateZ(0) rotate(270deg)"
+      },
+      "100%": {
+        "transform": "translateZ(0) rotate(360deg)"
+      }
+    }
+  }
+}

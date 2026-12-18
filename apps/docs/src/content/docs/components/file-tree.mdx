@@ -1,0 +1,153 @@
+# File Tree
+
+Accessible expandable file and folder explorer tree supporting declarative `elements` arrays, composable `<Folder>`/`<File>` JSX, sorting, and bulk collapse/expand controls.
+
+## Preview
+
+<ComponentPreview>
+  <FileTreeBasicDemo />
+
+```tsx
+import { Tree, type TreeViewElement } from '@/components/ui/file-tree'
+
+const elements: TreeViewElement[] = [
+  {
+    id: 'src',
+    name: 'src',
+    children: [
+      { id: 'app.tsx', name: 'app.tsx' },
+      { id: 'index.ts', name: 'index.ts' },
+    ],
+  },
+]
+
+export default function FileTreeDemo() {
+  return (
+    <div className="h-64 w-64">
+      <Tree
+        initialSelectedId="app.tsx"
+        initialExpandedItems={['src']}
+        elements={elements}
+      />
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="file-tree" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <FileTreePresetsDemo />
+
+```tsx
+import { Tree, Folder, File } from '@/components/ui/file-tree'
+
+export function FileTreePresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <Tree variant="glass" initialExpandedItems={['root']}>
+        <Folder element="workspace" value="root">
+          <File value="ui.tsx"><span>components.tsx</span></File>
+        </Folder>
+      </Tree>
+      <Tree variant="glow" initialExpandedItems={['root']}>
+        <Folder element="workspace" value="root">
+          <File value="ui.tsx"><span>components.tsx</span></File>
+        </Folder>
+      </Tree>
+      <Tree variant="retro" initialExpandedItems={['root']}>
+        <Folder element="workspace" value="root">
+          <File value="ui.tsx"><span>components.tsx</span></File>
+        </Folder>
+      </Tree>
+      <Tree variant="cyberpunk" initialExpandedItems={['root']}>
+        <Folder element="workspace" value="root">
+          <File value="ui.tsx"><span>components.tsx</span></File>
+        </Folder>
+      </Tree>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <FileTreeRealWorldDemo />
+
+```tsx
+import * as React from 'react'
+import { Tree, Folder, File, CollapseButton } from '@/components/ui/file-tree'
+
+export function WorkspaceExplorer() {
+  const [activeFile, setActiveFile] = React.useState('page.tsx')
+
+  return (
+    <Tree
+      variant="glow"
+      initialSelectedId={activeFile}
+      initialExpandedItems={['src', 'app']}
+    >
+      <Folder element="src" value="src">
+        <Folder element="app" value="app">
+          <File value="page.tsx" handleSelect={setActiveFile}>
+            <span>page.tsx</span>
+          </File>
+        </Folder>
+      </Folder>
+    </Tree>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`Tree` manages selection and multi-accordion expansion state via `TreeContext` over Radix Accordion and Vibe UI `ScrollArea`, allowing either declarative nested JSON (`elements`) with automatic folder-first natural sorting or manual `<Folder>` / `<File>` composition.
+
+## Props
+
+### Tree
+
+<PropsTable>
+  <PropRow
+    prop="elements"
+    type="TreeViewElement[]"
+    description="Declarative nested array of files and folders rendered automatically."
+  />
+  <PropRow
+    prop="initialSelectedId"
+    type="string"
+    description="ID of the initially active file/folder; ancestor folders expand automatically."
+  />
+  <PropRow
+    prop="initialExpandedItems"
+    type="string[]"
+    description="Array of folder IDs expanded on initial render."
+  />
+  <PropRow
+    prop="indicator"
+    type="boolean"
+    default="true"
+    description="Renders vertical hierarchy guide lines inside expanded folders."
+  />
+  <PropRow
+    prop="sort"
+    type="'default' | 'none' | ((a, b) => number)"
+    default="'default'"
+    description="Sorting strategy applied to declarative elements (folders first by default)."
+  />
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Propagates preset container, guide line, and selection colors."
+  />
+</PropsTable>

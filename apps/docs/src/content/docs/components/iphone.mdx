@@ -1,0 +1,110 @@
+# iPhone
+
+Responsive iPhone device bezel mockup with Dynamic Island cutout supporting images, videos, custom React layouts, and aesthetic presets.
+
+## Preview
+
+<ComponentPreview>
+  <IphoneBasicDemo />
+
+```tsx
+import { Iphone } from '@/components/ui/iphone'
+
+export default function IphoneDemo() {
+  return (
+    <div className="w-56">
+      <Iphone>
+        <div className="p-4 pt-14 space-y-2">
+          <div className="text-2xl font-bold">$14,820.50</div>
+          <div className="text-xs text-emerald-500">+4.8% this week</div>
+        </div>
+      </Iphone>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="iphone" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <IphonePresetsDemo />
+
+```tsx
+import { Iphone } from '@/components/ui/iphone'
+
+export function IphonePresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <Iphone variant="glass" />
+      <Iphone variant="glow" />
+      <Iphone variant="retro" />
+      <Iphone variant="cyberpunk" />
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <IphoneRealWorldDemo />
+
+```tsx
+import * as React from 'react'
+import { Iphone } from '@/components/ui/iphone'
+import { Button } from '@/components/ui/button'
+
+export function SecurityVaultPhone() {
+  const [notify, setNotify] = React.useState(true)
+
+  return (
+    <div className="w-52">
+      <Iphone variant="glow">
+        <div className="h-full pt-16 px-4 pb-6 flex flex-col justify-between">
+          <p className="text-xs">
+            {notify ? 'Push Approvals Active' : 'Alerts Paused'}
+          </p>
+          <Button size="sm" onClick={() => setNotify((v) => !v)}>
+            {notify ? 'Pause Alerts' : 'Enable Alerts'}
+          </Button>
+        </div>
+      </Iphone>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`Iphone` calculates percentage bounds and corner radii relative to its `433x882` frame aspect ratio, pairing a `React.useId()`-scoped SVG screen mask with an overlaid Dynamic Island hardware silhouette so images, video loops, or interactive React UIs clip cleanly inside the screen.
+
+## Props
+
+### Iphone
+
+<PropsTable>
+  <PropRow
+    prop="src"
+    type="string"
+    description="Optional mobile screenshot URL displayed inside the device viewport."
+  />
+  <PropRow
+    prop="videoSrc"
+    type="string"
+    description="Optional autoplay looped video URL displayed inside the viewport."
+  />
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Styles the outer chassis, inner bezel, and shadow preset."
+  />
+</PropsTable>

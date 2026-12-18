@@ -372,6 +372,58 @@ export const COMPONENT_CSS_MAP: Record<string, ComponentCssMetadata> = {
       },
     },
   },
+  'shimmer-button': {
+    cssVars: {
+      theme: {
+        'animate-shimmer-slide':
+          'shimmer-slide var(--speed, 3s) ease-in-out infinite alternate',
+        'animate-spin-around':
+          'spin-around calc(var(--speed, 3s) * 2) infinite linear',
+      },
+    },
+    css: {
+      '@keyframes shimmer-slide': {
+        to: { transform: 'translate(calc(100cqw - 100%), 0)' },
+      },
+      '@keyframes spin-around': {
+        '0%': { transform: 'translateZ(0) rotate(0)' },
+        '15%, 35%': { transform: 'translateZ(0) rotate(90deg)' },
+        '65%, 85%': { transform: 'translateZ(0) rotate(270deg)' },
+        '100%': { transform: 'translateZ(0) rotate(360deg)' },
+      },
+    },
+  },
+  'shine-border': {
+    cssVars: {
+      theme: {
+        'animate-shine-border': 'shine-border var(--duration, 14s) infinite linear',
+      },
+    },
+    css: {
+      '@keyframes shine-border': {
+        '0%': { 'background-position': '0% 0%' },
+        '50%': { 'background-position': '100% 100%' },
+        '100%': { 'background-position': '0% 0%' },
+      },
+    },
+  },
+  meteors: {
+    cssVars: {
+      theme: {
+        'animate-meteor': 'meteor 5s linear infinite',
+      },
+    },
+    css: {
+      '@keyframes meteor': {
+        '0%': { transform: 'rotate(var(--angle)) translateX(0)', opacity: '1' },
+        '70%': { opacity: '1' },
+        '100%': {
+          transform: 'rotate(var(--angle)) translateX(-500px)',
+          opacity: '0',
+        },
+      },
+    },
+  },
 }
 
 const BACKGROUNDS = new Set([
@@ -382,6 +434,8 @@ const BACKGROUNDS = new Set([
   'lightfall',
   'dot-pattern',
   'grid-pattern',
+  'particles',
+  'meteors',
 ])
 
 const BLOCKS = new Set([
@@ -410,12 +464,15 @@ const ANIMATIONS = new Set([
   'hyper-text',
   'kinetic-text',
   'line-shadow-text',
+  'magic-card',
   'marquee',
   'message-scroller',
   'morphing-text',
   'number-ticker',
   'orbiting-circles',
   'scroll-based-velocity',
+  'shimmer-button',
+  'shine-border',
   'sparkles-text',
   'spinning-text',
   'terminal',

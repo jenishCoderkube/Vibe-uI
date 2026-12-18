@@ -1,0 +1,116 @@
+# Shimmer Button
+
+Animated CTA button with a sweeping conic perimeter shimmer and crisp inner highlight, styled for every Vibe UI preset.
+
+## Preview
+
+<ComponentPreview>
+  <ShimmerButtonBasicDemo />
+
+```tsx
+import { ShimmerButton } from '@/components/ui/shimmer-button'
+import { Sparkles } from 'lucide-react'
+
+export default function ShimmerButtonDemo() {
+  return (
+    <ShimmerButton>
+      <span>Generate Preset</span>
+      <Sparkles className="size-4" />
+    </ShimmerButton>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="shimmer-button" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <ShimmerButtonPresetsDemo />
+
+```tsx
+import { ShimmerButton } from '@/components/ui/shimmer-button'
+
+export function ShimmerButtonPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <ShimmerButton variant="glass">Glass Action</ShimmerButton>
+      <ShimmerButton variant="glow">Glow Action</ShimmerButton>
+      <ShimmerButton variant="retro">Retro Action</ShimmerButton>
+      <ShimmerButton variant="cyberpunk">Cyberpunk Action</ShimmerButton>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <ShimmerButtonRealWorldDemo />
+
+```tsx
+import * as React from 'react'
+import { ShimmerButton } from '@/components/ui/shimmer-button'
+import { Rocket } from 'lucide-react'
+
+export function DeployCallToAction() {
+  const [launched, setLaunched] = React.useState(false)
+
+  return (
+    <ShimmerButton variant="glow" onClick={() => setLaunched(true)}>
+      <Rocket className="size-4" />
+      <span>{launched ? 'Deployment Queued!' : 'Deploy to Production'}</span>
+    </ShimmerButton>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`ShimmerButton` uses scoped CSS custom properties (`--shimmer-color`, `--shimmer-radius`, `--shimmer-bg`, `--speed`, `--cut`) and CSS container-query animations (`shimmer-slide` + `spin-around`) masked behind an inset backdrop layer so the sweeping beam appears exclusively along the button perimeter while honoring `prefers-reduced-motion`.
+
+## Props
+
+### ShimmerButton
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Selects preset shimmer tint, background fill, and border radius."
+  />
+  <PropRow
+    prop="shimmerColor"
+    type="string"
+    description="Override color of the rotating conic shimmer sweep."
+  />
+  <PropRow
+    prop="shimmerSize"
+    type="string"
+    default="'0.06em'"
+    description="Inset thickness of the glowing perimeter edge."
+  />
+  <PropRow
+    prop="shimmerDuration"
+    type="string"
+    default="'3s'"
+    description="Animation cycle duration."
+  />
+  <PropRow
+    prop="borderRadius"
+    type="string"
+    description="Override border radius passed to --shimmer-radius."
+  />
+  <PropRow
+    prop="background"
+    type="string"
+    description="Override inner background color passed to --shimmer-bg."
+  />
+</PropsTable>

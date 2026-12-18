@@ -1,0 +1,129 @@
+# Magic Card
+
+Interactive spotlight card container that illuminates its border and surface radially beneath the cursor using Motion templates.
+
+## Preview
+
+<ComponentPreview>
+  <MagicCardBasicDemo />
+
+```tsx
+import { MagicCard } from '@/components/ui/magic-card'
+
+export default function MagicCardDemo() {
+  return (
+    <MagicCard className="p-6 max-w-md">
+      <h3 className="text-lg font-semibold">Move Cursor Across Card</h3>
+      <p className="text-sm text-muted-foreground">
+        Dual radial masks illuminate both the gradient border and card surface.
+      </p>
+    </MagicCard>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="magic-card" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <MagicCardPresetsDemo />
+
+```tsx
+import { MagicCard } from '@/components/ui/magic-card'
+
+export function MagicCardPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <MagicCard variant="glass" className="p-5">Glass Magic Card</MagicCard>
+      <MagicCard variant="glow" className="p-5">Glow Magic Card</MagicCard>
+      <MagicCard variant="retro" className="p-5">Retro Magic Card</MagicCard>
+      <MagicCard variant="cyberpunk" className="p-5">Cyberpunk Magic Card</MagicCard>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <MagicCardRealWorldDemo />
+
+```tsx
+import * as React from 'react'
+import { MagicCard } from '@/components/ui/magic-card'
+
+export function FeatureSpotlightGrid() {
+  const [mode, setMode] = React.useState<'gradient' | 'orb'>('gradient')
+
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <MagicCard mode={mode} variant="glow" className="p-5">
+        <h4 className="font-semibold">Edge Workers</h4>
+      </MagicCard>
+      <MagicCard mode={mode} variant="glow" className="p-5">
+        <h4 className="font-semibold">Zero-Trust Auth</h4>
+      </MagicCard>
+      <MagicCard mode={mode} variant="glow" className="p-5">
+        <h4 className="font-semibold">Instant CLI</h4>
+      </MagicCard>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`MagicCard` tracks pointer coordinates in Motion values (`useMotionValue` + `useSpring`) without React re-renders per pixel, painting both a `border-box` radial gradient and either a crisp `gradient` hover wash or spring-damped `orb` spotlight behind `z-30` content.
+
+## Props
+
+### MagicCard
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Selects default gradient colors, surface styling, and card borders."
+  />
+  <PropRow
+    prop="mode"
+    type="'gradient' | 'orb'"
+    default="'gradient'"
+    description="Chooses between a crisp radial gradient highlight or a soft blurred spring orb."
+  />
+  <PropRow
+    prop="gradientSize"
+    type="number"
+    default="220"
+    description="Radius in pixels of the spotlight gradient."
+  />
+  <PropRow
+    prop="gradientFrom"
+    type="string"
+    description="Override starting border gradient color."
+  />
+  <PropRow
+    prop="gradientTo"
+    type="string"
+    description="Override ending border gradient color."
+  />
+  <PropRow
+    prop="gradientColor"
+    type="string"
+    description="Override inner radial spotlight tint color."
+  />
+  <PropRow
+    prop="gradientOpacity"
+    type="number"
+    default="0.85"
+    description="Opacity multiplier of the hover gradient layer."
+  />
+</PropsTable>

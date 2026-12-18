@@ -1,0 +1,138 @@
+# Particles
+
+Interactive Canvas 2D floating particle background with cursor magnetism, HiDPI scaling, ResizeObserver responsiveness, and reduced-motion support.
+
+## Preview
+
+<ComponentPreview noPadding>
+  <ParticlesBasicDemo />
+
+```tsx
+import { Particles } from '@/components/ui/particles'
+
+export default function ParticlesDemo() {
+  return (
+    <div className="relative flex h-[400px] w-full items-center justify-center overflow-hidden bg-background">
+      <Particles quantity={90} />
+      <span className="relative z-10 text-xl font-bold">Interactive Particle Field</span>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="particles" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <ParticlesPresetsDemo />
+
+```tsx
+import { Particles } from '@/components/ui/particles'
+
+export function ParticlesPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <div className="relative h-44 rounded-xl bg-zinc-950 overflow-hidden"><Particles variant="glass" /></div>
+      <div className="relative h-44 rounded-xl bg-zinc-950 overflow-hidden"><Particles variant="glow" /></div>
+      <div className="relative h-44 rounded-xl bg-zinc-950 overflow-hidden"><Particles variant="retro" /></div>
+      <div className="relative h-44 rounded-xl bg-zinc-950 overflow-hidden"><Particles variant="cyberpunk" /></div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview noPadding>
+  <ParticlesRealWorldDemo />
+
+```tsx
+import * as React from 'react'
+import { Particles } from '@/components/ui/particles'
+import { Button } from '@/components/ui/button'
+
+export function HeroParticlesBanner() {
+  const [refreshKey, setRefreshKey] = React.useState(false)
+
+  return (
+    <div className="relative h-64 rounded-2xl bg-zinc-950 text-white overflow-hidden flex flex-col items-center justify-center gap-3">
+      <Particles variant="glass" quantity={95} refresh={refreshKey} />
+      <h3 className="relative z-10 text-xl font-bold">Cursor-Reactive Canvas</h3>
+      <Button variant="glass" size="sm" onClick={() => setRefreshKey((v) => !v)}>
+        Reseed Particles
+      </Button>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`Particles` mounts a `pointer-events-none` `<canvas>` calibrated to `window.devicePixelRatio` and observed via `ResizeObserver`. Particles drift smoothly with soft edge-fade attenuation, respond to cursor offsets controlled by `staticity` and `ease`, and pause automatically when `prefers-reduced-motion: reduce` is active.
+
+## Props
+
+### Particles
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Selects a harmonious preset particle color when custom color is omitted."
+  />
+  <PropRow
+    prop="quantity"
+    type="number"
+    default="80"
+    description="Number of active particles rendered on the canvas."
+  />
+  <PropRow
+    prop="staticity"
+    type="number"
+    default="50"
+    description="Higher values reduce particle attraction toward the cursor."
+  />
+  <PropRow
+    prop="ease"
+    type="number"
+    default="50"
+    description="Damping factor controlling cursor follow smoothness."
+  />
+  <PropRow
+    prop="size"
+    type="number"
+    default="0.6"
+    description="Base particle radius in CSS pixels."
+  />
+  <PropRow
+    prop="color"
+    type="string"
+    description="Hex color string (e.g. '#38bdf8') overriding the active preset color."
+  />
+  <PropRow
+    prop="refresh"
+    type="boolean"
+    default="false"
+    description="Toggle to reseed particle coordinates and velocities."
+  />
+  <PropRow
+    prop="vx"
+    type="number"
+    default="0"
+    description="Horizontal velocity drift added per frame."
+  />
+  <PropRow
+    prop="vy"
+    type="number"
+    default="0"
+    description="Vertical velocity drift added per frame."
+  />
+</PropsTable>

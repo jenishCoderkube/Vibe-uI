@@ -367,6 +367,7 @@ import {
 } from '../../../components/command-demo'
 import * as NewDemos from '../../../components/new-components-demos'
 import * as ParityDemos from '../../../components/parity-demos'
+import * as MagicDropDemos from '../../../components/magic-drop-demos'
 import { FormDemo, SignupFormDemo } from '../../../components/form-demo'
 import {
   TypingAnimationBasicDemo,
@@ -1885,6 +1886,7 @@ function HeadingAnchor({
 const mdxComponents = {
   ...NewDemos,
   ...ParityDemos,
+  ...MagicDropDemos,
   FormDemo,
   SignupFormDemo,
   LightTunnelBasicDemo,

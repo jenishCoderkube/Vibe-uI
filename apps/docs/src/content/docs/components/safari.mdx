@@ -1,0 +1,115 @@
+# Safari
+
+Responsive macOS Safari browser window mockup frame supporting images, looping videos, interactive React children, and isolated SVG masks.
+
+## Preview
+
+<ComponentPreview>
+  <SafariBasicDemo />
+
+```tsx
+import { Safari } from '@/components/ui/safari'
+import { Button } from '@/components/ui/button'
+
+export default function SafariDemo() {
+  return (
+    <Safari url="vibe-ui.dev/create">
+      <div className="p-6 space-y-3">
+        <h3 className="text-xl font-bold">Design Systems at Warp Speed</h3>
+        <Button size="sm">Explore Components</Button>
+      </div>
+    </Safari>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="safari" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <SafariPresetsDemo />
+
+```tsx
+import { Safari } from '@/components/ui/safari'
+
+export function SafariPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <Safari variant="glass" url="preview.glass.dev" mode="simple" />
+      <Safari variant="glow" url="preview.glow.dev" mode="simple" />
+      <Safari variant="retro" url="preview.retro.dev" mode="simple" />
+      <Safari variant="cyberpunk" url="preview.cyberpunk.dev" mode="simple" />
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <SafariRealWorldDemo />
+
+```tsx
+import * as React from 'react'
+import { Safari } from '@/components/ui/safari'
+
+export function AnalyticsMockup() {
+  const [mode, setMode] = React.useState<'default' | 'simple'>('default')
+
+  return (
+    <Safari url="analytics.acme.dev/overview" mode={mode} variant="glass">
+      <div className="p-5 grid grid-cols-3 gap-3">
+        <div className="rounded-lg border p-3 font-bold">$48,920 MRR</div>
+        <div className="rounded-lg border p-3 font-bold">12,480 Users</div>
+        <div className="rounded-lg border p-3 font-bold">38 ms P95</div>
+      </div>
+    </Safari>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`Safari` punches out the viewport region using unique `React.useId()` SVG `<mask>` and `<clipPath>` identifiers per instance so multiple browser mockups can share one page cleanly, whether backed by `imageSrc`, `videoSrc`, or live React `children`.
+
+## Props
+
+### Safari
+
+<PropsTable>
+  <PropRow
+    prop="url"
+    type="string"
+    default="'vibe-ui.dev'"
+    description="Domain or URL string rendered inside the address bar pill."
+  />
+  <PropRow
+    prop="imageSrc"
+    type="string"
+    description="Optional screenshot image URL rendered in the browser viewport."
+  />
+  <PropRow
+    prop="videoSrc"
+    type="string"
+    description="Optional autoplay looped MP4/WebM video rendered inside the viewport."
+  />
+  <PropRow
+    prop="mode"
+    type="'default' | 'simple'"
+    default="'default'"
+    description="Switches between the full Safari toolbar icons and minimal address bar chrome."
+  />
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Applies preset frame colors and ambient drop-shadow styling."
+  />
+</PropsTable>

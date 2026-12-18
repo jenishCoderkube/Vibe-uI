@@ -1,0 +1,125 @@
+# Native Select
+
+Accessible native HTML `<select>` control styled with Vibe UI aesthetic presets, size options, error states, and optgroup support.
+
+## Preview
+
+<ComponentPreview>
+  <NativeSelectBasicDemo />
+
+```tsx
+import {
+  NativeSelect,
+  NativeSelectOption,
+  NativeSelectOptGroup,
+} from '@/components/ui/native-select'
+
+export default function NativeSelectDemo() {
+  return (
+    <NativeSelect defaultValue="next" className="w-60">
+      <NativeSelectOptGroup label="Meta Frameworks">
+        <NativeSelectOption value="next">Next.js App Router</NativeSelectOption>
+        <NativeSelectOption value="remix">React Router v7</NativeSelectOption>
+      </NativeSelectOptGroup>
+      <NativeSelectOptGroup label="SPA Bundlers">
+        <NativeSelectOption value="vite">Vite + React</NativeSelectOption>
+        <NativeSelectOption value="astro">Astro Islands</NativeSelectOption>
+      </NativeSelectOptGroup>
+    </NativeSelect>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="native-select" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <NativeSelectPresetsDemo />
+
+```tsx
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+
+export function NativeSelectPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <NativeSelect variant="glass" defaultValue="us-east" className="w-full">
+        <NativeSelectOption value="us-east">us-east-1</NativeSelectOption>
+      </NativeSelect>
+      <NativeSelect variant="glow" defaultValue="us-east" className="w-full">
+        <NativeSelectOption value="us-east">us-east-1</NativeSelectOption>
+      </NativeSelect>
+      <NativeSelect variant="retro" defaultValue="us-east" className="w-full">
+        <NativeSelectOption value="us-east">us-east-1</NativeSelectOption>
+      </NativeSelect>
+      <NativeSelect variant="cyberpunk" defaultValue="us-east" className="w-full">
+        <NativeSelectOption value="us-east">us-east-1</NativeSelectOption>
+      </NativeSelect>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <NativeSelectRealWorldDemo />
+
+```tsx
+import * as React from 'react'
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+
+export function DeploymentTargetPicker() {
+  const [region, setRegion] = React.useState('us-east-1')
+  const [tier, setTier] = React.useState('pro')
+
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <NativeSelect size="sm" value={region} onChange={(e) => setRegion(e.target.value)}>
+        <NativeSelectOption value="us-east-1">Virginia (us-east-1)</NativeSelectOption>
+        <NativeSelectOption value="eu-central-1">Frankfurt (eu-central-1)</NativeSelectOption>
+        <NativeSelectOption value="ap-south-1">Mumbai (ap-south-1)</NativeSelectOption>
+      </NativeSelect>
+      <NativeSelect size="sm" value={tier} onChange={(e) => setTier(e.target.value)}>
+        <NativeSelectOption value="starter">Starter (2 vCPU)</NativeSelectOption>
+        <NativeSelectOption value="pro">Production (8 vCPU)</NativeSelectOption>
+      </NativeSelect>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`NativeSelect` wraps a native `<select>` inside a relative container (`data-slot="native-select-wrapper"`) with a positioned chevron indicator and CSS `:has(select:disabled)` opacity sync, giving zero-overhead OS picker menus on touch devices and full form submission support.
+
+## Props
+
+### NativeSelect
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Selects the border, surface, and focus ring preset."
+  />
+  <PropRow
+    prop="size"
+    type="'default' | 'sm'"
+    default="'default'"
+    description="Controls the height and padding of the select control."
+  />
+  <PropRow
+    prop="error"
+    type="boolean"
+    default="false"
+    description="Marks the select invalid and applies destructive focus styling."
+  />
+</PropsTable>

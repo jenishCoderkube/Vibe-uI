@@ -687,6 +687,27 @@
     ]
   },
   {
+    "name": "file-tree",
+    "title": "File Tree",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "file-tree.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-accordion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils",
+      "button",
+      "scroll-area"
+    ]
+  },
+  {
     "name": "form",
     "title": "Form",
     "type": "registry:ui",
@@ -822,6 +843,23 @@
     "category": "components",
     "files": [
       "input.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "iphone",
+    "title": "Iphone",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "iphone.tsx"
     ],
     "dependencies": [
       "tailwind-variants",
@@ -976,6 +1014,24 @@
     ]
   },
   {
+    "name": "magic-card",
+    "title": "Magic Card",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "magic-card.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
     "name": "marker",
     "title": "Marker",
     "type": "registry:ui",
@@ -1066,6 +1122,23 @@
     ]
   },
   {
+    "name": "meteors",
+    "title": "Meteors",
+    "type": "registry:ui",
+    "category": "backgrounds",
+    "files": [
+      "meteors.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
     "name": "morphing-text",
     "title": "Morphing Text",
     "type": "registry:ui",
@@ -1089,6 +1162,24 @@
     "category": "components",
     "files": [
       "multi-select.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "native-select",
+    "title": "Native Select",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "native-select.tsx"
     ],
     "dependencies": [
       "tailwind-variants",
@@ -1174,6 +1265,23 @@
     ]
   },
   {
+    "name": "particles",
+    "title": "Particles",
+    "type": "registry:ui",
+    "category": "backgrounds",
+    "files": [
+      "particles.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
     "name": "popover",
     "title": "Popover",
     "type": "registry:ui",
@@ -1241,6 +1349,23 @@
       "tailwind-merge",
       "lucide-react",
       "react-resizable-panels"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "safari",
+    "title": "Safari",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "safari.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
     ],
     "registryDependencies": [
       "utils"
@@ -1351,6 +1476,40 @@
       "tailwind-merge",
       "@radix-ui/react-dialog",
       "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "shimmer-button",
+    "title": "Shimmer Button",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "shimmer-button.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "shine-border",
+    "title": "Shine Border",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "shine-border.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
     ],
     "registryDependencies": [
       "utils"

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shine-border",
+  "type": "registry:ui",
+  "title": "Shine Border",
+  "category": "animations",
+  "dependencies": [
+    "tailwind-variants",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "shine-border.tsx",
+      "path": "components/ui/shine-border.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { tv, type VariantProps } from 'tailwind-variants'\nimport { cn } from '../lib/utils'\n\nconst shineBorderVariants = tv({\n  base: 'motion-safe:animate-shine-border pointer-events-none absolute inset-0 size-full rounded-[inherit] will-change-[background-position]',\n  variants: {\n    variant: {\n      default: '',\n      glass: 'opacity-90',\n      glow: 'drop-shadow-[0_0_8px_rgba(168,85,247,0.4)]',\n      retro: 'rounded-none',\n      cyberpunk: 'rounded-none drop-shadow-[0_0_8px_rgba(16,185,129,0.45)]',\n    },\n  },\n  defaultVariants: {\n    variant: 'default',\n  },\n})\n\nconst PRESET_SHINE_COLORS: Record<\n  'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk',\n  string[]\n> = {\n  default: ['#A07CFE', '#FE8FB5', '#FFBE7B'],\n  glass: ['#38bdf8', '#818cf8', '#e0f2fe'],\n  glow: ['#a855f7', '#ec4899', '#8b5cf6'],\n  retro: ['#f59e0b', '#ef4444', '#f59e0b'],\n  cyberpunk: ['#10b981', '#22d3ee', '#34d399'],\n}\n\nexport interface ShineBorderProps\n  extends\n    React.HTMLAttributes<HTMLDivElement>,\n    VariantProps<typeof shineBorderVariants> {\n  borderWidth?: number\n  duration?: number\n  shineColor?: string | string[]\n}\n\nconst ShineBorder = React.forwardRef<HTMLDivElement, ShineBorderProps>(\n  (\n    {\n      borderWidth = 1.5,\n      duration = 12,\n      shineColor,\n      variant = 'default',\n      className,\n      style,\n      ...props\n    },\n    ref,\n  ) => {\n    const resolvedColor =\n      shineColor ??\n      PRESET_SHINE_COLORS[variant ?? 'default'] ??\n      PRESET_SHINE_COLORS.default\n    const colorStop = Array.isArray(resolvedColor)\n      ? resolvedColor.join(', ')\n      : resolvedColor\n\n    return (\n      <div\n        ref={ref}\n        aria-hidden=\"true\"\n        data-slot=\"shine-border\"\n        data-variant={variant}\n        style={\n          {\n            '--border-width': `${borderWidth}px`,\n            '--duration': `${duration}s`,\n            backgroundImage: `radial-gradient(transparent, transparent, ${colorStop}, transparent, transparent)`,\n            backgroundSize: '300% 300%',\n            mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',\n            WebkitMask:\n              'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',\n            WebkitMaskComposite: 'xor',\n            maskComposite: 'exclude',\n            padding: 'var(--border-width)',\n            ...style,\n          } as React.CSSProperties\n        }\n        className={cn(shineBorderVariants({ variant }), className)}\n        {...props}\n      />\n    )\n  },\n)\nShineBorder.displayName = 'ShineBorder'\n\nexport { ShineBorder, shineBorderVariants }\n"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-shine-border": "shine-border var(--duration, 14s) infinite linear"
+    }
+  },
+  "css": {
+    "@keyframes shine-border": {
+      "0%": {
+        "background-position": "0% 0%"
+      },
+      "50%": {
+        "background-position": "100% 100%"
+      },
+      "100%": {
+        "background-position": "0% 0%"
+      }
+    }
+  }
+}

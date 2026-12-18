@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "native-select",
+  "type": "registry:ui",
+  "title": "Native Select",
+  "category": "components",
+  "dependencies": [
+    "tailwind-variants",
+    "clsx",
+    "tailwind-merge",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "native-select.tsx",
+      "path": "components/ui/native-select.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { ChevronDownIcon } from 'lucide-react'\nimport { tv, type VariantProps } from 'tailwind-variants'\nimport { cn } from '../lib/utils'\n\nconst nativeSelectVariants = tv({\n  base: 'w-full min-w-0 appearance-none px-3 pr-9 text-sm transition-all duration-200 outline-none selection:bg-primary selection:text-primary-foreground disabled:pointer-events-none disabled:cursor-not-allowed',\n  variants: {\n    variant: {\n      default:\n        'rounded-md border border-input bg-background shadow-xs focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30 dark:hover:bg-input/50',\n      glass:\n        'rounded-md border border-white/25 dark:border-white/15 bg-white/10 dark:bg-black/25 backdrop-blur-md shadow-sm focus-visible:border-sky-400/60 focus-visible:ring-[3px] focus-visible:ring-sky-400/20',\n      glow: 'rounded-md border border-primary/35 bg-primary/[0.03] shadow-[0_0_12px_rgba(168,85,247,0.12)] focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/25',\n      retro:\n        'rounded-none border-2 border-foreground bg-background text-foreground shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,1)] focus-visible:translate-x-[1px] focus-visible:translate-y-[1px] focus-visible:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:focus-visible:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)]',\n      cyberpunk:\n        'rounded-none border border-emerald-500/75 bg-black text-emerald-400 font-mono shadow-[0_0_12px_rgba(16,185,129,0.2)] focus-visible:border-emerald-400 focus-visible:ring-[3px] focus-visible:ring-emerald-400/30',\n    },\n    size: {\n      default: 'h-10 py-2',\n      sm: 'h-8 py-1 text-xs',\n    },\n  },\n  defaultVariants: {\n    variant: 'default',\n    size: 'default',\n  },\n})\n\nexport interface NativeSelectProps\n  extends\n    Omit<React.ComponentPropsWithoutRef<'select'>, 'size'>,\n    VariantProps<typeof nativeSelectVariants> {\n  error?: boolean\n}\n\nconst NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProps>(\n  ({ className, variant = 'default', size = 'default', error, ...props }, ref) => {\n    const isInvalid = error || props['aria-invalid']\n\n    return (\n      <div\n        className=\"group/native-select relative w-fit min-w-0 has-[select:disabled]:opacity-50\"\n        data-slot=\"native-select-wrapper\"\n        data-variant={variant}\n      >\n        <select\n          ref={ref}\n          data-slot=\"native-select\"\n          data-variant={variant}\n          data-size={size}\n          aria-invalid={error ? true : props['aria-invalid']}\n          className={cn(\n            nativeSelectVariants({ variant, size }),\n            isInvalid &&\n              'border-destructive focus-visible:border-destructive focus-visible:ring-destructive/25',\n            className,\n          )}\n          {...props}\n        />\n        <ChevronDownIcon\n          className={cn(\n            'pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground opacity-70 select-none',\n            variant === 'cyberpunk' && 'text-emerald-400 opacity-90',\n            variant === 'retro' && 'text-foreground opacity-100',\n          )}\n          aria-hidden=\"true\"\n          data-slot=\"native-select-icon\"\n        />\n      </div>\n    )\n  },\n)\nNativeSelect.displayName = 'NativeSelect'\n\nconst NativeSelectOption = React.forwardRef<\n  HTMLOptionElement,\n  React.ComponentPropsWithoutRef<'option'>\n>(({ className, ...props }, ref) => (\n  <option\n    ref={ref}\n    data-slot=\"native-select-option\"\n    className={cn('bg-[Canvas] text-[CanvasText]', className)}\n    {...props}\n  />\n))\nNativeSelectOption.displayName = 'NativeSelectOption'\n\nconst NativeSelectOptGroup = React.forwardRef<\n  HTMLOptGroupElement,\n  React.ComponentPropsWithoutRef<'optgroup'>\n>(({ className, ...props }, ref) => (\n  <optgroup\n    ref={ref}\n    data-slot=\"native-select-optgroup\"\n    className={cn('bg-[Canvas] text-[CanvasText]', className)}\n    {...props}\n  />\n))\nNativeSelectOptGroup.displayName = 'NativeSelectOptGroup'\n\nexport {\n  NativeSelect,\n  NativeSelectOption,\n  NativeSelectOptGroup,\n  nativeSelectVariants,\n}\n"
+    }
+  ]
+}

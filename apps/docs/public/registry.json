@@ -765,6 +765,29 @@
       ]
     },
     {
+      "name": "file-tree",
+      "type": "registry:ui",
+      "title": "File Tree",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge",
+        "@radix-ui/react-accordion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "button",
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "components/ui/file-tree.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "form",
       "type": "registry:ui",
       "title": "Form",
@@ -922,6 +945,25 @@
       "files": [
         {
           "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "iphone",
+      "type": "registry:ui",
+      "title": "Iphone",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/iphone.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1086,6 +1128,26 @@
       ]
     },
     {
+      "name": "magic-card",
+      "type": "registry:ui",
+      "title": "Magic Card",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/magic-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "marker",
       "type": "registry:ui",
       "title": "Marker",
@@ -1186,6 +1248,25 @@
       ]
     },
     {
+      "name": "meteors",
+      "type": "registry:ui",
+      "title": "Meteors",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/meteors.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "morphing-text",
       "type": "registry:ui",
       "title": "Morphing Text",
@@ -1220,6 +1301,26 @@
       "files": [
         {
           "path": "components/ui/multi-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/native-select.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1306,6 +1407,25 @@
       ]
     },
     {
+      "name": "particles",
+      "type": "registry:ui",
+      "title": "Particles",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/particles.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
@@ -1382,6 +1502,25 @@
       "files": [
         {
           "path": "components/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "safari",
+      "type": "registry:ui",
+      "title": "Safari",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/safari.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1504,6 +1643,44 @@
       "files": [
         {
           "path": "components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shimmer-button",
+      "type": "registry:ui",
+      "title": "Shimmer Button",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/shimmer-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shine-border",
+      "type": "registry:ui",
+      "title": "Shine Border",
+      "dependencies": [
+        "tailwind-variants",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/shine-border.tsx",
           "type": "registry:ui"
         }
       ]

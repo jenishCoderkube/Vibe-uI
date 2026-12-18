@@ -1125,6 +1125,60 @@ const SEARCH_ITEMS: SearchItem[] = [
     category: 'Components',
     href: '/docs/backgrounds/grid-pattern',
   },
+  {
+    title: 'Native Select',
+    subtitle: 'Accessible native OS select element with preset variants',
+    category: 'Components',
+    href: '/docs/components/native-select',
+  },
+  {
+    title: 'Safari',
+    subtitle: 'macOS Safari browser window mockup frame',
+    category: 'Components',
+    href: '/docs/components/safari',
+  },
+  {
+    title: 'iPhone',
+    subtitle: 'iPhone Dynamic Island device frame mockup',
+    category: 'Components',
+    href: '/docs/components/iphone',
+  },
+  {
+    title: 'File Tree',
+    subtitle: 'Expandable file and folder explorer tree view',
+    category: 'Components',
+    href: '/docs/components/file-tree',
+  },
+  {
+    title: 'Magic Card',
+    subtitle: 'Cursor-following spotlight gradient card container',
+    category: 'Components',
+    href: '/docs/animations/magic-card',
+  },
+  {
+    title: 'Shimmer Button',
+    subtitle: 'Sweeping conic shimmer CTA button with presets',
+    category: 'Components',
+    href: '/docs/animations/shimmer-button',
+  },
+  {
+    title: 'Shine Border',
+    subtitle: 'Animated gradient edge border overlay',
+    category: 'Components',
+    href: '/docs/animations/shine-border',
+  },
+  {
+    title: 'Particles',
+    subtitle: 'Interactive cursor-magnet particle field canvas backdrop',
+    category: 'Components',
+    href: '/docs/backgrounds/particles',
+  },
+  {
+    title: 'Meteors',
+    subtitle: 'Lightweight animated meteor shower background streaks',
+    category: 'Components',
+    href: '/docs/backgrounds/meteors',
+  },
 ]
 
 export function SearchDialog() {

@@ -44,12 +44,14 @@
 - [Dropdown Menu](https://vibe-ui-kit.vercel.app/docs/components/dropdown-menu.md): `npx vibe-ui-kit add dropdown-menu`
 - [Empty](https://vibe-ui-kit.vercel.app/docs/components/empty.md): `npx vibe-ui-kit add empty`
 - [Field](https://vibe-ui-kit.vercel.app/docs/components/field.md): `npx vibe-ui-kit add field`
+- [File Tree](https://vibe-ui-kit.vercel.app/docs/components/file-tree.md): `npx vibe-ui-kit add file-tree`
 - [Form](https://vibe-ui-kit.vercel.app/docs/components/form.md): `npx vibe-ui-kit add form`
 - [Hover Card](https://vibe-ui-kit.vercel.app/docs/components/hover-card.md): `npx vibe-ui-kit add hover-card`
 - [Infinite Scroll](https://vibe-ui-kit.vercel.app/docs/components/infinite-scroll.md): `npx vibe-ui-kit add infinite-scroll`
 - [Input Group](https://vibe-ui-kit.vercel.app/docs/components/input-group.md): `npx vibe-ui-kit add input-group`
 - [Input Otp](https://vibe-ui-kit.vercel.app/docs/components/input-otp.md): `npx vibe-ui-kit add input-otp`
 - [Input](https://vibe-ui-kit.vercel.app/docs/components/input.md): `npx vibe-ui-kit add input`
+- [Iphone](https://vibe-ui-kit.vercel.app/docs/components/iphone.md): `npx vibe-ui-kit add iphone`
 - [Item](https://vibe-ui-kit.vercel.app/docs/components/item.md): `npx vibe-ui-kit add item`
 - [Kbd](https://vibe-ui-kit.vercel.app/docs/components/kbd.md): `npx vibe-ui-kit add kbd`
 - [Label](https://vibe-ui-kit.vercel.app/docs/components/label.md): `npx vibe-ui-kit add label`
@@ -58,12 +60,14 @@
 - [Menubar](https://vibe-ui-kit.vercel.app/docs/components/menubar.md): `npx vibe-ui-kit add menubar`
 - [Message](https://vibe-ui-kit.vercel.app/docs/components/message.md): `npx vibe-ui-kit add message`
 - [Multi Select](https://vibe-ui-kit.vercel.app/docs/components/multi-select.md): `npx vibe-ui-kit add multi-select`
+- [Native Select](https://vibe-ui-kit.vercel.app/docs/components/native-select.md): `npx vibe-ui-kit add native-select`
 - [Navigation Menu](https://vibe-ui-kit.vercel.app/docs/components/navigation-menu.md): `npx vibe-ui-kit add navigation-menu`
 - [Pagination](https://vibe-ui-kit.vercel.app/docs/components/pagination.md): `npx vibe-ui-kit add pagination`
 - [Popover](https://vibe-ui-kit.vercel.app/docs/components/popover.md): `npx vibe-ui-kit add popover`
 - [Progress](https://vibe-ui-kit.vercel.app/docs/components/progress.md): `npx vibe-ui-kit add progress`
 - [Radio Group](https://vibe-ui-kit.vercel.app/docs/components/radio-group.md): `npx vibe-ui-kit add radio-group`
 - [Resizable](https://vibe-ui-kit.vercel.app/docs/components/resizable.md): `npx vibe-ui-kit add resizable`
+- [Safari](https://vibe-ui-kit.vercel.app/docs/components/safari.md): `npx vibe-ui-kit add safari`
 - [Scroll Area](https://vibe-ui-kit.vercel.app/docs/components/scroll-area.md): `npx vibe-ui-kit add scroll-area`
 - [Select](https://vibe-ui-kit.vercel.app/docs/components/select.md): `npx vibe-ui-kit add select`
 - [Separator](https://vibe-ui-kit.vercel.app/docs/components/separator.md): `npx vibe-ui-kit add separator`
@@ -100,12 +104,15 @@
 - [Hyper Text](https://vibe-ui-kit.vercel.app/docs/animations/hyper-text.md): `npx vibe-ui-kit add hyper-text`
 - [Kinetic Text](https://vibe-ui-kit.vercel.app/docs/animations/kinetic-text.md): `npx vibe-ui-kit add kinetic-text`
 - [Line Shadow Text](https://vibe-ui-kit.vercel.app/docs/animations/line-shadow-text.md): `npx vibe-ui-kit add line-shadow-text`
+- [Magic Card](https://vibe-ui-kit.vercel.app/docs/animations/magic-card.md): `npx vibe-ui-kit add magic-card`
 - [Marquee](https://vibe-ui-kit.vercel.app/docs/animations/marquee.md): `npx vibe-ui-kit add marquee`
 - [Message Scroller](https://vibe-ui-kit.vercel.app/docs/animations/message-scroller.md): `npx vibe-ui-kit add message-scroller`
 - [Morphing Text](https://vibe-ui-kit.vercel.app/docs/animations/morphing-text.md): `npx vibe-ui-kit add morphing-text`
 - [Number Ticker](https://vibe-ui-kit.vercel.app/docs/animations/number-ticker.md): `npx vibe-ui-kit add number-ticker`
 - [Orbiting Circles](https://vibe-ui-kit.vercel.app/docs/animations/orbiting-circles.md): `npx vibe-ui-kit add orbiting-circles`
 - [Scroll Based Velocity](https://vibe-ui-kit.vercel.app/docs/animations/scroll-based-velocity.md): `npx vibe-ui-kit add scroll-based-velocity`
+- [Shimmer Button](https://vibe-ui-kit.vercel.app/docs/animations/shimmer-button.md): `npx vibe-ui-kit add shimmer-button`
+- [Shine Border](https://vibe-ui-kit.vercel.app/docs/animations/shine-border.md): `npx vibe-ui-kit add shine-border`
 - [Sparkles Text](https://vibe-ui-kit.vercel.app/docs/animations/sparkles-text.md): `npx vibe-ui-kit add sparkles-text`
 - [Spinning Text](https://vibe-ui-kit.vercel.app/docs/animations/spinning-text.md): `npx vibe-ui-kit add spinning-text`
 - [Terminal](https://vibe-ui-kit.vercel.app/docs/animations/terminal.md): `npx vibe-ui-kit add terminal`
@@ -123,6 +130,8 @@
 - [Grid Pattern](https://vibe-ui-kit.vercel.app/docs/backgrounds/grid-pattern.md): `npx vibe-ui-kit add grid-pattern`
 - [Light Tunnel](https://vibe-ui-kit.vercel.app/docs/backgrounds/light-tunnel.md): `npx vibe-ui-kit add light-tunnel`
 - [Lightfall](https://vibe-ui-kit.vercel.app/docs/backgrounds/lightfall.md): `npx vibe-ui-kit add lightfall`
+- [Meteors](https://vibe-ui-kit.vercel.app/docs/backgrounds/meteors.md): `npx vibe-ui-kit add meteors`
+- [Particles](https://vibe-ui-kit.vercel.app/docs/backgrounds/particles.md): `npx vibe-ui-kit add particles`
 - [Scanner](https://vibe-ui-kit.vercel.app/docs/backgrounds/scanner.md): `npx vibe-ui-kit add scanner`
 - [Sliced Waves](https://vibe-ui-kit.vercel.app/docs/backgrounds/sliced-waves.md): `npx vibe-ui-kit add sliced-waves`
 - [Web Threads](https://vibe-ui-kit.vercel.app/docs/backgrounds/web-threads.md): `npx vibe-ui-kit add web-threads`

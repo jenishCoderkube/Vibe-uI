@@ -23,6 +23,7 @@ Every new component must be wired into the registry and the `apps/docs` Next.js 
 1. **Demo Components (`apps/docs/src/components/new-components-demos.tsx`)**:
    - Export `'use client'` demo components (e.g., `<Name>DemoBasic`, `<Name>DemoPresets`, `<Name>DemoRealWorld`) importing from `'vibe-ui'`.
    - **2x2 Aesthetic Presets Grid Rule**: Always lay out `<Name>DemoPresets` in a balanced **2-column grid (2 left, 2 right)** on desktop (`className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl"`) displaying `glass`, `glow`, `retro`, and `cyberpunk` inside labeled cards — never stack all 4 vertically in one narrow column.
+   - **Full-Box Background Preview Rule**: For full-bleed `backgrounds` components (`dot-pattern`, `grid-pattern`, `particles`, `meteors`, WebGL shaders), always pass `<ComponentPreview noPadding>` and size the demo root as full-bleed (`relative flex h-[360px] sm:h-[420px] w-full items-center justify-center overflow-hidden`) without an inner `max-w-*`, `border`, or `rounded-xl` box inside the preview frame.
    - Include at least one interactive `<Name>DemoRealWorld` example alongside the basic preview and presets grid.
 2. **MDX Provider Map (`apps/docs/src/app/docs/[[...slug]]/page.tsx`)**:
    - Import the new component exports from `'vibe-ui'` and the demo components from `'../../../components/new-components-demos'`.

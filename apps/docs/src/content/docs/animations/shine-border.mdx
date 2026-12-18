@@ -1,0 +1,105 @@
+# Shine Border
+
+Lightweight CSS mask-composite gradient border overlay that animates a luminous shimmer cleanly around cards, banners, and pricing tiers.
+
+## Preview
+
+<ComponentPreview>
+  <ShineBorderBasicDemo />
+
+```tsx
+import { ShineBorder } from '@/components/ui/shine-border'
+
+export default function ShineBorderDemo() {
+  return (
+    <div className="relative rounded-xl border bg-card p-6 overflow-hidden">
+      <ShineBorder shineColor={['#A07CFE', '#FE8FB5', '#FFBE7B']} />
+      <h3 className="text-base font-semibold">Animated Shine Border</h3>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="shine-border" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <ShineBorderPresetsDemo />
+
+```tsx
+import { ShineBorder } from '@/components/ui/shine-border'
+
+export function ShineBorderPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <div className="relative rounded-xl border p-5"><ShineBorder variant="glass" />Glass</div>
+      <div className="relative rounded-xl border p-5"><ShineBorder variant="glow" />Glow</div>
+      <div className="relative rounded-none border p-5"><ShineBorder variant="retro" />Retro</div>
+      <div className="relative rounded-none border p-5"><ShineBorder variant="cyberpunk" />Cyberpunk</div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <ShineBorderRealWorldDemo />
+
+```tsx
+import { ShineBorder } from '@/components/ui/shine-border'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+
+export function HighlightedPricingTier() {
+  return (
+    <div className="relative max-w-md rounded-2xl border bg-card p-6">
+      <ShineBorder variant="cyberpunk" borderWidth={2} duration={8} />
+      <Badge variant="cyberpunk">ENTERPRISE PLAN</Badge>
+      <p className="text-xl font-bold mt-2">$49/mo</p>
+      <Button className="mt-4 w-full" variant="glow">Upgrade Workspace</Button>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`ShineBorder` paints an oversized `300% x 300%` radial gradient clipped to `var(--border-width)` using `maskComposite: 'exclude'` (`-webkit-mask-composite: xor`), inheriting its parent's `border-radius` via `rounded-[inherit]` and animating with `@keyframes shine-border` only when motion is enabled.
+
+## Props
+
+### ShineBorder
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Selects preset multi-stop shimmer gradient colors and corner handling."
+  />
+  <PropRow
+    prop="borderWidth"
+    type="number"
+    default="1.5"
+    description="Border thickness in pixels."
+  />
+  <PropRow
+    prop="duration"
+    type="number"
+    default="12"
+    description="Loop duration in seconds for the animated gradient sweep."
+  />
+  <PropRow
+    prop="shineColor"
+    type="string | string[]"
+    description="Single CSS color or array of colors used in the gradient stop."
+  />
+</PropsTable>

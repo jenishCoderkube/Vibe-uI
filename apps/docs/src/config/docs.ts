@@ -154,6 +154,11 @@ export const docsConfig: DocsConfig = {
           isNew: true,
         },
         {
+          title: 'File Tree',
+          href: '/docs/components/file-tree',
+          isNew: true,
+        },
+        {
           title: 'Form',
           href: '/docs/components/form',
         },
@@ -185,6 +190,11 @@ export const docsConfig: DocsConfig = {
         {
           title: 'Input OTP',
           href: '/docs/components/input-otp',
+        },
+        {
+          title: 'iPhone',
+          href: '/docs/components/iphone',
+          isNew: true,
         },
         {
           title: 'Item',
@@ -219,6 +229,11 @@ export const docsConfig: DocsConfig = {
           href: '/docs/components/multi-select',
         },
         {
+          title: 'Native Select',
+          href: '/docs/components/native-select',
+          isNew: true,
+        },
+        {
           title: 'Navigation Menu',
           href: '/docs/components/navigation-menu',
           isNew: true,
@@ -242,6 +257,11 @@ export const docsConfig: DocsConfig = {
         {
           title: 'Resizable',
           href: '/docs/components/resizable',
+          isNew: true,
+        },
+        {
+          title: 'Safari',
+          href: '/docs/components/safari',
           isNew: true,
         },
         {
@@ -434,8 +454,23 @@ export const docsConfig: DocsConfig = {
           href: '/docs/animations/line-shadow-text',
         },
         {
+          title: 'Magic Card',
+          href: '/docs/animations/magic-card',
+          isNew: true,
+        },
+        {
           title: 'Morphing Text',
           href: '/docs/animations/morphing-text',
+        },
+        {
+          title: 'Shimmer Button',
+          href: '/docs/animations/shimmer-button',
+          isNew: true,
+        },
+        {
+          title: 'Shine Border',
+          href: '/docs/animations/shine-border',
+          isNew: true,
         },
         {
           title: 'Text 3D Flip',
@@ -462,6 +497,16 @@ export const docsConfig: DocsConfig = {
         {
           title: 'Grid Pattern',
           href: '/docs/backgrounds/grid-pattern',
+          isNew: true,
+        },
+        {
+          title: 'Meteors',
+          href: '/docs/backgrounds/meteors',
+          isNew: true,
+        },
+        {
+          title: 'Particles',
+          href: '/docs/backgrounds/particles',
           isNew: true,
         },
         {

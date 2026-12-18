@@ -1,0 +1,126 @@
+# Meteors
+
+Lightweight CSS-animated meteor shower backdrop layer with customizable streak counts, speed windows, angle, and Vibe UI preset palettes.
+
+## Preview
+
+<ComponentPreview noPadding>
+  <MeteorsBasicDemo />
+
+```tsx
+import { Meteors } from '@/components/ui/meteors'
+
+export default function MeteorsDemo() {
+  return (
+    <div className="relative flex h-[400px] w-full items-center justify-center overflow-hidden bg-zinc-950 text-white">
+      <Meteors number={28} />
+      <span className="relative z-10 text-xl font-bold">Meteor Shower Backdrop</span>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="meteors" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <MeteorsPresetsDemo />
+
+```tsx
+import { Meteors } from '@/components/ui/meteors'
+
+export function MeteorsPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <div className="relative h-44 rounded-xl bg-zinc-950 overflow-hidden"><Meteors variant="glass" number={14} /></div>
+      <div className="relative h-44 rounded-xl bg-zinc-950 overflow-hidden"><Meteors variant="glow" number={14} /></div>
+      <div className="relative h-44 rounded-xl bg-zinc-950 overflow-hidden"><Meteors variant="retro" number={14} /></div>
+      <div className="relative h-44 rounded-xl bg-zinc-950 overflow-hidden"><Meteors variant="cyberpunk" number={14} /></div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <MeteorsRealWorldDemo />
+
+```tsx
+import { Meteors } from '@/components/ui/meteors'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+
+export function AnnouncementMeteorCard() {
+  return (
+    <div className="relative max-w-md overflow-hidden rounded-2xl border bg-zinc-950 p-6 text-white">
+      <Meteors variant="glow" number={18} />
+      <div className="relative z-10 space-y-3">
+        <Badge variant="glow">Telemetry Alert</Badge>
+        <h4 className="text-lg font-bold">Explore Real-Time Streaming</h4>
+        <Button size="sm" variant="glow">Read Announcement</Button>
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`Meteors` generates randomized timing delays and durations client-side after mount inside an `aria-hidden="true"` `pointer-events-none` overlay container, avoiding hydration mismatches while hiding streaks cleanly when `prefers-reduced-motion` is enabled.
+
+## Props
+
+### Meteors
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Controls the meteor head and gradient trail palette."
+  />
+  <PropRow
+    prop="number"
+    type="number"
+    default="20"
+    description="Number of concurrent meteor streaks rendered."
+  />
+  <PropRow
+    prop="angle"
+    type="number"
+    default="215"
+    description="Trajectory angle in degrees."
+  />
+  <PropRow
+    prop="minDelay"
+    type="number"
+    default="0.2"
+    description="Minimum randomized start delay in seconds."
+  />
+  <PropRow
+    prop="maxDelay"
+    type="number"
+    default="1.2"
+    description="Maximum randomized start delay in seconds."
+  />
+  <PropRow
+    prop="minDuration"
+    type="number"
+    default="2"
+    description="Minimum streak duration in seconds."
+  />
+  <PropRow
+    prop="maxDuration"
+    type="number"
+    default="8"
+    description="Maximum streak duration in seconds."
+  />
+</PropsTable>
