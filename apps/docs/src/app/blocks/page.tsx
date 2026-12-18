@@ -44,6 +44,7 @@ export default function BlocksPage() {
                 <Link
                   key={slug}
                   href={`/blocks/${slug}`}
+                  data-slot="card"
                   className="group relative flex flex-col rounded-xl border border-border bg-card hover:bg-muted/10 p-5 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 text-left"
                 >
                   {/* Visual Image Preview */}
@@ -61,7 +62,10 @@ export default function BlocksPage() {
                   <div className="flex flex-1 flex-col justify-between space-y-4">
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-primary/10 text-primary">
+                        <span
+                          data-slot="badge"
+                          className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-primary/10 text-primary"
+                        >
                           {block.category}
                         </span>
                         <span className="text-[10px] text-muted-foreground font-mono">

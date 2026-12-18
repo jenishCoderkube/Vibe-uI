@@ -1,0 +1,53 @@
+# Animated List
+
+A staggered entrance feed stack ideal for notifications, activity streams, and live telemetry updates.
+
+## Preview
+
+<ComponentPreview>
+  <AnimatedListBasicDemo />
+
+```tsx
+import { AnimatedList } from '@/components/ui/animated-list'
+
+export function AnimatedListDemo() {
+  return (
+    <AnimatedList delay={900}>
+      <div key="1">Event 1</div>
+      <div key="2">Event 2</div>
+      <div key="3">Event 3</div>
+    </AnimatedList>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="animated-list" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <AnimatedListPresetsDemo />
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <AnimatedListRealWorldDemo />
+</ComponentPreview>
+
+## Component Concept
+
+`AnimatedList` progressively cycles through its child elements on an interval and animates new entries at the top of the stack using Motion `AnimatePresence` and layout spring transitions.
+
+## Props
+
+<PropsTable>
+  <PropRow
+    prop="delay"
+    type="number"
+    default="1000"
+    description="Milliseconds between staggered item entrances."
+  />
+</PropsTable>

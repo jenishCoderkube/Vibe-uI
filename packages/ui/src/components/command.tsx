@@ -4,10 +4,28 @@ import * as React from 'react'
 import { Command as CommandPrimitive } from 'cmdk'
 import { Search } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle } from './dialog'
+import { tv } from 'tailwind-variants'
 import { cn } from '../lib/utils'
 
+const commandVariants = tv({
+  base: 'flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground',
+  variants: {
+    variant: {
+      default: '',
+      glass: 'bg-transparent text-foreground dark:text-white',
+      glow: 'bg-transparent text-foreground dark:text-white',
+      retro: 'bg-background text-foreground rounded-none',
+      cyberpunk:
+        'bg-black text-emerald-400 font-mono rounded-none border border-emerald-500/60',
+    },
+  },
+  defaultVariants: {
+    variant: 'default',
+  },
+})
+
 const CommandContext = React.createContext<{
-  variant?: 'default' | 'glass' | 'retro' | 'glow'
+  variant?: 'default' | 'glass' | 'retro' | 'glow' | 'cyberpunk'
 }>({})
 
 const useIsomorphicLayoutEffect =
@@ -16,7 +34,7 @@ const useIsomorphicLayoutEffect =
 const Command = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive> & {
-    variant?: 'default' | 'glass' | 'retro' | 'glow'
+    variant?: 'default' | 'glass' | 'retro' | 'glow' | 'cyberpunk'
   }
 >(({ className, variant = 'default', ...props }, ref) => {
   const containerRef = React.useRef<HTMLDivElement>(null)
@@ -59,13 +77,9 @@ const Command = React.forwardRef<
     <CommandContext.Provider value={{ variant }}>
       <CommandPrimitive
         ref={containerRef}
-        className={cn(
-          'flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground',
-          (variant === 'glass' || variant === 'glow') &&
-            'bg-transparent text-foreground dark:text-white',
-          variant === 'retro' && 'bg-background text-foreground',
-          className,
-        )}
+        data-slot="command"
+        data-variant={variant}
+        className={cn(commandVariants({ variant }), className)}
         {...props}
       />
     </CommandContext.Provider>
@@ -76,7 +90,7 @@ Command.displayName = CommandPrimitive.displayName
 export interface CommandDialogProps extends React.ComponentPropsWithoutRef<
   typeof Dialog
 > {
-  variant?: 'default' | 'glass' | 'retro' | 'glow'
+  variant?: 'default' | 'glass' | 'retro' | 'glow' | 'cyberpunk'
 }
 
 const CommandDialog = ({
@@ -97,6 +111,8 @@ const CommandDialog = ({
             'border-2 border-foreground shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] dark:shadow-[6px_6px_0px_0px_rgba(255,255,255,1)]',
           variant === 'glow' &&
             'border-purple-500/30 shadow-[0_0_30px_rgba(168,85,247,0.15)] dark:shadow-[0_0_30px_rgba(168,85,247,0.25)] bg-card/95 dark:bg-zinc-950/95',
+          variant === 'cyberpunk' &&
+            'border border-emerald-500/70 bg-black text-emerald-400 font-mono shadow-[0_0_20px_rgba(16,185,129,0.2)] rounded-none',
         )}
       >
         <DialogTitle className="sr-only">Command Search Menu</DialogTitle>

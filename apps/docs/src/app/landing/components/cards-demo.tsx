@@ -30,24 +30,37 @@ import { CarouselDemoCard } from './cards/carousel-card'
 import { SparklesDemoCard } from './cards/sparkles-card'
 import { ProgressDemoCard } from './cards/progress-card'
 
-export function CardsDemo() {
-  return (
-    <section className="w-full border-t border-border/40 py-8 sm:py-12 md:py-16 dark:bg-background">
-      <div className="relative">
-        {/* Simple native CSS Masonry layout for auto-filling vertical space */}
-        <div className="mx-auto w-full max-w-[1700px] px-3 sm:px-6 md:px-8 columns-1 md:columns-2 lg:columns-3 2xl:columns-4 gap-4 sm:gap-6 md:gap-8 pb-12 sm:pb-16">
+export function CardsDemo({
+  embedded = false,
+  hideFeatured = false,
+}: {
+  embedded?: boolean
+  hideFeatured?: boolean
+}) {
+  const gridContent = (
+    <div
+      className={
+        embedded
+          ? 'w-full columns-1 lg:columns-2 2xl:columns-3 gap-5 pb-4'
+          : 'mx-auto w-full max-w-[1700px] px-3 sm:px-6 md:px-8 columns-1 md:columns-2 lg:columns-3 2xl:columns-4 gap-4 sm:gap-6 md:gap-8 pb-12 sm:pb-16'
+      }
+    >
           <div className="break-inside-avoid mb-4 sm:mb-6 md:mb-8">
             <UIElements />
           </div>
           <div className="break-inside-avoid mb-4 sm:mb-6 md:mb-8">
             <SidebarNav />
           </div>
-          <div className="break-inside-avoid mb-4 sm:mb-6 md:mb-8">
-            <SavingsTargets />
-          </div>
-          <div className="break-inside-avoid mb-4 sm:mb-6 md:mb-8">
-            <PayoutThreshold />
-          </div>
+          {!hideFeatured && (
+            <>
+              <div className="break-inside-avoid mb-4 sm:mb-6 md:mb-8">
+                <SavingsTargets />
+              </div>
+              <div className="break-inside-avoid mb-4 sm:mb-6 md:mb-8">
+                <PayoutThreshold />
+              </div>
+            </>
+          )}
           <div className="break-inside-avoid mb-4 sm:mb-6 md:mb-8">
             <AnalyticsCard />
           </div>
@@ -64,9 +77,11 @@ export function CardsDemo() {
           <div className="break-inside-avoid mb-4 sm:mb-6 md:mb-8">
             <TeamMembers />
           </div>
-          <div className="break-inside-avoid mb-4 sm:mb-6 md:mb-8">
-            <ContributionHistory />
-          </div>
+          {!hideFeatured && (
+            <div className="break-inside-avoid mb-4 sm:mb-6 md:mb-8">
+              <ContributionHistory />
+            </div>
+          )}
           <div className="break-inside-avoid mb-4 sm:mb-6 md:mb-8">
             <DividendIncome />
           </div>
@@ -128,7 +143,15 @@ export function CardsDemo() {
             <ProgressDemoCard />
           </div>
         </div>
-      </div>
+  )
+
+  if (embedded) {
+    return gridContent
+  }
+
+  return (
+    <section className="w-full border-t border-border/40 py-8 sm:py-12 md:py-16 dark:bg-background">
+      <div className="relative">{gridContent}</div>
     </section>
   )
 }

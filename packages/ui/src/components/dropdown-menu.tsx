@@ -14,7 +14,7 @@ const DropdownMenuSub = DropdownMenuPrimitive.Sub
 const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup
 
 const dropdownContentVariants = tv({
-  base: 'z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-zoom-in data-[state=closed]:animate-zoom-out data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
+  base: 'z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md motion-reduce:animate-none data-[state=open]:animate-zoom-in data-[state=closed]:animate-zoom-out data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
   variants: {
     variant: {
       default: 'border-border',
@@ -22,6 +22,9 @@ const dropdownContentVariants = tv({
         'border-2 border-foreground bg-background text-foreground shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,1)] rounded-none',
       glass:
         'bg-popover/90 border border-border text-popover-foreground backdrop-blur-md shadow-lg',
+      glow: 'border-purple-500/35 shadow-[0_0_20px_rgba(168,85,247,0.2)] bg-popover/95 text-popover-foreground',
+      cyberpunk:
+        'border border-emerald-500/70 bg-black text-emerald-400 font-mono shadow-[0_0_15px_rgba(16,185,129,0.2)] rounded-none',
     },
   },
   defaultVariants: {
@@ -55,7 +58,7 @@ DropdownMenuSubTrigger.displayName =
 const DropdownMenuSubContent = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.SubContent>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubContent> & {
-    variant?: 'default' | 'retro' | 'glass'
+    variant?: 'default' | 'retro' | 'glass' | 'glow' | 'cyberpunk'
   }
 >(({ className, variant = 'default', ...props }, ref) => (
   <DropdownMenuPrimitive.SubContent
@@ -72,7 +75,7 @@ const DropdownMenuContent = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content> & {
     sideOffset?: number
-    variant?: 'default' | 'retro' | 'glass'
+    variant?: 'default' | 'retro' | 'glass' | 'glow' | 'cyberpunk'
   }
 >(
   (

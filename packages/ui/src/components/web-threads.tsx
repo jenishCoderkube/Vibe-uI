@@ -436,6 +436,7 @@ export const WebThreads: React.FC<WebThreadsProps> = ({
   return (
     <div
       ref={containerRef}
+      data-slot="web-threads"
       className={`relative h-full w-full overflow-hidden ${className}`.trim()}
     />
   )

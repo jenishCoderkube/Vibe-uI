@@ -852,3 +852,65 @@ Vibe UI's InfiniteScroll component provides dynamic pre-fetching and smooth cont
 - **`triggerIndex`**: `number` — Index in children array to insert intersection trigger, enabling pre-fetching.
 - **`showScrollButtons`**: `boolean` (default `false`) — Renders sticky left/right arrow chevrons for horizontal scrolling.
 - **`scrollAmount`**: `number` (default `300`) — Distance in pixels to scroll container when navigation arrows are clicked.
+
+## Props
+
+### InfiniteScroll
+
+<PropsTable>
+  <PropRow
+    prop="hasMore"
+    type="boolean"
+    description="Whether more pages/items remain available to load."
+  />
+  <PropRow
+    prop="isLoading"
+    type="boolean"
+    description="Prevents duplicate fetch callbacks while an active request is in flight."
+  />
+  <PropRow
+    prop="loadMore"
+    type="() => void"
+    description="Callback invoked when the intersection sentinel enters the scroll viewport."
+  />
+  <PropRow
+    prop="direction"
+    type="'vertical' | 'horizontal'"
+    default="'vertical'"
+    description="Controls observer scroll axis and optional horizontal arrow navigation."
+  />
+  <PropRow
+    prop="threshold"
+    type="number"
+    default="0.1"
+    description="IntersectionObserver visibility ratio threshold (0 to 1)."
+  />
+  <PropRow
+    prop="rootMargin"
+    type="string"
+    default="'100px'"
+    description="Viewport margin used to trigger pre-fetching ahead of reaching the edge."
+  />
+  <PropRow
+    prop="triggerIndex"
+    type="number"
+    description="Optional child index at which the sentinel node is inserted for early pre-fetching."
+  />
+  <PropRow
+    prop="loadingTrigger"
+    type="React.ReactNode"
+    description="Custom loading indicator rendered at the sentinel while isLoading is true."
+  />
+  <PropRow
+    prop="showScrollButtons"
+    type="boolean"
+    default="false"
+    description="Renders left/right scroll navigation buttons when direction is horizontal."
+  />
+  <PropRow
+    prop="scrollAmount"
+    type="number"
+    default="300"
+    description="Pixel distance scrolled per horizontal navigation button click."
+  />
+</PropsTable>

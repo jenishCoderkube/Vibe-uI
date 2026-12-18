@@ -6,7 +6,7 @@ import { tv, type VariantProps } from 'tailwind-variants'
 import { cn } from '../lib/utils'
 
 const hoverCardContentVariants = tv({
-  base: 'z-50 w-64 rounded-md border p-4 shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
+  base: 'z-50 w-64 rounded-md border p-4 shadow-md outline-none motion-reduce:animate-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
   variants: {
     variant: {
       default: 'bg-popover text-popover-foreground border-border',
@@ -15,6 +15,8 @@ const hoverCardContentVariants = tv({
       retro:
         'border-2 border-foreground bg-background text-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] rounded-none',
       glow: 'bg-primary/5 border border-primary/30 shadow-[0_0_20px_rgba(168,85,247,0.15)] text-foreground',
+      cyberpunk:
+        'border border-emerald-500/70 bg-black text-emerald-400 font-mono shadow-[0_0_15px_rgba(16,185,129,0.2)] rounded-none',
     },
   },
   defaultVariants: {

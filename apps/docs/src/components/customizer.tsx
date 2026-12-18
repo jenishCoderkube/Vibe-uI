@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import {
   Paintbrush,
   X,
@@ -55,7 +56,16 @@ const RADIUS_OPTIONS = [
   { label: 'Round', value: '1' },
 ]
 
+const THEME_DEFAULTS: Record<string, { radius: string; blur: string }> = {
+  default: { radius: '0.5', blur: '8' },
+  glass: { radius: '0.75', blur: '16' },
+  glow: { radius: '0.75', blur: '12' },
+  retro: { radius: '0', blur: '0' },
+  cyberpunk: { radius: '0', blur: '4' },
+}
+
 export function Customizer() {
+  const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
   const [copied, setCopied] = useState(false)
 
@@ -64,15 +74,31 @@ export function Customizer() {
   const [radius, setRadius] = useState('0.5')
   const [blurIntensity, setBlurIntensity] = useState('8')
 
-  // Detect current theme on mount
+  // Restore persisted theme/radius/blur or detect class on mount
   useEffect(() => {
     if (typeof window === 'undefined') return
     const root = document.documentElement
-    const found = ['glass', 'retro', 'glow', 'cyberpunk'].find((t) =>
-      root.classList.contains(`theme-${t}`),
-    )
+    const themes = ['glass', 'retro', 'glow', 'cyberpunk']
+    const savedTheme = localStorage.getItem('vibe-active-theme')
+    const savedRadius = localStorage.getItem('vibe-theme-radius')
+    const savedBlur = localStorage.getItem('vibe-glass-blur')
+
+    if (savedTheme && ['default', ...themes].includes(savedTheme)) {
+      themes.forEach((t) => root.classList.remove(`theme-${t}`))
+      if (savedTheme !== 'default') {
+        root.classList.add(`theme-${savedTheme}`)
+      }
+      setActiveTheme(savedTheme)
+      setRadius(savedRadius ?? THEME_DEFAULTS[savedTheme].radius)
+      setBlurIntensity(savedBlur ?? THEME_DEFAULTS[savedTheme].blur)
+      return
+    }
+
+    const found = themes.find((t) => root.classList.contains(`theme-${t}`))
     if (found) {
       setActiveTheme(found)
+      setRadius(THEME_DEFAULTS[found].radius)
+      setBlurIntensity(THEME_DEFAULTS[found].blur)
     }
   }, [])
 
@@ -81,6 +107,10 @@ export function Customizer() {
     const root = document.documentElement
     root.style.setProperty('--radius', `${radius}rem`)
     root.style.setProperty('--glass-blur', `${blurIntensity}px`)
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('vibe-theme-radius', radius)
+      localStorage.setItem('vibe-glass-blur', blurIntensity)
+    }
   }, [radius, blurIntensity])
 
   const handleThemeChange = (theme: string) => {
@@ -93,14 +123,28 @@ export function Customizer() {
     if (theme !== 'default') {
       root.classList.add(`theme-${theme}`)
     }
+    const defaults = THEME_DEFAULTS[theme] || THEME_DEFAULTS.default
+    setRadius(defaults.radius)
+    setBlurIntensity(defaults.blur)
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('vibe-active-theme', theme)
+    }
   }
 
-  const copyCssVariables = () => {
-    const cssText = `@theme {
+  const getExportedCss = () => {
+    const presetLine =
+      activeTheme === 'default'
+        ? '/* Preset: Default */'
+        : `/* Preset: ${activeTheme} (apply class "theme-${activeTheme}" on <html>) */`
+    return `${presetLine}
+@theme {
   --radius: ${radius}rem;
   --glass-blur: ${blurIntensity}px;
 }`
-    navigator.clipboard.writeText(cssText)
+  }
+
+  const copyCssVariables = () => {
+    navigator.clipboard.writeText(getExportedCss())
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -110,6 +154,10 @@ export function Customizer() {
   const CheckIcon = Check as any
   const CopyIcon = Copy as any
   const blurPercentage = (Number(blurIntensity) / 24) * 100
+
+  if (pathname?.startsWith('/create')) {
+    return null
+  }
 
   return (
     <>
@@ -286,10 +334,7 @@ export function Customizer() {
               </div>
               <div className="relative">
                 <div className="p-4 text-[10px] font-mono whitespace-pre rounded-xl bg-[#09090b] text-[#e4e4e7] border border-[#27272a] overflow-x-auto leading-relaxed shadow-inner">
-                  {`@theme {
-  --radius: ${radius}rem;
-  --glass-blur: ${blurIntensity}px;
-}`}
+                  {getExportedCss()}
                 </div>
               </div>
             </div>

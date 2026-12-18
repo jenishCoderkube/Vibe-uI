@@ -1,0 +1,68 @@
+# Orbiting Circles
+
+A circular orbital animation component for showcasing integrations, tech stacks, and ecosystems cleanly with reduced-motion support.
+
+## Preview
+
+<ComponentPreview>
+  <OrbitingCirclesBasicDemo />
+
+```tsx
+import { OrbitingCircles } from '@/components/ui/orbiting-circles'
+import { Badge } from '@/components/ui/badge'
+
+export function OrbitingCirclesDemo() {
+  return (
+    <div className="relative flex h-64 w-64 items-center justify-center">
+      <span>Vibe UI</span>
+      <OrbitingCircles radius={70} duration={18}>
+        <Badge>UI</Badge>
+        <Badge>CLI</Badge>
+      </OrbitingCircles>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="orbiting-circles" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <OrbitingCirclesPresetsDemo />
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <OrbitingCirclesRealWorldDemo />
+</ComponentPreview>
+
+## Component Concept
+
+`OrbitingCircles` distributes child nodes evenly across a circle via CSS custom properties (`--angle`, `--radius`, `--duration`) and rotates them continuously on hardware-accelerated transforms with reduced-motion support.
+
+## Props
+
+<PropsTable>
+  <PropRow
+    prop="radius"
+    type="number"
+    default="120"
+    description="Orbit radius distance in pixels."
+  />
+  <PropRow
+    prop="duration"
+    type="number"
+    default="20"
+    description="Full rotation time in seconds."
+  />
+  <PropRow
+    prop="reverse"
+    type="boolean"
+    default="false"
+    description="Rotates counter-clockwise when true."
+  />
+</PropsTable>

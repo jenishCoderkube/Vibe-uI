@@ -1,0 +1,59 @@
+# Terminal
+
+An animated interactive CLI terminal window with sequenced commands (`TerminalCommand`, `TerminalLine`) and Vibe UI aesthetic presets.
+
+## Preview
+
+<ComponentPreview>
+  <TerminalBasicDemo />
+
+```tsx
+import { Terminal, TerminalCommand, TerminalLine } from '@/components/ui/terminal'
+
+export function TerminalDemo() {
+  return (
+    <Terminal title="vibe-ui-kit">
+      <TerminalCommand>$ npx vibe-ui-kit init --preset glass</TerminalCommand>
+      <TerminalLine delay={400}>✓ Created utilities helper</TerminalLine>
+      <TerminalLine delay={800}>✓ Configured OKLCH tokens</TerminalLine>
+    </Terminal>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="terminal" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <TerminalPresetsDemo />
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <TerminalRealWorldDemo />
+</ComponentPreview>
+
+## Component Concept
+
+`Terminal` simulates an OS CLI window and composes `TerminalCommand` (character-by-character typing) with sequenced `TerminalLine` entries synchronized to aesthetic preset surfaces.
+
+## Props
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Styles the terminal window border, shadow, and prompt surface."
+  />
+  <PropRow
+    prop="title"
+    type="string"
+    default="undefined"
+    description="Optional window header label."
+  />
+</PropsTable>

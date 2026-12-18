@@ -473,6 +473,7 @@ export const LightTunnel: React.FC<LightTunnelProps> = ({
   return (
     <div
       ref={containerRef}
+      data-slot="light-tunnel"
       className={`relative h-full w-full overflow-hidden ${className}`.trim()}
     />
   )

@@ -60,7 +60,7 @@ const Marquee = React.forwardRef<HTMLDivElement, MarqueeProps>(
               willChange: 'transform',
             }}
             className={cn(
-              'flex shrink-0 justify-around [gap:var(--gap)] transform-gpu',
+              'flex shrink-0 justify-around [gap:var(--gap)] transform-gpu motion-reduce:animate-none',
               isVertical
                 ? 'flex-col pb-[var(--gap)] animate-marquee-vertical'
                 : 'flex-row pr-[var(--gap)] animate-marquee',

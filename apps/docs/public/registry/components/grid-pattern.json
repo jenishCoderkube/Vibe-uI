@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "grid-pattern",
+  "type": "registry:ui",
+  "title": "Grid Pattern",
+  "category": "backgrounds",
+  "dependencies": [
+    "tailwind-variants",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "grid-pattern.tsx",
+      "path": "components/ui/grid-pattern.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { tv, type VariantProps } from 'tailwind-variants'\nimport { cn } from '../lib/utils'\n\nconst gridPatternVariants = tv({\n  base: 'pointer-events-none absolute inset-0 h-full w-full',\n  variants: {\n    variant: {\n      default: 'fill-neutral-400/20 stroke-neutral-400/35 dark:stroke-neutral-700/45',\n      glass: 'fill-sky-400/15 stroke-sky-400/30',\n      glow: 'fill-purple-500/20 stroke-purple-500/35',\n      retro: 'fill-amber-500/25 stroke-foreground/45',\n      cyberpunk: 'fill-emerald-500/20 stroke-emerald-500/40',\n    },\n  },\n  defaultVariants: {\n    variant: 'default',\n  },\n})\n\nexport interface GridPatternProps\n  extends\n    React.SVGProps<SVGSVGElement>,\n    VariantProps<typeof gridPatternVariants> {\n  width?: number\n  height?: number\n  x?: number\n  y?: number\n  strokeDasharray?: string\n  squares?: Array<[number, number]>\n}\n\nfunction GridPattern({\n  width = 36,\n  height = 36,\n  x = -1,\n  y = -1,\n  strokeDasharray = '0',\n  squares,\n  variant = 'default',\n  className,\n  ...props\n}: GridPatternProps) {\n  const id = React.useId()\n\n  return (\n    <svg\n      aria-hidden=\"true\"\n      data-slot=\"grid-pattern\"\n      data-variant={variant}\n      className={cn(gridPatternVariants({ variant }), className)}\n      {...props}\n    >\n      <defs>\n        <pattern\n          id={id}\n          width={width}\n          height={height}\n          patternUnits=\"userSpaceOnUse\"\n          x={x}\n          y={y}\n        >\n          <path\n            d={`M.5 ${height}V.5H${width}`}\n            fill=\"none\"\n            strokeDasharray={strokeDasharray}\n          />\n        </pattern>\n      </defs>\n      <rect width=\"100%\" height=\"100%\" strokeWidth={0} fill={`url(#${id})`} />\n      {squares && (\n        <svg x={x} y={y} className=\"overflow-visible\">\n          {squares.map(([sqX, sqY], idx) => (\n            <rect\n              strokeWidth=\"0\"\n              key={`${sqX}-${sqY}-${idx}`}\n              width={width - 1}\n              height={height - 1}\n              x={sqX * width + 1}\n              y={sqY * height + 1}\n            />\n          ))}\n        </svg>\n      )}\n    </svg>\n  )\n}\nGridPattern.displayName = 'GridPattern'\n\nexport { GridPattern, gridPatternVariants }\n"
+    }
+  ]
+}

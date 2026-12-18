@@ -1,0 +1,58 @@
+# Dot Pattern
+
+A lightweight, GPU-friendly SVG dot matrix backdrop with optional pulse glow and Vibe UI theme variants.
+
+## Preview
+
+<ComponentPreview noPadding>
+  <DotPatternBasicDemo />
+
+```tsx
+import { DotPattern } from '@/components/ui/dot-pattern'
+
+export function DotPatternDemo() {
+  return (
+    <div className="relative flex h-[400px] w-full items-center justify-center overflow-hidden bg-background">
+      <DotPattern glow />
+      <span className="relative z-10 text-xl font-bold">Dot Pattern</span>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="dot-pattern" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <DotPatternPresetsDemo />
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <DotPatternRealWorldDemo />
+</ComponentPreview>
+
+## Component Concept
+
+`DotPattern` renders a resolution-independent repeating SVG `<pattern>` radial dot matrix with optional reduced-motion-safe pulse animation and preset color tokens.
+
+## Props
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Applies preset fill colors across the SVG pattern dots."
+  />
+  <PropRow
+    prop="glow"
+    type="boolean"
+    default="false"
+    description="Adds subtle reduced-motion-safe pulse animation to the dot pattern."
+  />
+</PropsTable>

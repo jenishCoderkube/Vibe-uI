@@ -45,6 +45,11 @@ export const docsConfig: DocsConfig = {
           href: '/docs/cli',
         },
         {
+          title: 'Create / Presets',
+          href: '/create',
+          isNew: true,
+        },
+        {
           title: 'Dark Mode',
           href: '/docs/dark-mode',
         },
@@ -144,9 +149,13 @@ export const docsConfig: DocsConfig = {
           href: '/docs/components/drawer',
         },
         {
+          title: 'Field',
+          href: '/docs/components/field',
+          isNew: true,
+        },
+        {
           title: 'Form',
           href: '/docs/components/form',
-          isNew: true,
         },
         {
           title: 'Sheet',
@@ -167,6 +176,11 @@ export const docsConfig: DocsConfig = {
         {
           title: 'Input',
           href: '/docs/components/input',
+        },
+        {
+          title: 'Input Group',
+          href: '/docs/components/input-group',
+          isNew: true,
         },
         {
           title: 'Input OTP',
@@ -205,6 +219,11 @@ export const docsConfig: DocsConfig = {
           href: '/docs/components/multi-select',
         },
         {
+          title: 'Navigation Menu',
+          href: '/docs/components/navigation-menu',
+          isNew: true,
+        },
+        {
           title: 'Pagination',
           href: '/docs/components/pagination',
         },
@@ -219,6 +238,11 @@ export const docsConfig: DocsConfig = {
         {
           title: 'Radio Group',
           href: '/docs/components/radio-group',
+        },
+        {
+          title: 'Resizable',
+          href: '/docs/components/resizable',
+          isNew: true,
         },
         {
           title: 'Scroll Area',
@@ -243,6 +267,11 @@ export const docsConfig: DocsConfig = {
         {
           title: 'Slider',
           href: '/docs/components/slider',
+        },
+        {
+          title: 'Sonner',
+          href: '/docs/components/sonner',
+          isNew: true,
         },
         {
           title: 'Spinner',
@@ -284,6 +313,11 @@ export const docsConfig: DocsConfig = {
         {
           title: 'Toggle',
           href: '/docs/components/toggle',
+        },
+        {
+          title: 'Toggle Group',
+          href: '/docs/components/toggle-group',
+          isNew: true,
         },
         {
           title: 'Tooltip',
@@ -355,8 +389,33 @@ export const docsConfig: DocsConfig = {
           href: '/docs/animations/number-ticker',
         },
         {
+          title: 'Animated Beam',
+          href: '/docs/animations/animated-beam',
+          isNew: true,
+        },
+        {
           title: 'Animated Gradient Text',
           href: '/docs/animations/animated-gradient-text',
+        },
+        {
+          title: 'Animated List',
+          href: '/docs/animations/animated-list',
+          isNew: true,
+        },
+        {
+          title: 'Dock',
+          href: '/docs/animations/dock',
+          isNew: true,
+        },
+        {
+          title: 'Orbiting Circles',
+          href: '/docs/animations/orbiting-circles',
+          isNew: true,
+        },
+        {
+          title: 'Terminal',
+          href: '/docs/animations/terminal',
+          isNew: true,
         },
         {
           title: 'Comic Text',
@@ -395,6 +454,16 @@ export const docsConfig: DocsConfig = {
     {
       title: 'Backgrounds',
       items: [
+        {
+          title: 'Dot Pattern',
+          href: '/docs/backgrounds/dot-pattern',
+          isNew: true,
+        },
+        {
+          title: 'Grid Pattern',
+          href: '/docs/backgrounds/grid-pattern',
+          isNew: true,
+        },
         {
           title: 'Light Tunnel',
           href: '/docs/backgrounds/light-tunnel',

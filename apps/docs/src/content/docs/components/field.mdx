@@ -1,0 +1,149 @@
+# Field
+
+A composable set of form layout primitives (`Field`, `FieldGroup`, `FieldLabel`, `FieldDescription`, `FieldError`, `FieldSet`, `FieldLegend`, `FieldSeparator`) that works standalone or alongside any validation library.
+
+## Preview
+
+<ComponentPreview>
+  <FieldDemoBasic />
+
+```tsx
+import {
+  Field,
+  FieldGroup,
+  FieldLabel,
+  FieldDescription,
+  FieldError,
+} from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+
+export function FieldDemo() {
+  return (
+    <FieldGroup className="max-w-sm">
+      <Field>
+        <FieldLabel htmlFor="field-email">Work Email</FieldLabel>
+        <Input id="field-email" type="email" placeholder="alex@company.com" />
+        <FieldDescription>
+          Used for workspace invites and security alerts.
+        </FieldDescription>
+      </Field>
+      <Field invalid>
+        <FieldLabel htmlFor="field-token">API Key</FieldLabel>
+        <Input id="field-token" aria-invalid="true" defaultValue="vk_test_invalid" />
+        <FieldError errors={[{ message: 'API key has expired or is revoked.' }]} />
+      </Field>
+    </FieldGroup>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="field" />
+
+## Aesthetic Presets
+
+Use `FieldSet` with `variant` presets (`glass`, `glow`, `retro`, `cyberpunk`) in a 2x2 showcase grid to style related form fields.
+
+<ComponentPreview>
+  <FieldDemoPresets />
+
+```tsx
+import { FieldSet, FieldLegend, Field, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+
+export function FieldPresetsDemo() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <FieldSet variant="glass">
+        <FieldLegend>Glass FieldSet</FieldLegend>
+        <Field>
+          <FieldLabel htmlFor="fg-glass">Workspace Name</FieldLabel>
+          <Input id="fg-glass" variant="glass" placeholder="Acme Studio" />
+        </Field>
+      </FieldSet>
+      <FieldSet variant="glow">
+        <FieldLegend>Glow FieldSet</FieldLegend>
+        <Field>
+          <FieldLabel htmlFor="fg-glow">Workspace Name</FieldLabel>
+          <Input id="fg-glow" variant="glow" placeholder="Neon Labs" />
+        </Field>
+      </FieldSet>
+      <FieldSet variant="retro">
+        <FieldLegend>Retro FieldSet</FieldLegend>
+        <Field>
+          <FieldLabel htmlFor="fg-retro">Workspace Name</FieldLabel>
+          <Input id="fg-retro" variant="retro" placeholder="PIXEL_STUDIO" />
+        </Field>
+      </FieldSet>
+      <FieldSet variant="cyberpunk">
+        <FieldLegend>Cyberpunk FieldSet</FieldLegend>
+        <Field>
+          <FieldLabel htmlFor="fg-cyber">NODE_ALIAS</FieldLabel>
+          <Input id="fg-cyber" variant="cyberpunk" placeholder="node_01.sys" />
+        </Field>
+      </FieldSet>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <FieldDemoRealWorld />
+
+```tsx
+import {
+  FieldSet,
+  FieldLegend,
+  FieldGroup,
+  Field,
+  FieldLabel,
+  FieldDescription,
+  FieldSeparator,
+  FieldError,
+} from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { Switch } from '@/components/ui/switch'
+import { Textarea } from '@/components/ui/textarea'
+import { Button } from '@/components/ui/button'
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+Vibe UI's `Field` system splits form layout (`Field`, `FieldGroup`, `FieldSet`) cleanly from semantic labeling and validation (`FieldLabel`, `FieldDescription`, `FieldError`) using `data-slot` and `data-invalid` attributes for seamless form-library compatibility.
+
+## Props
+
+### Field
+
+<PropsTable>
+  <PropRow
+    prop="orientation"
+    type="'vertical' | 'horizontal' | 'responsive'"
+    default="'vertical'"
+    description="Controls the layout direction of the label and control."
+  />
+  <PropRow
+    prop="invalid"
+    type="boolean"
+    default="false"
+    description="Applies destructive error styling via data-invalid='true'."
+  />
+</PropsTable>
+
+### FieldSet
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Applies Vibe UI's aesthetic preset styling to the fieldset container."
+  />
+</PropsTable>

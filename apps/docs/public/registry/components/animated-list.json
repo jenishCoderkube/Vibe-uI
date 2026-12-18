@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-list",
+  "type": "registry:ui",
+  "title": "Animated List",
+  "category": "animations",
+  "dependencies": [
+    "tailwind-variants",
+    "clsx",
+    "tailwind-merge",
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "animated-list.tsx",
+      "path": "components/ui/animated-list.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { cn } from '../lib/utils'\n\nexport function AnimatedListItem({\n  children,\n}: {\n  children: React.ReactNode\n}) {\n  return (\n    <motion.div\n      data-slot=\"animated-list-item\"\n      initial={{ scale: 0.92, opacity: 0, y: -12 }}\n      animate={{ scale: 1, opacity: 1, y: 0 }}\n      exit={{ scale: 0.92, opacity: 0 }}\n      transition={{ type: 'spring', stiffness: 350, damping: 32 }}\n      layout\n      className=\"mx-auto w-full\"\n    >\n      {children}\n    </motion.div>\n  )\n}\n\nexport interface AnimatedListProps\n  extends React.HTMLAttributes<HTMLDivElement> {\n  children: React.ReactNode\n  delay?: number\n}\n\nexport const AnimatedList = React.memo(\n  ({\n    children,\n    className,\n    delay = 1000,\n    ...props\n  }: AnimatedListProps) => {\n    const [index, setIndex] = React.useState(0)\n    const childrenArray = React.useMemo(\n      () => React.Children.toArray(children),\n      [children],\n    )\n\n    React.useEffect(() => {\n      if (index < childrenArray.length - 1) {\n        const timeout = setTimeout(() => {\n          setIndex((prevIndex) => (prevIndex + 1) % childrenArray.length)\n        }, delay)\n        return () => clearTimeout(timeout)\n      }\n    }, [index, delay, childrenArray.length])\n\n    const itemsToShow = React.useMemo(() => {\n      return childrenArray.slice(0, index + 1).reverse()\n    }, [index, childrenArray])\n\n    return (\n      <div\n        data-slot=\"animated-list\"\n        className={cn('flex flex-col items-center gap-3', className)}\n        {...props}\n      >\n        <AnimatePresence>\n          {itemsToShow.map((item) => (\n            <AnimatedListItem\n              key={(item as React.ReactElement).key ?? String(index)}\n            >\n              {item}\n            </AnimatedListItem>\n          ))}\n        </AnimatePresence>\n      </div>\n    )\n  },\n)\nAnimatedList.displayName = 'AnimatedList'\n"
+    }
+  ]
+}

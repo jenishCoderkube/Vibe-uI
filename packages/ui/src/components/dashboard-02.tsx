@@ -26,7 +26,10 @@ import { Drawer, DrawerContent, DrawerTrigger } from './drawer'
 
 export function DashboardBlock02() {
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
+    <div
+      data-slot="dashboard-02"
+      className="flex min-h-screen w-full flex-col bg-background text-foreground"
+    >
       {/* Top Header Bar */}
       <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-border bg-background/95 px-4 backdrop-blur-md md:px-6">
         <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">

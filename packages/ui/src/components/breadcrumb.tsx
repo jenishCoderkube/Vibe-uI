@@ -16,6 +16,8 @@ const breadcrumbVariants = tv({
       retro:
         'border-2 border-foreground bg-background text-foreground px-3 py-1.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] rounded-none w-fit',
       glow: 'bg-primary/5 border border-primary/20 px-3 py-1.5 rounded-lg w-fit shadow-[0_0_12px_rgba(168,85,247,0.05)]',
+      cyberpunk:
+        'border border-emerald-500/60 bg-black text-emerald-400 font-mono px-3 py-1.5 rounded-none w-fit shadow-[0_0_12px_rgba(16,185,129,0.15)]',
     },
   },
   defaultVariants: {

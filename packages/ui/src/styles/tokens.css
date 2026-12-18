@@ -76,6 +76,7 @@
   --animate-shine: shine var(--shine-duration, 0.75s) ease-in-out;
   --animate-progress: progress var(--progress-duration, 2s) ease-in-out infinite;
   --animate-caret-blink: caret-blink 1.25s ease-out infinite;
+  --animate-orbit: orbit calc(var(--duration, 20) * 1s) linear infinite;
 
 
   @keyframes accordion-down {
@@ -209,6 +210,14 @@
   @keyframes caret-blink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
+  }
+  @keyframes orbit {
+    0% {
+      transform: rotate(calc(var(--angle, 0) * 1deg)) translateY(calc(var(--radius, 120) * 1px)) rotate(calc(var(--angle, 0) * -1deg));
+    }
+    100% {
+      transform: rotate(calc(var(--angle, 0) * 1deg + 360deg)) translateY(calc(var(--radius, 120) * 1px)) rotate(calc((var(--angle, 0) * -1deg) - 360deg));
+    }
   }
   @keyframes page-item-pop {
     from { opacity: 0; transform: scale(0.9) translateY(4px); }

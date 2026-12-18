@@ -6,7 +6,7 @@ import { tv, type VariantProps } from 'tailwind-variants'
 import { cn } from '../lib/utils'
 
 const multiSelectVariants = tv({
-  base: 'flex min-h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-1.5 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-200 select-none cursor-pointer',
+  base: 'flex min-h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-1.5 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 transition-all duration-200 select-none cursor-pointer',
   variants: {
     variant: {
       default: 'border-border bg-background hover:bg-accent/30',
@@ -15,6 +15,8 @@ const multiSelectVariants = tv({
       retro:
         'border-2 border-foreground bg-background text-foreground shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:hover:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] dark:active:shadow-[1px_1px_0px_0px_rgba(255,255,255,1)]',
       glow: 'bg-primary/10 border border-primary/45 text-primary shadow-[0_0_12px_rgba(168,85,247,0.15)] hover:shadow-[0_0_18px_rgba(168,85,247,0.3)]',
+      cyberpunk:
+        'border border-emerald-500/70 bg-black text-emerald-400 font-mono shadow-[0_0_12px_rgba(16,185,129,0.2)] rounded-none',
     },
   },
   defaultVariants: {
@@ -28,7 +30,7 @@ interface MultiSelectContextValue {
   isOpen: boolean
   setIsOpen: (open: boolean) => void
   toggleValue: (value: string, label: string) => void
-  variant?: 'default' | 'glass' | 'retro' | 'glow'
+  variant?: 'default' | 'glass' | 'retro' | 'glow' | 'cyberpunk'
   searchQuery: string
   setSearchQuery: (query: string) => void
   optionLabels: Record<string, string>
@@ -321,6 +323,8 @@ export const MultiSelectContent = React.forwardRef<
           'border-2 border-foreground bg-background rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]',
         variant === 'glow' &&
           'border-primary/45 shadow-[0_0_20px_rgba(168,85,247,0.25)] bg-popover',
+        variant === 'cyberpunk' &&
+          'border border-emerald-500/70 bg-black text-emerald-400 font-mono shadow-[0_0_15px_rgba(16,185,129,0.2)] rounded-none',
         className,
       )}
       {...props}

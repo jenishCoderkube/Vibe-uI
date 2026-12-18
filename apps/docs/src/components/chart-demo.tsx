@@ -66,7 +66,7 @@ function AnimateOnReveal({ children }: { children: React.ReactNode }) {
       {isIntersecting ? (
         children
       ) : (
-        <div className="h-[200px] sm:h-[300px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 border border-border rounded-xl animate-pulse" />
+        <div className="h-[200px] sm:h-[300px] w-full bg-muted/20 border border-border rounded-xl animate-pulse" />
       )}
     </div>
   )
@@ -98,7 +98,7 @@ export function AreaChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <AreaChart data={chartData} margin={{ left: 0, right: 12 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -158,7 +158,7 @@ export function StackedAreaChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <AreaChart data={chartData} margin={{ left: 0, right: 12 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -214,7 +214,7 @@ export function SimpleAreaChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <AreaChart data={chartData} margin={{ left: 0, right: 12 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -275,7 +275,7 @@ export function InteractiveAreaChartDemo() {
 
   return (
     <AnimateOnReveal>
-      <div className="flex flex-col w-full bg-zinc-50/50 dark:bg-zinc-950/40 border border-border rounded-xl p-4 gap-4">
+      <div className="flex flex-col w-full bg-muted/20 border border-border rounded-xl p-4 gap-4">
         <div className="flex justify-between items-center border-b border-border pb-4">
           <div>
             <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
@@ -349,7 +349,7 @@ export function BarChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <BarChart data={chartData} margin={{ left: 0, right: 12 }}>
           <CartesianGrid vertical={false} />
@@ -390,7 +390,7 @@ export function HorizontalBarChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <BarChart data={chartData} layout="vertical" margin={{ left: 10 }}>
           <CartesianGrid horizontal={false} />
@@ -436,7 +436,7 @@ export function StackedBarChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <BarChart data={chartData} margin={{ left: 0, right: 12 }}>
           <CartesianGrid vertical={false} />
@@ -484,7 +484,7 @@ export function HorizontalStackedBarChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <BarChart data={chartData} layout="vertical">
           <CartesianGrid strokeDasharray="3 3" horizontal={false} />
@@ -545,7 +545,7 @@ export function InteractiveBarChartDemo() {
 
   return (
     <AnimateOnReveal>
-      <div className="flex flex-col w-full bg-zinc-50/50 dark:bg-zinc-950/40 border border-border rounded-xl p-4 gap-4">
+      <div className="flex flex-col w-full bg-muted/20 border border-border rounded-xl p-4 gap-4">
         <div className="flex justify-between items-center border-b border-border pb-4">
           <div>
             <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
@@ -615,7 +615,7 @@ export function LinearBarChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <BarChart data={chartData} layout="vertical">
           <CartesianGrid strokeDasharray="3 3" horizontal={false} />
@@ -666,7 +666,7 @@ export function BiaxialBarChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <BarChart data={chartData} margin={{ left: 0, right: 0 }}>
           <CartesianGrid vertical={false} />
@@ -727,7 +727,7 @@ export function BarChartCustomLabelDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <BarChart data={chartData} margin={{ left: 0, right: 12 }}>
           <CartesianGrid vertical={false} />
@@ -778,7 +778,7 @@ export function LineChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <LineChart data={chartData} margin={{ left: -10, right: 12 }}>
           <CartesianGrid vertical={false} />
@@ -830,7 +830,7 @@ export function InteractiveLineChartDemo() {
 
   return (
     <AnimateOnReveal>
-      <div className="flex flex-col w-full bg-zinc-50/50 dark:bg-zinc-950/40 border border-border rounded-xl p-4 gap-4">
+      <div className="flex flex-col w-full bg-muted/20 border border-border rounded-xl p-4 gap-4">
         <div className="flex justify-between items-center border-b border-border pb-4">
           <div>
             <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
@@ -907,7 +907,7 @@ export function MultiLineChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <LineChart data={chartData} margin={{ left: 0, right: 12 }}>
           <CartesianGrid vertical={false} />
@@ -961,7 +961,7 @@ export function StepLineChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <LineChart data={chartData} margin={{ left: 0, right: 12 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -1007,7 +1007,7 @@ export function BiaxialLineChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <LineChart data={chartData}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -1071,7 +1071,7 @@ export function DashedLineChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <LineChart data={chartData} margin={{ left: 12, right: 12 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -1114,7 +1114,7 @@ export function CustomDotLineChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <LineChart data={chartData} margin={{ left: 12, right: 12 }}>
           <CartesianGrid vertical={false} />
@@ -1172,7 +1172,7 @@ export function PieChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <PieChart>
           <ChartTooltip
@@ -1252,7 +1252,7 @@ export function PieChartCustomLabelDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <PieChart>
           <ChartTooltip
@@ -1301,7 +1301,7 @@ export function PieChartCustomLegendDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <PieChart>
           <ChartTooltip
@@ -1415,7 +1415,7 @@ export function PieChartCustomActiveShapeDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <PieChart>
           <Pie
@@ -1457,7 +1457,7 @@ export function RadarChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <RadarChart data={chartData}>
           <PolarGrid stroke="hsl(var(--border))" />
@@ -1512,7 +1512,7 @@ export function InteractiveRadarChartDemo() {
 
   return (
     <AnimateOnReveal>
-      <div className="flex flex-col w-full bg-zinc-50/50 dark:bg-zinc-950/40 border border-border rounded-xl p-4 gap-4">
+      <div className="flex flex-col w-full bg-muted/20 border border-border rounded-xl p-4 gap-4">
         <div className="flex justify-between items-center border-b border-border pb-4">
           <div>
             <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
@@ -1597,7 +1597,7 @@ export function RadialChartSimpleDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square max-h-[250px] bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="mx-auto aspect-square max-h-[250px] bg-muted/20 p-4 border border-border rounded-xl"
       >
         <RadialBarChart data={chartData} innerRadius={30} outerRadius={110}>
           <ChartTooltip
@@ -1651,7 +1651,7 @@ export function RadialChartLabelDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square max-h-[250px] bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="mx-auto aspect-square max-h-[250px] bg-muted/20 p-4 border border-border rounded-xl"
       >
         <RadialBarChart
           data={chartData}
@@ -1718,7 +1718,7 @@ export function RadialChartGridDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square max-h-[250px] bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="mx-auto aspect-square max-h-[250px] bg-muted/20 p-4 border border-border rounded-xl"
       >
         <RadialBarChart data={chartData} innerRadius={30} outerRadius={100}>
           <ChartTooltip
@@ -1753,7 +1753,7 @@ export function RadialChartTextDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square max-h-[250px] bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="mx-auto aspect-square max-h-[250px] bg-muted/20 p-4 border border-border rounded-xl"
       >
         <RadialBarChart
           data={chartData}
@@ -1827,7 +1827,7 @@ export function RadialChartShapeDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square max-h-[250px] bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="mx-auto aspect-square max-h-[250px] bg-muted/20 p-4 border border-border rounded-xl"
       >
         <RadialBarChart
           data={chartData}
@@ -1900,7 +1900,7 @@ export function RadialChartStackedDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square w-full max-w-[250px] bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="mx-auto aspect-square w-full max-w-[250px] bg-muted/20 p-4 border border-border rounded-xl"
       >
         <RadialBarChart
           data={chartData}
@@ -1988,7 +1988,7 @@ export function ComposedChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <ComposedChart data={chartData} margin={{ left: 0, right: 12 }}>
           <CartesianGrid vertical={false} />
@@ -2047,7 +2047,7 @@ export function StackedComposedChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <ComposedChart data={chartData} margin={{ left: 0, right: 12 }}>
           <CartesianGrid vertical={false} />
@@ -2100,7 +2100,7 @@ export function ComposedLineScatterChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <ComposedChart
           data={chartData}
@@ -2150,7 +2150,7 @@ export function BiaxialComposedChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <ComposedChart data={chartData} margin={{ left: 0, right: 0 }}>
           <CartesianGrid vertical={false} />
@@ -2217,7 +2217,7 @@ export function ScatterChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <ScatterChart margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
           <CartesianGrid />
@@ -2285,7 +2285,7 @@ export function AreaChartGradientDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <AreaChart data={chartData} margin={{ left: 12, right: 12 }}>
           <CartesianGrid vertical={false} />
@@ -2371,7 +2371,7 @@ export function AreaChartLegendDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <AreaChart data={chartData} margin={{ left: 12, right: 12 }}>
           <CartesianGrid vertical={false} />
@@ -2449,7 +2449,7 @@ export function BarChartMixedDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <BarChart data={chartData} layout="vertical" margin={{ left: 0 }}>
           <YAxis
@@ -2495,7 +2495,7 @@ export function BarChartNegativeDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <BarChart data={chartData}>
           <CartesianGrid vertical={false} />
@@ -2544,7 +2544,7 @@ export function LineChartDotsDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <LineChart data={chartData} margin={{ left: 12, right: 12 }}>
           <CartesianGrid vertical={false} />
@@ -2593,7 +2593,7 @@ export function AreaChartLinearDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <AreaChart data={chartData} margin={{ left: 12, right: 12 }}>
           <CartesianGrid vertical={false} />
@@ -2641,7 +2641,7 @@ export function AreaChartStepDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <AreaChart data={chartData} margin={{ left: 12, right: 12 }}>
           <CartesianGrid vertical={false} />
@@ -2694,7 +2694,7 @@ export function AreaChartStackedExpandDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <AreaChart
           data={chartData}
@@ -2782,7 +2782,7 @@ export function BarChartActiveDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <BarChart data={chartData}>
           <CartesianGrid vertical={false} />
@@ -2848,7 +2848,7 @@ export function BarChartMultipleDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <BarChart data={chartData}>
           <CartesianGrid vertical={false} />
@@ -2891,7 +2891,7 @@ export function BarChartLabelDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <BarChart data={chartData} margin={{ top: 20 }}>
           <CartesianGrid vertical={false} />
@@ -2940,7 +2940,7 @@ export function LineChartLinearDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <LineChart data={chartData} margin={{ left: 12, right: 12 }}>
           <CartesianGrid vertical={false} />
@@ -2988,7 +2988,7 @@ export function LineChartStepDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <LineChart data={chartData} margin={{ left: 12, right: 12 }}>
           <CartesianGrid vertical={false} />
@@ -3040,7 +3040,7 @@ export function LineChartMultipleDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <LineChart data={chartData} margin={{ left: 12, right: 12 }}>
           <CartesianGrid vertical={false} />
@@ -3093,7 +3093,7 @@ export function PieChartSimpleDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square max-h-[250px] bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="mx-auto aspect-square max-h-[250px] bg-muted/20 p-4 border border-border rounded-xl"
       >
         <PieChart>
           <ChartTooltip
@@ -3128,7 +3128,7 @@ export function PieChartStackedDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square max-h-[250px] bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="mx-auto aspect-square max-h-[250px] bg-muted/20 p-4 border border-border rounded-xl"
       >
         <PieChart>
           <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
@@ -3172,7 +3172,7 @@ export function PieChartDonutActiveDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square max-h-[250px] bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="mx-auto aspect-square max-h-[250px] bg-muted/20 p-4 border border-border rounded-xl"
       >
         <PieChart>
           <ChartTooltip
@@ -3235,7 +3235,7 @@ export function RadarChartDotsDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square max-h-[250px] bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="mx-auto aspect-square max-h-[250px] bg-muted/20 p-4 border border-border rounded-xl"
       >
         <RadarChart data={chartData}>
           <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
@@ -3277,7 +3277,7 @@ export function RadarChartLinesOnlyDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square max-h-[250px] bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="mx-auto aspect-square max-h-[250px] bg-muted/20 p-4 border border-border rounded-xl"
       >
         <RadarChart data={chartData}>
           <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
@@ -3325,7 +3325,7 @@ export function RadarChartLegendDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square max-h-[250px] bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="mx-auto aspect-square max-h-[250px] bg-muted/20 p-4 border border-border rounded-xl"
       >
         <RadarChart data={chartData}>
           <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
@@ -3363,7 +3363,7 @@ export function RadialChartAngleDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square max-h-[250px] bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="mx-auto aspect-square max-h-[250px] bg-muted/20 p-4 border border-border rounded-xl"
       >
         <RadialBarChart
           data={chartData}
@@ -3400,7 +3400,7 @@ export function RadialChartIconDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square max-h-[250px] bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="mx-auto aspect-square max-h-[250px] bg-muted/20 p-4 border border-border rounded-xl"
       >
         <RadialBarChart data={chartData} innerRadius={30} outerRadius={100}>
           <ChartTooltip
@@ -3430,7 +3430,7 @@ export function RadialChartLegendDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square max-h-[250px] bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="mx-auto aspect-square max-h-[250px] bg-muted/20 p-4 border border-border rounded-xl"
       >
         <RadialBarChart data={chartData} innerRadius={40} outerRadius={90}>
           <ChartTooltip
@@ -3467,7 +3467,7 @@ export function ComposedChartInteractiveDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <ComposedChart data={chartData}>
           <CartesianGrid vertical={false} />
@@ -3514,7 +3514,7 @@ export function ComposedChartHorizontalDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <ComposedChart data={chartData} layout="vertical" margin={{ left: 20 }}>
           <CartesianGrid strokeDasharray="3 3" />
@@ -3566,7 +3566,7 @@ export function ComposedChartCustomLabelDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <ComposedChart data={chartData}>
           <CartesianGrid vertical={false} />
@@ -3622,7 +3622,7 @@ export function ScatterChartSimpleDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <ScatterChart margin={{ left: 0 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -3683,7 +3683,7 @@ export function ScatterChartMultipleDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <ScatterChart margin={{ left: 0 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -3733,7 +3733,7 @@ export function ScatterChartLabelDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <ScatterChart margin={{ left: 0 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -3796,7 +3796,7 @@ export function BubbleChartDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <ScatterChart margin={{ left: 0 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -3848,7 +3848,7 @@ export function ScatterChartTrendLineDemo() {
     <AnimateOnReveal>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] w-full bg-zinc-50/50 dark:bg-zinc-950/40 p-4 border border-border rounded-xl"
+        className="min-h-[200px] w-full bg-muted/20 p-4 border border-border rounded-xl"
       >
         <ScatterChart margin={{ left: 0 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />

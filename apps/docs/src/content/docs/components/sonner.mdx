@@ -1,0 +1,67 @@
+# Sonner
+
+An imperative stacked toast notification queue (`Toaster` + `toast()`) with automatic dismissal, action buttons, and Vibe UI preset variants.
+
+## Preview
+
+<ComponentPreview>
+  <SonnerBasicDemo />
+
+```tsx
+import { Toaster, toast } from '@/components/ui/sonner'
+import { Button } from '@/components/ui/button'
+
+export function SonnerDemo() {
+  return (
+    <>
+      <Toaster variant="glass" />
+      <Button
+        onClick={() =>
+          toast.success('Event has been created', {
+            description: 'Sunday, December 03 at 9:00 AM',
+          })
+        }
+      >
+        Show Toast
+      </Button>
+    </>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="sonner" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <SonnerPresetsDemo />
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <SonnerRealWorldDemo />
+</ComponentPreview>
+
+## Component Concept
+
+`Sonner` combines an imperative `toast()` queue manager with a declarative `<Toaster />` viewport that auto-dismisses, caps visible stack items, and styles cards cleanly across all five Vibe UI presets.
+
+## Props
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Styles rendered notification cards inside the Toaster stack."
+  />
+  <PropRow
+    prop="position"
+    type="'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'"
+    default="'bottom-right'"
+    description="Viewport corner anchor for notification stacking."
+  />
+</PropsTable>

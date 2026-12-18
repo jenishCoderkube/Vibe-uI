@@ -23,13 +23,13 @@ Traditional UI libraries force you to adopt restrictive abstractions, oversized 
 Initialize Vibe UI in any React, Next.js, Vite, or Remix project in seconds:
 
 ```bash
-# 1. Initialize Vibe UI configuration and theme tokens
-npx vibe-ui-kit init
+# 1. Initialize Vibe UI (optionally pass a style or /create --preset code)
+npx vibe-ui-kit init --preset glass
 
 # 2. Add individual components directly to your workspace
-npx vibe-ui-kit add button card dialog
+npx vibe-ui-kit add button card dialog field input-group
 
-# 3. Explore all 94 items directly in your terminal
+# 3. Explore all items directly in your terminal
 npx vibe-ui-kit list
 
 # 4. Compare your local components against the upstream registry
@@ -39,26 +39,28 @@ npx vibe-ui-kit diff button
 npx vibe-ui-kit doctor
 ```
 
+Customize your entire palette, OKLCH chart scale, radius, fonts, and aesthetic style visually in [`/create`](/create) and export a compact `--preset` command.
+
 ---
 
-## The Vibe UI Collection (94 Items)
+## The Vibe UI Collection (105+ Items)
 
 The Vibe UI registry spans four distinct categories:
 
-### 1. UI Primitives (57 Accessible Components)
+### 1. UI Primitives (63 Accessible Components)
 Essential foundational building blocks crafted on Radix UI:
-- **Form Controls**: `button`, `button-group`, `input`, `input-otp`, `textarea`, `checkbox`, `switch`, `select`, `combobox`, `multi-select`, `radio-group`, `slider`, `date-picker`, `form`, `uploader`
-- **Overlays and Dialogs**: `dialog`, `alert-dialog`, `sheet`, `drawer`, `popover`, `hover-card`, `tooltip`, `dropdown-menu`, `context-menu`, `menubar`
-- **Data Display and Layout**: `card`, `table`, `tabs`, `accordion`, `collapsible`, `separator`, `scroll-area`, `breadcrumb`, `pagination`, `layout-shell`, `sidebar`, `carousel`
-- **Feedback and Utilities**: `alert`, `badge`, `progress`, `spinner`, `skeleton`, `toast`, `empty`, `item`, `kbd`, `marker`, `message`, `message-scroller`, `theme-switcher`
+- **Form Controls**: `button`, `button-group`, `field`, `input`, `input-group`, `input-otp`, `textarea`, `checkbox`, `switch`, `select`, `combobox`, `multi-select`, `native` controls, `radio-group`, `slider`, `date-picker`, `form`, `toggle`, `toggle-group`, `uploader`
+- **Overlays and Dialogs**: `dialog`, `alert-dialog`, `sheet`, `drawer`, `popover`, `hover-card`, `tooltip`, `dropdown-menu`, `context-menu`, `menubar`, `navigation-menu`
+- **Data Display and Layout**: `card`, `table`, `tabs`, `accordion`, `collapsible`, `resizable`, `separator`, `scroll-area`, `breadcrumb`, `pagination`, `layout-shell`, `sidebar`, `carousel`
+- **Feedback and Utilities**: `alert`, `badge`, `progress`, `spinner`, `skeleton`, `toast`, `sonner`, `empty`, `item`, `kbd`, `marker`, `message`, `message-scroller`, `theme-switcher`
 
-### 2. Motion and Typography Effects (23 Animations)
-High-performance visual and text animations powered by Motion:
-- `animated-gradient-text`, `animated-shiny-text`, `aurora-text`, `blur-fade`, `comic-text`, `dia-text-reveal`, `hyper-text`, `kinetic-text`, `line-shadow-text`, `marquee`, `morphing-text`, `number-ticker`, `scroll-based-velocity`, `sparkles-text`, `spinning-text`, `text-3d-flip`, `text-animate`, `text-glitch`, `text-reveal`, `typing-animation`, `video-text`, `word-rotate`
+### 2. Motion, Magic UI & Typography Effects (28 Animations)
+High-performance visual, landing, and text animations powered by Motion:
+- `animated-beam`, `animated-gradient-text`, `animated-list`, `animated-shiny-text`, `aurora-text`, `blur-fade`, `border-beam`, `comic-text`, `dia-text-reveal`, `dock`, `hyper-text`, `kinetic-text`, `line-shadow-text`, `marquee`, `morphing-text`, `number-ticker`, `orbiting-circles`, `scroll-based-velocity`, `sparkles-text`, `spinning-text`, `terminal`, `text-3d-flip`, `text-animate`, `text-glitch`, `text-reveal`, `typing-animation`, `video-text`, `word-rotate`
 
-### 3. Interactive WebGL Backgrounds (5 GPU Shaders)
-GPU-accelerated ambient canvases featuring automatic WebGL context loss recovery:
-- `light-tunnel`, `lightfall`, `scanner`, `sliced-waves`, `web-threads`
+### 3. Interactive WebGL Shaders & SVG Patterns (7 Backgrounds)
+GPU-accelerated WebGL canvases and lightweight SVG backdrop patterns:
+- `dot-pattern`, `grid-pattern`, `light-tunnel`, `lightfall`, `scanner`, `sliced-waves`, `web-threads`
 
 ### 4. Full Application Blocks (9 Drop-in Templates)
 Complete responsive application flows ready for immediate integration:

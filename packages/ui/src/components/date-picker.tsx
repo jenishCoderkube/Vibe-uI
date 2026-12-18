@@ -14,7 +14,8 @@ export interface DatePickerProps {
   onDateChange?: (date?: Date) => void
   placeholder?: string
   className?: string
-  variant?: 'default' | 'glass' | 'retro' | 'glow'
+  variant?: 'default' | 'glass' | 'retro' | 'glow' | 'cyberpunk'
+  invalid?: boolean
 }
 
 export function DatePicker({
@@ -23,6 +24,7 @@ export function DatePicker({
   placeholder = 'Pick a date',
   className,
   variant = 'default',
+  invalid = false,
 }: DatePickerProps) {
   const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(date)
 
@@ -38,6 +40,7 @@ export function DatePicker({
         <Button
           variant={variant}
           data-slot="date-picker"
+          aria-invalid={invalid || undefined}
           className={cn(
             'w-[240px] justify-start text-left font-normal',
             className,
@@ -85,7 +88,7 @@ export interface DateRangePickerProps {
   onDateChange?: (date?: DateRange) => void
   placeholder?: string
   className?: string
-  variant?: 'default' | 'glass' | 'retro' | 'glow'
+  variant?: 'default' | 'glass' | 'retro' | 'glow' | 'cyberpunk'
   numberOfMonths?: number
 }
 

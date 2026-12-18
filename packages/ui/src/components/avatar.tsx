@@ -14,7 +14,9 @@ const avatarVariants = tv({
         'bg-white/5 dark:bg-black/20 border border-white/20 dark:border-white/10 backdrop-blur-md',
       retro:
         'border-2 border-foreground bg-background shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] rounded-none',
-      glow: 'bg-muted border border-border hover:shadow-[0_0_15px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_0_15px_rgba(255,255,255,0.15)]',
+      glow: 'bg-muted border border-primary/40 shadow-[0_0_15px_rgba(168,85,247,0.2)]',
+      cyberpunk:
+        'border border-emerald-500/80 bg-black text-emerald-400 font-mono shadow-[0_0_12px_rgba(16,185,129,0.25)] rounded-none',
     },
     size: {
       default: 'h-10 w-10 text-sm',
@@ -30,7 +32,7 @@ const avatarVariants = tv({
 
 // Share variant and size context
 const AvatarVariantContext = React.createContext<{
-  variant?: 'default' | 'glass' | 'retro' | 'glow'
+  variant?: 'default' | 'glass' | 'retro' | 'glow' | 'cyberpunk'
   size?: 'default' | 'sm' | 'lg'
 }>({ variant: 'default', size: 'default' })
 

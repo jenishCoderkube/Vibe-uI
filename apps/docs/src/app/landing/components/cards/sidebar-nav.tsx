@@ -33,6 +33,7 @@ interface SidebarItemProps {
 function SidebarItem({ icon: Icon, label, isActive }: SidebarItemProps) {
   return (
     <button
+      data-active={isActive ? 'true' : undefined}
       className={cn(
         'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-[11px] font-medium select-none cursor-pointer transition-all duration-150 text-left',
         isActive
@@ -67,7 +68,7 @@ function SidebarSection({
 
 export function SidebarNav() {
   return (
-    <div className="grid w-full grid-cols-2 gap-3">
+    <div data-sidebar-nav="true" className="grid w-full grid-cols-2 gap-3">
       <SidebarSection label="Planning">
         <SidebarItem icon={FileText} label="Documents" />
         <SidebarItem icon={CreditCard} label="Budget" />

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal",
+  "type": "registry:ui",
+  "title": "Terminal",
+  "category": "animations",
+  "dependencies": [
+    "tailwind-variants",
+    "clsx",
+    "tailwind-merge",
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "terminal.tsx",
+      "path": "components/ui/terminal.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { motion } from 'motion/react'\nimport { tv, type VariantProps } from 'tailwind-variants'\nimport { cn } from '../lib/utils'\n\nconst terminalVariants = tv({\n  base: 'z-0 w-full max-w-lg rounded-xl border font-mono text-sm overflow-hidden transition-colors',\n  variants: {\n    variant: {\n      default: 'border-border bg-card text-card-foreground shadow-sm',\n      glass:\n        'border-white/20 dark:border-white/15 bg-card/70 backdrop-blur-xl text-card-foreground shadow-lg',\n      glow: 'border-primary/45 bg-card/90 text-card-foreground shadow-[0_0_24px_rgba(168,85,247,0.22)]',\n      retro:\n        'rounded-none border-2 border-foreground bg-background text-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]',\n      cyberpunk:\n        'rounded-none border border-emerald-500/75 bg-black text-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.22)]',\n    },\n  },\n  defaultVariants: {\n    variant: 'default',\n  },\n})\n\nexport interface TerminalProps\n  extends\n    React.HTMLAttributes<HTMLDivElement>,\n    VariantProps<typeof terminalVariants> {\n  title?: string\n}\n\nconst Terminal = React.forwardRef<HTMLDivElement, TerminalProps>(\n  ({ children, className, variant = 'default', title, ...props }, ref) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"terminal\"\n        data-variant={variant}\n        className={cn(terminalVariants({ variant }), className)}\n        {...props}\n      >\n        <div\n          data-slot=\"terminal-header\"\n          className={cn(\n            'flex items-center justify-between border-b px-4 py-2.5',\n            variant === 'retro' ? 'border-b-2 border-foreground' : 'border-border/70',\n          )}\n        >\n          <div className=\"flex items-center gap-2\">\n            <span className=\"h-2.5 w-2.5 rounded-full bg-red-500/85\" />\n            <span className=\"h-2.5 w-2.5 rounded-full bg-amber-500/85\" />\n            <span className=\"h-2.5 w-2.5 rounded-full bg-emerald-500/85\" />\n          </div>\n          {title && (\n            <span className=\"text-[11px] font-medium text-muted-foreground truncate\">\n              {title}\n            </span>\n          )}\n        </div>\n        <pre className=\"p-4 overflow-x-auto leading-relaxed\">\n          <code className=\"grid gap-y-1.5\">{children}</code>\n        </pre>\n      </div>\n    )\n  },\n)\nTerminal.displayName = 'Terminal'\n\nexport interface TerminalLineProps\n  extends React.HTMLAttributes<HTMLDivElement> {\n  delay?: number\n}\n\nfunction TerminalLine({\n  children,\n  delay = 0,\n  className,\n  ...props\n}: TerminalLineProps) {\n  return (\n    <motion.div\n      data-slot=\"terminal-line\"\n      initial={{ opacity: 0, y: -4 }}\n      animate={{ opacity: 1, y: 0 }}\n      transition={{ duration: 0.25, delay: delay / 1000 }}\n      className={cn('text-xs sm:text-sm font-normal tracking-tight', className)}\n      {...(props as any)}\n    >\n      {children}\n    </motion.div>\n  )\n}\nTerminalLine.displayName = 'TerminalLine'\n\nexport interface TerminalCommandProps\n  extends React.HTMLAttributes<HTMLSpanElement> {\n  children: string\n  delay?: number\n  speed?: number\n}\n\nfunction TerminalCommand({\n  children,\n  delay = 0,\n  speed = 35,\n  className,\n  ...props\n}: TerminalCommandProps) {\n  const [displayed, setDisplayed] = React.useState('')\n\n  React.useEffect(() => {\n    let i = 0\n    let intervalId: ReturnType<typeof setInterval> | null = null\n    const startTimer = setTimeout(() => {\n      intervalId = setInterval(() => {\n        i += 1\n        setDisplayed(children.slice(0, i))\n        if (i >= children.length && intervalId) {\n          clearInterval(intervalId)\n        }\n      }, speed)\n    }, delay)\n\n    return () => {\n      clearTimeout(startTimer)\n      if (intervalId) clearInterval(intervalId)\n    }\n  }, [children, delay, speed])\n\n  return (\n    <span\n      data-slot=\"terminal-command\"\n      className={cn('text-xs sm:text-sm font-semibold tracking-tight', className)}\n      {...props}\n    >\n      {displayed || children}\n    </span>\n  )\n}\nTerminalCommand.displayName = 'TerminalCommand'\n\nexport { Terminal, TerminalLine, TerminalCommand, terminalVariants }\n"
+    }
+  ]
+}

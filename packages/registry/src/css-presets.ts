@@ -134,6 +134,27 @@ export const COMPONENT_CSS_MAP: Record<string, ComponentCssMetadata> = {
   'context-menu': FADE_ZOOM_CSS,
   menubar: FADE_ZOOM_CSS,
   'hover-card': FADE_ZOOM_CSS,
+  'navigation-menu': FADE_ZOOM_CSS,
+  sonner: FADE_ZOOM_CSS,
+  'orbiting-circles': {
+    cssVars: {
+      theme: {
+        'animate-orbit': 'orbit calc(var(--duration, 20) * 1s) linear infinite',
+      },
+    },
+    css: {
+      '@keyframes orbit': {
+        '0%': {
+          transform:
+            'rotate(calc(var(--angle, 0) * 1deg)) translateY(calc(var(--radius, 120) * 1px)) rotate(calc(var(--angle, 0) * -1deg))',
+        },
+        '100%': {
+          transform:
+            'rotate(calc(var(--angle, 0) * 1deg + 360deg)) translateY(calc(var(--radius, 120) * 1px)) rotate(calc((var(--angle, 0) * -1deg) - 360deg))',
+        },
+      },
+    },
+  },
   sheet: SLIDE_OVERLAY_CSS,
   drawer: SLIDE_OVERLAY_CSS,
   toast: SLIDE_OVERLAY_CSS,
@@ -359,6 +380,8 @@ const BACKGROUNDS = new Set([
   'sliced-waves',
   'scanner',
   'lightfall',
+  'dot-pattern',
+  'grid-pattern',
 ])
 
 const BLOCKS = new Set([
@@ -374,13 +397,16 @@ const BLOCKS = new Set([
 ])
 
 const ANIMATIONS = new Set([
+  'animated-beam',
   'animated-gradient-text',
+  'animated-list',
   'animated-shiny-text',
   'aurora-text',
   'blur-fade',
   'border-beam',
   'comic-text',
   'dia-text-reveal',
+  'dock',
   'hyper-text',
   'kinetic-text',
   'line-shadow-text',
@@ -388,9 +414,11 @@ const ANIMATIONS = new Set([
   'message-scroller',
   'morphing-text',
   'number-ticker',
+  'orbiting-circles',
   'scroll-based-velocity',
   'sparkles-text',
   'spinning-text',
+  'terminal',
   'text-3d-flip',
   'text-animate',
   'text-glitch',

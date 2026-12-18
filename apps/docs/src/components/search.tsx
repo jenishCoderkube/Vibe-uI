@@ -618,6 +618,12 @@ const SEARCH_ITEMS: SearchItem[] = [
     href: '/docs/components/drawer',
   },
   {
+    title: 'Field',
+    subtitle: 'Accessible composable form field, label, description, and error',
+    category: 'Components',
+    href: '/docs/components/field',
+  },
+  {
     title: 'Form',
     subtitle: 'Form validation and state control integration',
     category: 'Components',
@@ -646,6 +652,12 @@ const SEARCH_ITEMS: SearchItem[] = [
     subtitle: 'Single-line Form Text Input Field',
     category: 'Components',
     href: '/docs/components/input',
+  },
+  {
+    title: 'Input Group',
+    subtitle: 'Input with inline or block prefix/suffix addons and buttons',
+    category: 'Components',
+    href: '/docs/components/input-group',
   },
   {
     title: 'Input OTP',
@@ -1041,6 +1053,78 @@ const SEARCH_ITEMS: SearchItem[] = [
     category: 'Blocks',
     href: '/docs/blocks/kanban-01',
   },
+  {
+    title: 'Create / Preset Builder',
+    subtitle: 'Customize style, OKLCH palette, fonts, and --preset CLI code',
+    category: 'Documentation',
+    href: '/create',
+  },
+  {
+    title: 'Navigation Menu',
+    subtitle: 'Accessible top-level mega-menu dropdowns',
+    category: 'Components',
+    href: '/docs/components/navigation-menu',
+  },
+  {
+    title: 'Resizable',
+    subtitle: 'Drag-to-resize horizontal and vertical split panels',
+    category: 'Components',
+    href: '/docs/components/resizable',
+  },
+  {
+    title: 'Sonner',
+    subtitle: 'Imperative stacked toast notifications',
+    category: 'Components',
+    href: '/docs/components/sonner',
+  },
+  {
+    title: 'Toggle Group',
+    subtitle: 'Single or multiple segmented toggle buttons',
+    category: 'Components',
+    href: '/docs/components/toggle-group',
+  },
+  {
+    title: 'Animated Beam',
+    subtitle: 'Curved SVG beams connecting UI nodes',
+    category: 'Components',
+    href: '/docs/animations/animated-beam',
+  },
+  {
+    title: 'Dock',
+    subtitle: 'macOS-style magnifying icon dock',
+    category: 'Components',
+    href: '/docs/animations/dock',
+  },
+  {
+    title: 'Animated List',
+    subtitle: 'Staggered real-time notification feed stack',
+    category: 'Components',
+    href: '/docs/animations/animated-list',
+  },
+  {
+    title: 'Orbiting Circles',
+    subtitle: 'Orbital icon & badge rings with reverse spin',
+    category: 'Components',
+    href: '/docs/animations/orbiting-circles',
+  },
+  {
+    title: 'Terminal',
+    subtitle: 'Animated interactive CLI showcase shell',
+    category: 'Components',
+    href: '/docs/animations/terminal',
+  },
+  {
+    title: 'Dot Pattern',
+    subtitle: 'Lightweight SVG dot grid backdrop',
+    category: 'Components',
+    href: '/docs/backgrounds/dot-pattern',
+  },
+  {
+    title: 'Grid Pattern',
+    subtitle: 'Crisp SVG line grid with highlighted squares',
+    category: 'Components',
+    href: '/docs/backgrounds/grid-pattern',
+  },
 ]
 
 export function SearchDialog() {
@@ -1101,9 +1185,9 @@ export function SearchDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button className="hidden sm:flex items-center gap-2 h-9 w-60 rounded-lg border border-input bg-background/50 px-3 text-sm text-muted-foreground/80 hover:bg-muted/50 hover:text-foreground transition-all duration-200 cursor-pointer">
+        <button className="hidden sm:flex items-center gap-2 h-9 w-64 rounded-lg border border-input bg-background/50 px-3 text-sm text-muted-foreground/80 hover:bg-muted/50 hover:text-foreground transition-all duration-200 cursor-pointer">
           <Search className="h-4 w-4 shrink-0 text-muted-foreground/55" />
-          <span className="flex-1 text-left text-xs text-muted-foreground/75">
+          <span className="flex-1 text-left text-xs text-muted-foreground/75 whitespace-nowrap truncate">
             Search documentation...
           </span>
           <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-0.5 rounded border bg-muted px-1.5 font-mono text-[9px] font-medium text-muted-foreground opacity-100 shadow-sm">

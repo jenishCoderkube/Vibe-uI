@@ -14,7 +14,9 @@ const skeletonVariants = tv({
       glass:
         'bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 backdrop-blur-md animate-pulse',
       retro:
-        'border-2 border-foreground bg-muted rounded-none vibe-retro-flash-effect',
+        'border-2 border-foreground bg-muted rounded-none vibe-retro-flash-effect motion-reduce:animate-none',
+      cyberpunk:
+        'border border-emerald-500/40 bg-emerald-950/20 rounded-none animate-pulse motion-reduce:animate-none',
     },
   },
   defaultVariants: {
@@ -85,6 +87,7 @@ const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(
     return (
       <div
         ref={ref}
+        data-slot="skeleton"
         className={cn(
           skeletonVariants({ variant }),
           variant === 'shimmer' && 'vibe-shimmer-effect',

@@ -408,6 +408,7 @@ export const SlicedWaves: React.FC<SlicedWavesProps> = ({
   return (
     <div
       ref={containerRef}
+      data-slot="sliced-waves"
       className={`relative h-full w-full overflow-hidden ${className}`.trim()}
     />
   )

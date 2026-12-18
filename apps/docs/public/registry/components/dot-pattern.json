@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dot-pattern",
+  "type": "registry:ui",
+  "title": "Dot Pattern",
+  "category": "backgrounds",
+  "dependencies": [
+    "tailwind-variants",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "dot-pattern.tsx",
+      "path": "components/ui/dot-pattern.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { tv, type VariantProps } from 'tailwind-variants'\nimport { cn } from '../lib/utils'\n\nconst dotPatternVariants = tv({\n  base: 'pointer-events-none absolute inset-0 h-full w-full',\n  variants: {\n    variant: {\n      default: 'fill-neutral-400/60 dark:fill-neutral-600/60',\n      glass: 'fill-sky-400/50 dark:fill-sky-300/35',\n      glow: 'fill-purple-500/55 dark:fill-purple-400/45',\n      retro: 'fill-foreground/75',\n      cyberpunk: 'fill-emerald-500/55',\n    },\n  },\n  defaultVariants: {\n    variant: 'default',\n  },\n})\n\nexport interface DotPatternProps\n  extends\n    React.SVGProps<SVGSVGElement>,\n    VariantProps<typeof dotPatternVariants> {\n  width?: number\n  height?: number\n  cx?: number\n  cy?: number\n  cr?: number\n  glow?: boolean\n}\n\nfunction DotPattern({\n  width = 18,\n  height = 18,\n  cx = 1,\n  cy = 1,\n  cr = 1.25,\n  variant = 'default',\n  glow = false,\n  className,\n  ...props\n}: DotPatternProps) {\n  const id = React.useId()\n\n  return (\n    <svg\n      aria-hidden=\"true\"\n      data-slot=\"dot-pattern\"\n      data-variant={variant}\n      className={cn(dotPatternVariants({ variant }), className)}\n      {...props}\n    >\n      <defs>\n        <pattern\n          id={id}\n          width={width}\n          height={height}\n          patternUnits=\"userSpaceOnUse\"\n          patternContentUnits=\"userSpaceOnUse\"\n        >\n          <circle\n            cx={cx}\n            cy={cy}\n            r={cr}\n            className={cn(\n              glow && 'animate-pulse motion-reduce:animate-none',\n            )}\n          />\n        </pattern>\n      </defs>\n      <rect width=\"100%\" height=\"100%\" strokeWidth={0} fill={`url(#${id})`} />\n    </svg>\n  )\n}\nDotPattern.displayName = 'DotPattern'\n\nexport { DotPattern, dotPatternVariants }\n"
+    }
+  ]
+}

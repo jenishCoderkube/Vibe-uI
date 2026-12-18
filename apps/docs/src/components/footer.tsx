@@ -3,7 +3,10 @@ import Link from 'next/link'
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-background/50 backdrop-blur-sm mt-20">
+    <footer
+      data-slot="site-footer"
+      className="border-t border-border bg-background/50 backdrop-blur-sm mt-20 transition-all duration-200"
+    >
       <div className="w-full px-6 md:px-8 lg:px-10 py-12 md:py-16">
         <div className="xl:grid xl:grid-cols-3 xl:gap-8">
           {/* Brand Column */}
@@ -12,7 +15,10 @@ export function Footer() {
               href="/"
               className="flex items-center space-x-2 font-bold text-foreground text-lg group"
             >
-              <div className="relative flex h-7 w-7 items-center justify-center rounded-lg bg-foreground text-background shadow-md">
+              <div
+                data-slot="brand-mark"
+                className="relative flex h-7 w-7 items-center justify-center rounded-lg bg-foreground text-background shadow-md transition-all duration-200"
+              >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
@@ -89,6 +95,14 @@ export function Footer() {
                     className="hover:text-foreground transition-colors"
                   >
                     Charts &amp; Graphs
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/create"
+                    className="hover:text-foreground transition-colors"
+                  >
+                    Create / Presets
                   </Link>
                 </li>
                 <li>

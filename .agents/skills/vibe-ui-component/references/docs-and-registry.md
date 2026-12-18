@@ -21,7 +21,9 @@ Every new component must be wired into the registry and the `apps/docs` Next.js 
 ## 2. Docs Site Wiring (`apps/docs`)
 
 1. **Demo Components (`apps/docs/src/components/new-components-demos.tsx`)**:
-   - Export `'use client'` demo components (e.g., `<Name>DemoBasic`, `<Name>DemoPresets`) importing from `'vibe-ui'`.
+   - Export `'use client'` demo components (e.g., `<Name>DemoBasic`, `<Name>DemoPresets`, `<Name>DemoRealWorld`) importing from `'vibe-ui'`.
+   - **2x2 Aesthetic Presets Grid Rule**: Always lay out `<Name>DemoPresets` in a balanced **2-column grid (2 left, 2 right)** on desktop (`className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl"`) displaying `glass`, `glow`, `retro`, and `cyberpunk` inside labeled cards — never stack all 4 vertically in one narrow column.
+   - Include at least one interactive `<Name>DemoRealWorld` example alongside the basic preview and presets grid.
 2. **MDX Provider Map (`apps/docs/src/app/docs/[[...slug]]/page.tsx`)**:
    - Import the new component exports from `'vibe-ui'` and the demo components from `'../../../components/new-components-demos'`.
    - Add all of them to the `components` object passed into `<MDXRemote>`.
@@ -58,18 +60,33 @@ export default function MyComponentDemo() {
 
 <Installation name="my-component" />
 
-## Preset Variations
+## Aesthetic Presets
 
 <ComponentPreview>
   <MyComponentDemoPresets />
 
 ```tsx
-// Minimal usage snippet showing default, glass, glow, retro, cyberpunk
+// Minimal usage snippet showing 2x2 grid: glass, glow, retro, cyberpunk
 ```
 
 </ComponentPreview>
 
-## API Reference
+## Real-World Examples
+
+<ComponentPreview>
+  <MyComponentDemoRealWorld />
+
+```tsx
+// Practical production composition example
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+Briefly explain the underlying composition pattern, variant propagation, or runtime behavior (use `## Block Concept` for multi-file blocks).
+
+## Props
 
 ### MyComponent
 

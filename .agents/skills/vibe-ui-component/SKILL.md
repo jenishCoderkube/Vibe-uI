@@ -96,7 +96,7 @@ See [Docs & Registry Wiring Guide](./references/docs-and-registry.md) for exact 
 1. **Demo component(s)**: Export `'use client'` demos in `apps/docs/src/components/new-components-demos.tsx` (or a dedicated `*-demo.tsx` file).
 2. **MDX scope**: Import and register the component + demos in `apps/docs/src/app/docs/[[...slug]]/page.tsx` (both top-level imports and `MDXRemote` `components` map).
 3. **Sidebar & Search**: Add the nav item (alphabetically within its section) to `apps/docs/src/config/docs.ts` and add an entry to `SEARCH_ITEMS` in `apps/docs/src/components/search.tsx`.
-4. **MDX Page**: Create `apps/docs/src/content/docs/<category>/<name>.mdx` with `# Title`, `<ComponentPreview>`, `<Installation name="<name>" />` (auto-loads live source & deps from registry JSON!), preset/feature examples, and `<PropsTable>` / `<PropRow>`.
+4. **MDX Page**: Create `apps/docs/src/content/docs/<category>/<name>.mdx` with `# Title`, `<ComponentPreview>`, `<Installation name="<name>" />` (auto-loads live source & deps from registry JSON!), preset/feature examples, `## Component Concept`, and `## Props` (`<PropsTable>` / `<PropRow>`). Never use `## API Reference`.
 
 ---
 

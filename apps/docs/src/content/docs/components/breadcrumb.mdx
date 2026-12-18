@@ -551,3 +551,37 @@ export default function BreadcrumbDemoStatus() {
 ```
 
 </ComponentPreview>
+
+
+## Component Concept
+
+`Breadcrumb` renders an accessible `<nav aria-label="breadcrumb">` landmark composed of `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink` (with `asChild` support for Next.js/React Router links), `BreadcrumbPage`, `BreadcrumbSeparator`, and `BreadcrumbEllipsis`. Aesthetic preset variants (`default`, `glass`, `retro`, `glow`, `cyberpunk`) apply directly on `Breadcrumb` or `BreadcrumbList`.
+
+## Props
+
+### Breadcrumb / BreadcrumbList
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Controls the visual aesthetic style applied to the breadcrumb container."
+  />
+  <PropRow
+    prop="separator"
+    type="React.ReactNode"
+    description="Optional custom separator node reference on the root Breadcrumb props."
+  />
+</PropsTable>
+
+### BreadcrumbLink
+
+<PropsTable>
+  <PropRow
+    prop="asChild"
+    type="boolean"
+    default="false"
+    description="Merges props onto its immediate child element via Radix Slot (ideal for Framework Link components)."
+  />
+</PropsTable>

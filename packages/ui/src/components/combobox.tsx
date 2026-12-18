@@ -18,6 +18,8 @@ const comboboxItemVariants = tv({
       retro:
         'rounded-none hover:bg-foreground hover:text-background data-[selected=true]:font-bold data-[selected=true]:bg-foreground data-[selected=true]:text-background',
       glow: 'hover:bg-purple-500/10 dark:hover:bg-purple-500/20 hover:text-purple-600 dark:hover:text-purple-300 data-[selected=true]:bg-purple-500/20 dark:data-[selected=true]:bg-purple-500/30 data-[selected=true]:font-semibold data-[selected=true]:text-purple-600 dark:data-[selected=true]:text-purple-300',
+      cyberpunk:
+        'rounded-none font-mono hover:bg-emerald-500/15 hover:text-emerald-400 data-[selected=true]:bg-emerald-500/25 data-[selected=true]:text-emerald-300 data-[selected=true]:font-semibold',
     },
   },
   defaultVariants: {
@@ -39,10 +41,11 @@ export interface ComboboxProps {
   searchPlaceholder?: string
   emptyText?: string
   className?: string
-  variant?: 'default' | 'glass' | 'retro' | 'glow'
+  variant?: 'default' | 'glass' | 'retro' | 'glow' | 'cyberpunk'
   children?: React.ReactNode
   open?: boolean
   onOpenChange?: (open: boolean) => void
+  invalid?: boolean
 }
 
 export const ComboboxContext = React.createContext<{
@@ -52,7 +55,7 @@ export const ComboboxContext = React.createContext<{
   setOpen: (open: boolean) => void
   searchQuery: string
   setSearchQuery: (query: string) => void
-  variant?: 'default' | 'glass' | 'retro' | 'glow'
+  variant?: 'default' | 'glass' | 'retro' | 'glow' | 'cyberpunk'
 }>({
   open: false,
   setOpen: () => {},
@@ -73,6 +76,7 @@ export function Combobox({
   children,
   open: controlledOpen,
   onOpenChange,
+  invalid = false,
 }: ComboboxProps) {
   const [localOpen, setLocalOpen] = React.useState(false)
   const open = controlledOpen !== undefined ? controlledOpen : localOpen
@@ -131,6 +135,7 @@ export function Combobox({
             role="combobox"
             data-slot="combobox"
             aria-expanded={open}
+            aria-invalid={invalid || undefined}
             className={cn(
               'w-[220px] justify-between text-left font-normal',
               className,

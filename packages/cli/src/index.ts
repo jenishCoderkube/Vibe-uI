@@ -19,6 +19,11 @@ import {
   validateNpmPackageName,
 } from './utils/pm.js'
 import { applyComponentCss } from './utils/css.js'
+import {
+  encodeVibePreset,
+  decodeVibePreset,
+  resolveVibePresetInput,
+} from './utils/preset.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -54,4 +59,7 @@ export {
   validateNpmPackageName,
   applyComponentCss,
   handleMcpRequest,
+  encodeVibePreset,
+  decodeVibePreset,
+  resolveVibePresetInput,
 }

@@ -7,6 +7,8 @@ export function getComponentCategory(
     'sliced-waves',
     'scanner',
     'lightfall',
+    'dot-pattern',
+    'grid-pattern',
   ]
   const blocks = [
     'dashboard-01',
@@ -20,13 +22,16 @@ export function getComponentCategory(
     'kanban-01',
   ]
   const animations = [
+    'animated-beam',
     'animated-gradient-text',
+    'animated-list',
     'animated-shiny-text',
     'aurora-text',
     'blur-fade',
     'border-beam',
     'comic-text',
     'dia-text-reveal',
+    'dock',
     'hyper-text',
     'kinetic-text',
     'line-shadow-text',
@@ -34,9 +39,11 @@ export function getComponentCategory(
     'message-scroller',
     'morphing-text',
     'number-ticker',
+    'orbiting-circles',
     'scroll-based-velocity',
     'sparkles-text',
     'spinning-text',
+    'terminal',
     'text-3d-flip',
     'text-animate',
     'text-glitch',

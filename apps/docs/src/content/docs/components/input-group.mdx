@@ -1,0 +1,118 @@
+# Input Group
+
+Combine text inputs or textareas with inline or block addons, static prefixes/suffixes, and action buttons with automatic focus and `aria-invalid` propagation.
+
+## Preview
+
+<ComponentPreview>
+  <InputGroupDemoBasic />
+
+```tsx
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupText,
+  InputGroupInput,
+} from '@/components/ui/input-group'
+
+export function InputGroupDemo() {
+  return (
+    <InputGroup className="max-w-sm">
+      <InputGroupAddon align="inline-start">
+        <InputGroupText>https://</InputGroupText>
+      </InputGroupAddon>
+      <InputGroupInput placeholder="your-app.com" />
+      <InputGroupAddon align="inline-end">
+        <InputGroupButton variant="secondary" size="xs">
+          Verify
+        </InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="input-group" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <InputGroupDemoPresets />
+
+```tsx
+import { InputGroup, InputGroupAddon, InputGroupText, InputGroupInput } from '@/components/ui/input-group'
+
+export function InputGroupPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <InputGroup variant="glass">
+        <InputGroupAddon><InputGroupText>@</InputGroupText></InputGroupAddon>
+        <InputGroupInput placeholder="glass_handle" />
+      </InputGroup>
+      <InputGroup variant="glow">
+        <InputGroupAddon><InputGroupText>sk_</InputGroupText></InputGroupAddon>
+        <InputGroupInput placeholder="glow_secret_key" />
+      </InputGroup>
+      <InputGroup variant="retro">
+        <InputGroupAddon><InputGroupText>$</InputGroupText></InputGroupAddon>
+        <InputGroupInput placeholder="99.00" />
+      </InputGroup>
+      <InputGroup variant="cyberpunk">
+        <InputGroupAddon><InputGroupText>&gt;_</InputGroupText></InputGroupAddon>
+        <InputGroupInput placeholder="root@matrix" />
+      </InputGroup>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <InputGroupDemoRealWorld />
+
+```tsx
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupTextarea,
+  InputGroupText,
+} from '@/components/ui/input-group'
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`InputGroup` wraps inputs or textareas in a focus-unified border container using CSS `:has()` selectors so nested `InputGroupAddon` icons, static prefixes, and action buttons track focus and `aria-invalid` states together.
+
+## Props
+
+### InputGroup
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Applies preset surface, border, and focus ring styling."
+  />
+</PropsTable>
+
+### InputGroupAddon
+
+<PropsTable>
+  <PropRow
+    prop="align"
+    type="'inline-start' | 'inline-end' | 'block-start' | 'block-end'"
+    default="'inline-start'"
+    description="Positions the addon relative to the input or textarea control."
+  />
+</PropsTable>

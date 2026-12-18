@@ -14,7 +14,9 @@ const kbdVariants = tv({
         'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 text-foreground backdrop-blur-md',
       retro:
         'border-2 border-foreground bg-background text-foreground shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] dark:shadow-[1px_1px_0px_0px_rgba(255,255,255,1)] rounded-none',
-      glow: 'border-border shadow-[0_0_10px_rgba(0,0,0,0.05)]',
+      glow: 'border-primary/40 bg-primary/10 text-primary shadow-[0_0_10px_rgba(168,85,247,0.2)]',
+      cyberpunk:
+        'border-emerald-500/70 bg-black text-emerald-400 font-mono shadow-[0_0_8px_rgba(16,185,129,0.25)] rounded-none',
     },
   },
   defaultVariants: {

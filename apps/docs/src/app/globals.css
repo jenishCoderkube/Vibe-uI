@@ -98,10 +98,20 @@
   --animate-shine: shine var(--shine-duration, 0.75s) ease-in-out;
   --animate-progress: progress var(--progress-duration, 2s) ease-in-out infinite;
   --animate-border-beam: border-beam var(--duration, 15s) infinite linear;
+  --animate-orbit: orbit calc(var(--duration, 20) * 1s) linear infinite;
 
   @keyframes border-beam {
     100% {
       offset-distance: 100%;
+    }
+  }
+
+  @keyframes orbit {
+    0% {
+      transform: rotate(calc(var(--angle, 0) * 1deg)) translateY(calc(var(--radius, 120) * 1px)) rotate(calc(var(--angle, 0) * -1deg));
+    }
+    100% {
+      transform: rotate(calc(var(--angle, 0) * 1deg + 360deg)) translateY(calc(var(--radius, 120) * 1px)) rotate(calc((var(--angle, 0) * -1deg) - 360deg));
     }
   }
 
@@ -483,6 +493,11 @@
     --input: hsl(215 25% 82% / 0.3);
     --ring: hsl(199 89% 48%);
     --radius: 0.85rem;
+    --chart-1: hsl(199 89% 48%);
+    --chart-2: hsl(217 91% 60%);
+    --chart-3: hsl(188 86% 42%);
+    --chart-4: hsl(243 75% 59%);
+    --chart-5: hsl(204 94% 64%);
   }
   /* Glassmorphism - Dark Mode */
   .dark.theme-glass,
@@ -506,6 +521,11 @@
     --input: hsl(215 25% 27% / 0.2);
     --ring: hsl(199 89% 55%);
     --radius: 0.85rem;
+    --chart-1: hsl(199 89% 58%);
+    --chart-2: hsl(217 91% 68%);
+    --chart-3: hsl(188 90% 52%);
+    --chart-4: hsl(243 82% 70%);
+    --chart-5: hsl(204 96% 74%);
   }
 
   /* 2. Neon Glow - Light Mode */
@@ -528,6 +548,11 @@
     --input: hsl(270 40% 82%);
     --ring: hsl(270 85% 56%);
     --radius: 0.75rem;
+    --chart-1: hsl(270 85% 56%);
+    --chart-2: hsl(300 78% 54%);
+    --chart-3: hsl(245 80% 60%);
+    --chart-4: hsl(328 82% 56%);
+    --chart-5: hsl(258 88% 66%);
   }
   /* Neon Glow - Dark Mode */
   .dark.theme-glow,
@@ -551,6 +576,11 @@
     --input: hsl(270 70% 35% / 0.6);
     --ring: hsl(270 95% 65%);
     --radius: 0.75rem;
+    --chart-1: hsl(270 95% 65%);
+    --chart-2: hsl(300 88% 64%);
+    --chart-3: hsl(245 90% 70%);
+    --chart-4: hsl(328 88% 66%);
+    --chart-5: hsl(258 94% 76%);
   }
 
   /* 3. Retro Brutalist - Light Mode */
@@ -573,6 +603,11 @@
     --input: hsl(0 0% 0%);
     --ring: hsl(0 0% 0%);
     --radius: 0rem;
+    --chart-1: hsl(38 92% 50%);
+    --chart-2: hsl(24 95% 52%);
+    --chart-3: hsl(12 84% 52%);
+    --chart-4: hsl(173 75% 36%);
+    --chart-5: hsl(48 96% 46%);
   }
   /* Retro Brutalist - Dark Mode */
   .dark.theme-retro,
@@ -596,6 +631,11 @@
     --input: hsl(45 35% 94%);
     --ring: hsl(45 35% 94%);
     --radius: 0rem;
+    --chart-1: hsl(38 95% 55%);
+    --chart-2: hsl(24 95% 58%);
+    --chart-3: hsl(12 88% 60%);
+    --chart-4: hsl(173 75% 48%);
+    --chart-5: hsl(48 96% 56%);
   }
 
   /* 4. Cyberpunk Matrix - Light Mode */
@@ -618,6 +658,11 @@
     --input: hsl(150 70% 35%);
     --ring: hsl(150 100% 35%);
     --radius: 0rem;
+    --chart-1: hsl(150 92% 38%);
+    --chart-2: hsl(172 84% 38%);
+    --chart-3: hsl(188 86% 40%);
+    --chart-4: hsl(132 76% 40%);
+    --chart-5: hsl(160 80% 30%);
   }
   /* Cyberpunk Matrix - Dark Mode */
   .dark.theme-cyberpunk,
@@ -641,6 +686,11 @@
     --input: hsl(150 100% 30% / 0.6);
     --ring: hsl(150 100% 45%);
     --radius: 0rem;
+    --chart-1: hsl(150 100% 48%);
+    --chart-2: hsl(172 90% 48%);
+    --chart-3: hsl(188 94% 52%);
+    --chart-4: hsl(132 84% 54%);
+    --chart-5: hsl(160 84% 38%);
   }
 }
 
@@ -971,21 +1021,328 @@ div[data-slot="chart"] {
   transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
 }
 
-.theme-glass .liquid-glass-blob {
+/* Ambient background blobs for Glass & Glow themes */
+.theme-glass .liquid-glass-blob,
+.theme-glow .liquid-glass-blob {
   display: block;
   opacity: 1;
 }
 
-/* Global glassmorphism effect on all cards when theme-glass is selected */
-.theme-glass div[data-slot="card"] {
-  backdrop-filter: blur(20px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+.theme-glow .liquid-glass-blob {
+  background-color: color-mix(in oklch, var(--primary) 28%, transparent) !important;
+  opacity: 0.7;
+}
+
+/* Global glassmorphism effect when theme-glass is selected */
+.theme-glass [data-slot="card"],
+.theme-glass [data-slot="chart"],
+.theme-glass [data-slot="dialog-content"],
+.theme-glass [data-slot="sheet-content"],
+.theme-glass [data-slot="popover-content"],
+.theme-glass [data-slot="alert"],
+.theme-glass [data-slot="table"],
+.theme-glass [data-slot="accordion-item"] {
+  backdrop-filter: blur(var(--glass-blur, 16px)) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(180%) !important;
   background-color: var(--card) !important;
   border-color: var(--border) !important;
-  box-shadow: 
-    0 8px 32px 0 rgba(0, 0, 0, 0.08), 
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.3), 
-    inset 0 -1px 2px 0 rgba(0, 0, 0, 0.15) !important;
+  border-radius: var(--radius) !important;
+  box-shadow:
+    0 8px 32px 0 rgba(0, 0, 0, 0.1),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 2px 0 rgba(0, 0, 0, 0.12) !important;
+}
+
+.theme-glass [data-slot="button"]:not([data-value]),
+.theme-glass [data-slot="input"],
+.theme-glass [data-slot="input-group"],
+.theme-glass [data-slot="select-trigger"],
+.theme-glass [data-slot="tabs-list"],
+.theme-glass [data-slot="badge"],
+.theme-glass [data-slot="header-action"] {
+  backdrop-filter: blur(var(--glass-blur, 16px)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(160%);
+  border-radius: calc(var(--radius) * 0.85);
+}
+
+.theme-glass [data-slot="site-header"],
+.theme-glass [data-slot="site-footer"] {
+  backdrop-filter: blur(var(--glass-blur, 16px)) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(180%) !important;
+  background-color: var(--card) !important;
+  border-color: var(--border) !important;
+}
+
+.theme-glass [data-slot="brand-mark"] {
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  box-shadow: 0 4px 16px color-mix(in oklch, var(--primary) 35%, transparent);
+}
+
+.theme-glass [data-slot="nav-item"][data-active="true"] {
+  background-color: color-mix(in oklch, var(--primary) 16%, transparent) !important;
+  color: var(--primary) !important;
+  border: 1px solid color-mix(in oklch, var(--primary) 30%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+/* Global Neon Glow aesthetic when theme-glow is selected */
+.theme-glow [data-slot="site-header"],
+.theme-glow [data-slot="site-footer"] {
+  background-color: color-mix(in srgb, var(--background) 82%, transparent) !important;
+  border-color: rgba(168, 85, 247, 0.35) !important;
+  box-shadow: 0 0 28px rgba(168, 85, 247, 0.14);
+}
+
+.theme-glow [data-slot="brand-mark"] {
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.55) !important;
+}
+
+.theme-glow [data-slot="nav-item"][data-active="true"] {
+  background-color: rgba(168, 85, 247, 0.15) !important;
+  color: var(--primary) !important;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.25);
+}
+
+.theme-glow [data-slot="header-action"] {
+  border-color: rgba(168, 85, 247, 0.35) !important;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.18);
+}
+
+.theme-glow [data-slot="card"],
+.theme-glow [data-slot="chart"],
+.theme-glow [data-slot="dialog-content"],
+.theme-glow [data-slot="sheet-content"],
+.theme-glow [data-slot="popover-content"],
+.theme-glow [data-slot="alert"],
+.theme-glow [data-slot="table"],
+.theme-glow [data-slot="accordion-item"] {
+  background-color: var(--card) !important;
+  border-color: rgba(168, 85, 247, 0.4) !important;
+  border-radius: var(--radius) !important;
+  box-shadow:
+    0 0 24px rgba(168, 85, 247, 0.18),
+    inset 0 1px 0 rgba(216, 180, 254, 0.15) !important;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-glow [data-slot="card"]:hover {
+  border-color: rgba(192, 132, 252, 0.65) !important;
+  box-shadow:
+    0 0 34px rgba(168, 85, 247, 0.32),
+    inset 0 1px 0 rgba(216, 180, 254, 0.25) !important;
+}
+
+.theme-glow [data-slot="button"]:not([data-value]),
+.theme-glow [data-slot="badge"],
+.theme-glow [data-slot="input"],
+.theme-glow [data-slot="input-group"],
+.theme-glow [data-slot="select-trigger"],
+.theme-glow [data-slot="tabs-list"] {
+  border-radius: calc(var(--radius) * 0.85);
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.25);
+}
+
+.theme-glow [data-slot="button"]:not([data-value]):hover {
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.45);
+}
+
+/* Global Retro Neo-Brutalist aesthetic when theme-retro is selected */
+.theme-retro body {
+  letter-spacing: -0.01em;
+}
+
+.theme-retro h1,
+.theme-retro h2,
+.theme-retro h3,
+.theme-retro [data-slot="card-title"] {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.theme-retro [data-slot="site-header"] {
+  background-color: var(--background) !important;
+  backdrop-filter: none !important;
+  border-bottom: 2px solid var(--border) !important;
+}
+
+.theme-retro [data-slot="site-footer"] {
+  background-color: var(--card) !important;
+  backdrop-filter: none !important;
+  border-top: 2px solid var(--border) !important;
+}
+
+.theme-retro [data-slot="brand-mark"] {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border: 2px solid var(--border) !important;
+  border-radius: var(--radius, 0rem) !important;
+  box-shadow: 2px 2px 0px 0px var(--border) !important;
+}
+
+.theme-retro [data-slot="nav-item"] {
+  border-radius: var(--radius, 0rem) !important;
+  font-weight: 700;
+}
+
+.theme-retro [data-slot="nav-item"][data-active="true"] {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border: 2px solid var(--border) !important;
+  box-shadow: 2px 2px 0px 0px var(--border) !important;
+}
+
+.theme-retro [data-slot="header-action"] {
+  border: 2px solid var(--border) !important;
+  border-radius: var(--radius, 0rem) !important;
+  box-shadow: 2px 2px 0px 0px var(--border) !important;
+  background-color: var(--card) !important;
+}
+
+.theme-retro [data-slot="card"],
+.theme-retro [data-slot="chart"],
+.theme-retro [data-slot="dialog-content"],
+.theme-retro [data-slot="sheet-content"],
+.theme-retro [data-slot="popover-content"],
+.theme-retro [data-slot="alert"],
+.theme-retro [data-slot="table"],
+.theme-retro [data-slot="accordion-item"] {
+  background-color: var(--card) !important;
+  border: 2px solid var(--border) !important;
+  border-radius: var(--radius, 0rem) !important;
+  box-shadow: 4px 4px 0px 0px var(--border) !important;
+}
+
+.theme-retro [data-slot="button"]:not([data-value]),
+.theme-retro [data-slot="input"],
+.theme-retro [data-slot="input-group"],
+.theme-retro [data-slot="select-trigger"],
+.theme-retro [data-slot="tabs-list"] {
+  border: 2px solid var(--border) !important;
+  border-radius: var(--radius, 0rem) !important;
+  box-shadow: 3px 3px 0px 0px var(--border) !important;
+  font-weight: 700;
+  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+}
+
+.theme-retro [data-slot="button"]:not([data-value]):hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px 0px var(--border) !important;
+}
+
+.theme-retro [data-slot="button"]:not([data-value]):active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px var(--border) !important;
+}
+
+.theme-retro [data-slot="badge"] {
+  border: 2px solid var(--border) !important;
+  border-radius: var(--radius, 0rem) !important;
+  box-shadow: 2px 2px 0px 0px var(--border) !important;
+  font-weight: 800;
+}
+
+.theme-retro [data-slot="switch"] {
+  border: 2px solid var(--border) !important;
+  border-radius: var(--radius, 0rem) !important;
+  box-shadow: 2px 2px 0px 0px var(--border) !important;
+}
+
+.theme-retro [data-slot="switch-thumb"] {
+  border-radius: var(--radius, 0rem) !important;
+}
+
+/* Global Cyberpunk Matrix aesthetic when theme-cyberpunk is selected */
+.theme-cyberpunk body {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+
+.theme-cyberpunk [data-slot="site-header"] {
+  background-color: color-mix(in srgb, var(--background) 88%, transparent) !important;
+  border-bottom: 1px solid rgba(16, 185, 129, 0.55) !important;
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.16);
+}
+
+.theme-cyberpunk [data-slot="site-footer"] {
+  background-color: var(--card) !important;
+  border-top: 1px solid rgba(16, 185, 129, 0.55) !important;
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.12);
+}
+
+.theme-cyberpunk [data-slot="brand-mark"] {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border: 1px solid rgba(52, 211, 153, 0.85) !important;
+  border-radius: var(--radius, 0rem) !important;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.45) !important;
+}
+
+.theme-cyberpunk [data-slot="nav-item"] {
+  border-radius: var(--radius, 0rem) !important;
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.theme-cyberpunk [data-slot="nav-item"][data-active="true"] {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  color: var(--primary) !important;
+  border: 1px solid rgba(16, 185, 129, 0.65) !important;
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
+}
+
+.theme-cyberpunk [data-slot="header-action"] {
+  border: 1px solid rgba(16, 185, 129, 0.55) !important;
+  border-radius: var(--radius, 0rem) !important;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.18);
+}
+
+.theme-cyberpunk [data-slot="card"],
+.theme-cyberpunk [data-slot="chart"],
+.theme-cyberpunk [data-slot="dialog-content"],
+.theme-cyberpunk [data-slot="sheet-content"],
+.theme-cyberpunk [data-slot="popover-content"],
+.theme-cyberpunk [data-slot="alert"],
+.theme-cyberpunk [data-slot="table"],
+.theme-cyberpunk [data-slot="accordion-item"] {
+  background-color: var(--card) !important;
+  border: 1px solid rgba(16, 185, 129, 0.55) !important;
+  border-radius: var(--radius, 0rem) !important;
+  box-shadow:
+    0 0 18px rgba(16, 185, 129, 0.16),
+    inset 0 0 24px rgba(16, 185, 129, 0.04) !important;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(16, 185, 129, 0.03) 0px,
+    rgba(16, 185, 129, 0.03) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.theme-cyberpunk [data-slot="button"]:not([data-value]),
+.theme-cyberpunk [data-slot="input"],
+.theme-cyberpunk [data-slot="input-group"],
+.theme-cyberpunk [data-slot="select-trigger"],
+.theme-cyberpunk [data-slot="tabs-list"],
+.theme-cyberpunk [data-slot="badge"] {
+  border: 1px solid rgba(16, 185, 129, 0.7) !important;
+  border-radius: var(--radius, 0rem) !important;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.22);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.03em;
+}
+
+.theme-cyberpunk [data-slot="button"]:not([data-value]):hover {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.45);
+  border-color: rgba(52, 211, 153, 0.95) !important;
+}
+
+.theme-cyberpunk [data-slot="switch"],
+.theme-cyberpunk [data-slot="switch-thumb"] {
+  border-radius: var(--radius, 0rem) !important;
 }
 
 @keyframes float-blob-1 {

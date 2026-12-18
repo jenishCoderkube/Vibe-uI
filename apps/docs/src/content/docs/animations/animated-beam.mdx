@@ -1,0 +1,70 @@
+# Animated Beam
+
+An animated glowing SVG beam that traces curved connections between two DOM nodes cleanly using ResizeObserver.
+
+## Preview
+
+<ComponentPreview>
+  <AnimatedBeamBasicDemo />
+
+```tsx
+import { useRef } from 'react'
+import { AnimatedBeam } from '@/components/ui/animated-beam'
+
+export function AnimatedBeamDemo() {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const fromRef = useRef<HTMLDivElement>(null)
+  const toRef = useRef<HTMLDivElement>(null)
+
+  return (
+    <div ref={containerRef} className="relative flex items-center justify-between p-10">
+      <div ref={fromRef}>Source</div>
+      <div ref={toRef}>Target</div>
+      <AnimatedBeam containerRef={containerRef} fromRef={fromRef} toRef={toRef} curvature={-40} />
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="animated-beam" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <AnimatedBeamPresetsDemo />
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <AnimatedBeamRealWorldDemo />
+</ComponentPreview>
+
+## Component Concept
+
+`AnimatedBeam` tracks bounding rects of the container, source, and target elements via `ResizeObserver` to draw an adaptive quadratic Bezier curve with a Motion-animated gradient shimmer.
+
+## Props
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Applies preset beam gradient colors and stroke caps."
+  />
+  <PropRow
+    prop="curvature"
+    type="number"
+    default="0"
+    description="Vertical Bezier control curve offset in pixels."
+  />
+  <PropRow
+    prop="reverse"
+    type="boolean"
+    default="false"
+    description="Reverses beam travel direction."
+  />
+</PropsTable>

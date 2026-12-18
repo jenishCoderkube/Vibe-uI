@@ -7,7 +7,7 @@ import { cn } from '../lib/utils'
 export interface ButtonGroupContextValue {
   value?: string
   onValueChange?: (value: string) => void
-  variant?: 'default' | 'glass' | 'retro' | 'glow'
+  variant?: 'default' | 'glass' | 'retro' | 'glow' | 'cyberpunk'
   radius?: 'default' | 'sm' | 'lg' | 'full' | 'none'
   orientation?: 'horizontal' | 'vertical'
   registerRef?: (val: string, node: HTMLButtonElement | null) => void
@@ -17,7 +17,7 @@ export const ButtonGroupContext =
   React.createContext<ButtonGroupContextValue | null>(null)
 
 export const buttonVariants = tv({
-  base: 'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all duration-200 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-60 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:-translate-y-0.5 hover:shadow-sm hover:opacity-90 active:translate-y-0 active:scale-95 cursor-pointer',
+  base: "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all duration-200 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-60 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 hover:-translate-y-0.5 hover:shadow-sm hover:opacity-90 active:translate-y-0 active:scale-95 cursor-pointer",
   variants: {
     variant: {
       default:
@@ -42,12 +42,12 @@ export const buttonVariants = tv({
       cyberpunk:
         "border border-emerald-500/80 bg-emerald-950/20 dark:bg-black text-emerald-600 dark:text-emerald-400 font-mono shadow-[0_0_10px_rgba(16,185,129,0.2)] hover:bg-emerald-500/10 hover:border-emerald-400 hover:shadow-[0_0_20px_rgba(16,185,129,0.5)] active:scale-98 transition-all relative overflow-hidden before:content-[''] before:absolute before:inset-0 before:bg-[linear-gradient(rgba(16,185,129,0.05)_50%,rgba(16,185,129,0)_50%)] before:bg-[length:100%_4px] before:pointer-events-none rounded-none",
       shimmer:
-        "relative overflow-hidden !bg-zinc-950 !text-zinc-50 border border-zinc-800 hover:opacity-95 dark:!bg-zinc-50 dark:!text-zinc-950 dark:border-zinc-200 before:content-[''] before:absolute before:inset-0 before:-translate-x-full before:animate-shimmer before:bg-gradient-to-r before:from-transparent before:via-white/20 dark:before:via-black/15 before:to-transparent before:pointer-events-none",
+        "relative overflow-hidden !bg-zinc-950 !text-zinc-50 border border-zinc-800 hover:opacity-95 dark:!bg-zinc-50 dark:!text-zinc-950 dark:border-zinc-200 before:content-[''] before:absolute before:inset-0 before:-translate-x-full before:animate-shimmer motion-reduce:before:animate-none before:bg-gradient-to-r before:from-transparent before:via-white/20 dark:before:via-black/15 before:to-transparent before:pointer-events-none",
       shine:
-        "relative overflow-hidden !bg-primary !text-primary-foreground hover:opacity-95 before:content-[''] before:absolute before:top-0 before:-left-[100%] before:w-[50%] before:h-full before:bg-gradient-to-r before:from-transparent before:via-white/35 dark:before:via-black/20 before:to-transparent before:skew-x-[-25deg] hover:before:animate-shine before:pointer-events-none",
+        "relative overflow-hidden !bg-primary !text-primary-foreground hover:opacity-95 before:content-[''] before:absolute before:top-0 before:-left-[100%] before:w-[50%] before:h-full before:bg-gradient-to-r before:from-transparent before:via-white/35 dark:before:via-black/20 before:to-transparent before:skew-x-[-25deg] hover:before:animate-shine motion-reduce:hover:before:animate-none before:pointer-events-none",
       'border-gradient': 'border-gradient-animated text-foreground',
       progress:
-        "relative overflow-hidden bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-primary after:animate-progress",
+        "relative overflow-hidden bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-primary after:animate-progress motion-reduce:after:animate-none",
       'spin-border': 'border-spin-animated text-foreground',
     },
     size: {
@@ -121,6 +121,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <Comp
         data-slot="button"
+        data-variant={effectiveVariant}
+        data-size={size || 'default'}
         data-value={itemValue}
         data-state={isInGroup ? (isActive ? 'active' : 'inactive') : undefined}
         className={cn(
@@ -136,9 +138,11 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                 ? '!text-white dark:!text-black font-bold'
                 : groupContext?.variant === 'glow'
                   ? '!text-primary font-bold'
-                  : groupContext?.variant === 'glass'
-                    ? '!text-slate-950 dark:!text-white font-semibold'
-                    : '!text-foreground font-semibold'
+                  : groupContext?.variant === 'cyberpunk'
+                    ? '!text-emerald-400 font-bold'
+                    : groupContext?.variant === 'glass'
+                      ? '!text-slate-950 dark:!text-white font-semibold'
+                      : '!text-foreground font-semibold'
               : groupContext?.variant === 'retro'
                 ? 'text-black dark:text-white font-bold'
                 : 'text-muted-foreground',

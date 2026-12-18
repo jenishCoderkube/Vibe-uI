@@ -151,6 +151,20 @@ import {
   BentoCardDescription,
   BentoCardContent,
   BorderBeam,
+  Field,
+  FieldGroup,
+  FieldLabel,
+  FieldDescription,
+  FieldError,
+  FieldSet,
+  FieldLegend,
+  FieldSeparator,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupText,
+  InputGroupInput,
+  InputGroupTextarea,
 } from 'vibe-ui'
 import {
   Home,
@@ -9058,4 +9072,276 @@ export function BorderBeamDemoSpotlight() {
     </div>
   )
 }
+
+export function FieldDemoBasic() {
+  return (
+    <FieldGroup className="max-w-sm">
+      <Field>
+        <FieldLabel htmlFor="field-email">Work Email</FieldLabel>
+        <Input id="field-email" type="email" placeholder="alex@company.com" />
+        <FieldDescription>
+          Used for workspace invites and security alerts.
+        </FieldDescription>
+      </Field>
+      <Field invalid>
+        <FieldLabel htmlFor="field-token">API Key</FieldLabel>
+        <Input
+          id="field-token"
+          aria-invalid="true"
+          defaultValue="vk_test_invalid"
+        />
+        <FieldError errors={[{ message: 'API key has expired or is revoked.' }]} />
+      </Field>
+    </FieldGroup>
+  )
+}
+
+export function FieldDemoPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <FieldSet variant="glass">
+        <FieldLegend>Glass FieldSet</FieldLegend>
+        <Field>
+          <FieldLabel htmlFor="fg-glass">Workspace Name</FieldLabel>
+          <Input id="fg-glass" variant="glass" placeholder="Acme Studio" />
+        </Field>
+      </FieldSet>
+
+      <FieldSet variant="glow">
+        <FieldLegend>Glow FieldSet</FieldLegend>
+        <Field>
+          <FieldLabel htmlFor="fg-glow">Workspace Name</FieldLabel>
+          <Input id="fg-glow" variant="glow" placeholder="Neon Labs" />
+        </Field>
+      </FieldSet>
+
+      <FieldSet variant="retro">
+        <FieldLegend>Retro FieldSet</FieldLegend>
+        <Field>
+          <FieldLabel htmlFor="fg-retro">Workspace Name</FieldLabel>
+          <Input id="fg-retro" variant="retro" placeholder="PIXEL_STUDIO" />
+        </Field>
+      </FieldSet>
+
+      <FieldSet variant="cyberpunk">
+        <FieldLegend>Cyberpunk FieldSet</FieldLegend>
+        <Field>
+          <FieldLabel htmlFor="fg-cyber">NODE_ALIAS</FieldLabel>
+          <Input id="fg-cyber" variant="cyberpunk" placeholder="node_01.sys" />
+        </Field>
+      </FieldSet>
+    </div>
+  )
+}
+
+export function FieldDemoRealWorld() {
+  const [name, setName] = React.useState('Vibe Engineering')
+  const [bio, setBio] = React.useState('')
+  const [saved, setSaved] = React.useState(false)
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        setSaved(true)
+        setTimeout(() => setSaved(false), 2000)
+      }}
+      className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-xs"
+    >
+      <FieldSet>
+        <FieldLegend>Team Profile</FieldLegend>
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="rw-team-name">Organization Name</FieldLabel>
+            <Input
+              id="rw-team-name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+            <FieldDescription>
+              Displayed on shared component presets and bills.
+            </FieldDescription>
+          </Field>
+
+          <FieldSeparator />
+
+          <Field orientation="horizontal" className="justify-between">
+            <div>
+              <FieldLabel htmlFor="rw-audit">Public Preset Sharing</FieldLabel>
+              <FieldDescription>
+                Allow teammates to clone theme tokens via URL.
+              </FieldDescription>
+            </div>
+            <Switch id="rw-audit" defaultChecked />
+          </Field>
+
+          <Field invalid={!name.trim()}>
+            <FieldLabel htmlFor="rw-bio">Release Notes</FieldLabel>
+            <Textarea
+              id="rw-bio"
+              value={bio}
+              onChange={(e) => setBio(e.target.value)}
+              placeholder="Optional summary for collaborators..."
+            />
+            {!name.trim() && (
+              <FieldError
+                errors={[{ message: 'Organization Name cannot be empty.' }]}
+              />
+            )}
+          </Field>
+
+          <Button type="submit" className="w-full">
+            {saved ? 'Profile Saved!' : 'Save Team Settings'}
+          </Button>
+        </FieldGroup>
+      </FieldSet>
+    </form>
+  )
+}
+
+export function InputGroupDemoBasic() {
+  return (
+    <div className="flex flex-col gap-4 w-full max-w-sm">
+      <InputGroup>
+        <InputGroupAddon align="inline-start">
+          <InputGroupText>https://</InputGroupText>
+        </InputGroupAddon>
+        <InputGroupInput placeholder="your-app.com" />
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton variant="secondary" size="xs">
+            Verify
+          </InputGroupButton>
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
+  )
+}
+
+export function InputGroupDemoPresets() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+      <div className="rounded-xl border border-border/70 bg-card/50 p-4 space-y-2 text-left">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-sky-500">
+          Glass
+        </span>
+        <InputGroup variant="glass">
+          <InputGroupAddon>
+            <InputGroupText>@</InputGroupText>
+          </InputGroupAddon>
+          <InputGroupInput placeholder="glass_handle" />
+        </InputGroup>
+      </div>
+
+      <div className="rounded-xl border border-border/70 bg-card/50 p-4 space-y-2 text-left">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
+          Glow
+        </span>
+        <InputGroup variant="glow">
+          <InputGroupAddon>
+            <InputGroupText>sk_</InputGroupText>
+          </InputGroupAddon>
+          <InputGroupInput placeholder="glow_secret_key" />
+        </InputGroup>
+      </div>
+
+      <div className="rounded-xl border border-border/70 bg-card/50 p-4 space-y-2 text-left">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-foreground">
+          Retro
+        </span>
+        <InputGroup variant="retro">
+          <InputGroupAddon>
+            <InputGroupText>$</InputGroupText>
+          </InputGroupAddon>
+          <InputGroupInput placeholder="99.00" />
+        </InputGroup>
+      </div>
+
+      <div className="rounded-xl border border-border/70 bg-card/50 p-4 space-y-2 text-left">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-500 font-mono">
+          Cyberpunk
+        </span>
+        <InputGroup variant="cyberpunk">
+          <InputGroupAddon>
+            <InputGroupText>&gt;_</InputGroupText>
+          </InputGroupAddon>
+          <InputGroupInput placeholder="root@matrix" />
+        </InputGroup>
+      </div>
+    </div>
+  )
+}
+
+export function InputGroupDemoRealWorld() {
+  const [copied, setCopied] = React.useState(false)
+  const [promptText, setPromptText] = React.useState('')
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl items-start">
+      <div className="rounded-xl border border-border bg-card p-4 space-y-3 text-left">
+        <div className="text-xs font-semibold">API Token &amp; Search</div>
+        <InputGroup>
+          <InputGroupAddon align="inline-start">
+            <Search className="h-4 w-4" />
+          </InputGroupAddon>
+          <InputGroupInput placeholder="Search 110+ components..." />
+          <InputGroupAddon align="inline-end">
+            <kbd className="inline-flex h-5 items-center rounded border border-border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
+              ⌘K
+            </kbd>
+          </InputGroupAddon>
+        </InputGroup>
+
+        <InputGroup>
+          <InputGroupAddon align="inline-start">
+            <Globe className="h-4 w-4" />
+          </InputGroupAddon>
+          <InputGroupInput readOnly value="vibe_live_98f3a1c02" />
+          <InputGroupAddon align="inline-end">
+            <InputGroupButton
+              type="button"
+              size="xs"
+              variant="secondary"
+              onClick={() => {
+                setCopied(true)
+                setTimeout(() => setCopied(false), 1600)
+              }}
+            >
+              {copied ? (
+                <Check className="h-3.5 w-3.5 text-emerald-500" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" />
+              )}
+              <span>{copied ? 'Copied' : 'Copy'}</span>
+            </InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+      </div>
+
+      <div className="rounded-xl border border-border bg-card p-4 space-y-2 text-left">
+        <div className="text-xs font-semibold">AI Prompt Composer</div>
+        <InputGroup>
+          <InputGroupTextarea
+            value={promptText}
+            onChange={(e) => setPromptText(e.target.value)}
+            placeholder="Describe the UI block or preset you want to generate..."
+            className="min-h-[78px]"
+          />
+          <InputGroupAddon
+            align="block-end"
+            className="justify-between border-t border-border/60 pt-2"
+          >
+            <InputGroupText className="text-[11px]">
+              {promptText.length}/280 chars
+            </InputGroupText>
+            <InputGroupButton type="button" size="xs" variant="default">
+              <Sparkles className="h-3 w-3" />
+              <span>Generate</span>
+            </InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+      </div>
+    </div>
+  )
+}
+
 

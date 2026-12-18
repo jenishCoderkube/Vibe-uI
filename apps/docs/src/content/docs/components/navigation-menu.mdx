@@ -1,0 +1,67 @@
+# Navigation Menu
+
+A collection of top-level links and dropdown panels for navigating site hierarchies.
+
+## Preview
+
+<ComponentPreview>
+  <NavigationMenuBasicDemo />
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from '@/components/ui/navigation-menu'
+
+export function NavigationMenuDemo() {
+  return (
+    <NavigationMenu>
+      <NavigationMenuList>
+        <NavigationMenuItem value="docs">
+          <NavigationMenuTrigger>Getting Started</NavigationMenuTrigger>
+          <NavigationMenuContent>
+            <NavigationMenuLink href="/docs/introduction">
+              Introduction
+            </NavigationMenuLink>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="navigation-menu" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <NavigationMenuPresetsDemo />
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <NavigationMenuRealWorldDemo />
+</ComponentPreview>
+
+## Component Concept
+
+`NavigationMenu` coordinates hover/click panel opening, Escape dismissal, and outside-click closing across top-level triggers and rich dropdown surfaces while keeping preset styles consistent.
+
+## Props
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Propagates Vibe UI aesthetic preset to triggers, menus, and links."
+  />
+</PropsTable>

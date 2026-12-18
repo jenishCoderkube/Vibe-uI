@@ -224,3 +224,37 @@ export default function ThemesDemo() {
 ```
 
 </ComponentPreview>
+
+
+## Component Concept
+
+`Marker` pairs semantic callout or divider layouts with preset visual tokens (`default`, `separator`, `border`, `glass`, `retro`, `glow`, `cyberpunk`) while exposing `MarkerIcon` and `MarkerContent` slots plus `asChild` composition.
+
+## Props
+
+### Marker
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'separator' | 'border' | 'glass' | 'retro' | 'glow' | 'cyberpunk'"
+    default="'default'"
+    description="Selects the marker container layout, divider lines, or aesthetic preset."
+  />
+  <PropRow
+    prop="asChild"
+    type="boolean"
+    default="false"
+    description="Merges props onto the immediate child element via Radix Slot."
+  />
+</PropsTable>
+
+### MarkerIcon / MarkerContent
+
+<PropsTable>
+  <PropRow
+    prop="className"
+    type="string"
+    description="Optional Tailwind CSS classes merged into the icon or content span."
+  />
+</PropsTable>

@@ -388,6 +388,7 @@ export const Lightfall: React.FC<LightfallProps> = ({
   return (
     <div
       ref={containerRef}
+      data-slot="lightfall"
       className={cn('relative w-full h-full overflow-hidden', className)}
       style={{
         ...(mixBlendMode && {

@@ -11,12 +11,14 @@ const AlertDialogTrigger = AlertDialogPrimitive.Trigger
 const AlertDialogPortal = AlertDialogPrimitive.Portal
 
 const alertOverlayVariants = tv({
-  base: 'fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out',
+  base: 'fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out motion-reduce:animate-none',
   variants: {
     variant: {
       default: 'backdrop-blur-sm',
       glass: 'backdrop-blur-md !bg-black/40',
       retro: '',
+      glow: 'backdrop-blur-sm bg-black/70',
+      cyberpunk: 'backdrop-blur-xs bg-black/85',
     },
   },
   defaultVariants: {
@@ -27,7 +29,7 @@ const alertOverlayVariants = tv({
 const AlertDialogOverlay = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Overlay>,
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Overlay> & {
-    variant?: 'default' | 'glass' | 'retro'
+    variant?: 'default' | 'glass' | 'retro' | 'glow' | 'cyberpunk'
   }
 >(({ className, variant, ...props }, ref) => (
   <AlertDialogPrimitive.Overlay
@@ -40,7 +42,7 @@ const AlertDialogOverlay = React.forwardRef<
 AlertDialogOverlay.displayName = AlertDialogPrimitive.Overlay.displayName
 
 const alertContentVariants = tv({
-  base: 'fixed left-[50%] top-[50%] z-50 grid w-[calc(100%-2rem)] sm:w-full sm:max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-zoom-in data-[state=closed]:animate-zoom-out sm:rounded-lg max-h-[90vh] overflow-y-auto',
+  base: 'fixed left-[50%] top-[50%] z-50 grid w-[calc(100%-2rem)] sm:w-full sm:max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-zoom-in data-[state=closed]:animate-zoom-out motion-reduce:animate-none sm:rounded-lg max-h-[90vh] overflow-y-auto',
   variants: {
     variant: {
       default: 'border-border text-foreground',
@@ -48,6 +50,9 @@ const alertContentVariants = tv({
         'border-2 border-foreground bg-background text-foreground shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] dark:shadow-[6px_6px_0px_0px_rgba(255,255,255,1)] rounded-none',
       glass:
         'bg-popover/60 backdrop-blur-md border border-border text-popover-foreground shadow-xl rounded-2xl',
+      glow: 'border-purple-500/30 shadow-[0_0_30px_rgba(168,85,247,0.2)] bg-card/95 dark:bg-zinc-950/95 text-foreground',
+      cyberpunk:
+        'border border-emerald-500/70 bg-card dark:bg-black text-emerald-600 dark:text-emerald-400 font-mono shadow-[0_0_20px_rgba(16,185,129,0.2)] rounded-none sm:rounded-none',
     },
   },
   defaultVariants: {
@@ -58,7 +63,7 @@ const alertContentVariants = tv({
 const AlertDialogContent = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Content> & {
-    variant?: 'default' | 'glass' | 'retro'
+    variant?: 'default' | 'glass' | 'retro' | 'glow' | 'cyberpunk'
   }
 >(({ className, variant, ...props }, ref) => (
   <AlertDialogPortal data-slot="alert-dialog-portal">

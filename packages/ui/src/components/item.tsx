@@ -95,7 +95,7 @@ const itemMediaVariants = tv({
   variants: {
     variant: {
       default: 'bg-transparent',
-      icon: 'size-8 rounded-md bg-muted border border-border [&_svg]:size-4 text-muted-foreground group-hover/item:text-foreground',
+      icon: "size-8 rounded-md bg-muted border border-border [&_svg:not([class*='size-'])]:size-4 text-muted-foreground group-hover/item:text-foreground",
       image:
         'size-10 rounded-md border border-border [&_img]:size-full [&_img]:object-cover',
     },

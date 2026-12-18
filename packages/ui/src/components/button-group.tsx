@@ -16,6 +16,8 @@ const buttonGroupVariants = tv({
       retro:
         'border-2 border-foreground bg-background shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,1)] rounded-none p-1 gap-1 [&_button]:rounded-none [&_button]:text-black dark:[&_button]:text-white [&_button[data-state=active]]:!text-white dark:[&_button[data-state=active]]:!text-black font-bold',
       glow: 'bg-muted/90 border-primary/30 shadow-[0_0_15px_rgba(168,85,247,0.15)] dark:shadow-[0_0_15px_rgba(168,85,247,0.1)] [&_button[data-state=active]]:!text-primary',
+      cyberpunk:
+        'bg-black border border-emerald-500/60 shadow-[0_0_12px_rgba(16,185,129,0.2)] rounded-none font-mono text-emerald-600 dark:text-emerald-500 [&_button]:rounded-none [&_button[data-state=active]]:!text-emerald-400',
     },
     radius: {
       default: 'rounded-lg',
@@ -47,6 +49,8 @@ const pillVariants = tv({
       retro:
         'bg-foreground text-background border-2 border-foreground shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] rounded-none',
       glow: 'bg-background border border-primary/50 shadow-[0_0_12px_rgba(168,85,247,0.3)]',
+      cyberpunk:
+        'bg-emerald-950/60 border border-emerald-500/60 shadow-[0_0_10px_rgba(16,185,129,0.3)] rounded-none',
     },
     radius: {
       default: 'rounded-md',

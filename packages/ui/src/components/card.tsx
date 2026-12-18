@@ -64,7 +64,10 @@ const CardHeader = React.forwardRef<
   <div
     ref={ref}
     data-slot="card-header"
-    className={cn('relative z-10 flex flex-col space-y-1.5 p-6', className)}
+    className={cn(
+      '@container/card-header relative z-10 grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 p-6 has-data-[slot=card-action]:grid-cols-[1fr_auto]',
+      className,
+    )}
     {...props}
   />
 ))
@@ -112,6 +115,22 @@ const CardContent = React.forwardRef<
 ))
 CardContent.displayName = 'CardContent'
 
+const CardAction = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
+>(({ className, ...props }, ref) => (
+  <div
+    ref={ref}
+    data-slot="card-action"
+    className={cn(
+      'relative z-10 col-start-2 row-span-2 row-start-1 self-start justify-self-end',
+      className,
+    )}
+    {...props}
+  />
+))
+CardAction.displayName = 'CardAction'
+
 const CardFooter = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -125,4 +144,12 @@ const CardFooter = React.forwardRef<
 ))
 CardFooter.displayName = 'CardFooter'
 
-export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent }
+export {
+  Card,
+  CardHeader,
+  CardAction,
+  CardFooter,
+  CardTitle,
+  CardDescription,
+  CardContent,
+}

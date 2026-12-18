@@ -596,3 +596,45 @@ export default function SignupFormDemo() {
 ```
 
 </ComponentPreview>
+
+
+## Component Concept
+
+`Form` wraps React Hook Form's `FormProvider` and connects `<FormField>` context with accessible IDs across `<FormItem>`, `<FormLabel>`, `<FormControl>` (via Radix `Slot`), `<FormDescription>`, and `<FormMessage>`. Error states automatically propagate `aria-invalid` and `aria-describedby` to wrapped controls.
+
+## Props
+
+### FormField
+
+<PropsTable>
+  <PropRow
+    prop="control"
+    type="Control<TFieldValues>"
+    description="React Hook Form control object returned by useForm()."
+  />
+  <PropRow
+    prop="name"
+    type="FieldPath<TFieldValues>"
+    description="Typed field path key matching your form schema."
+  />
+  <PropRow
+    prop="render"
+    type="({ field, fieldState, formState }) => React.ReactElement"
+    description="Render callback providing controller props and validation state to FormItem children."
+  />
+</PropsTable>
+
+### FormLabel / FormControl / FormDescription / FormMessage
+
+<PropsTable>
+  <PropRow
+    prop="className"
+    type="string"
+    description="Optional Tailwind CSS classes merged into the subcomponent."
+  />
+  <PropRow
+    prop="children"
+    type="React.ReactNode"
+    description="Slot or message content rendered inside each form primitive."
+  />
+</PropsTable>

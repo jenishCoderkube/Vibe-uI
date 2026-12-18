@@ -1,0 +1,71 @@
+# Dock
+
+A smooth macOS-style interactive magnification dock built on Motion springs with Vibe UI preset support.
+
+## Preview
+
+<ComponentPreview>
+  <DockBasicDemo />
+
+```tsx
+import { Dock, DockIcon } from '@/components/ui/dock'
+import { Home, Search, Bell, Settings } from 'lucide-react'
+
+export function DockDemo() {
+  return (
+    <Dock>
+      <DockIcon><Home className="h-4 w-4" /></DockIcon>
+      <DockIcon><Search className="h-4 w-4" /></DockIcon>
+      <DockIcon><Bell className="h-4 w-4" /></DockIcon>
+      <DockIcon><Settings className="h-4 w-4" /></DockIcon>
+    </Dock>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="dock" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <DockPresetsDemo />
+
+```tsx
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+  <Dock variant="glass">...</Dock>
+  <Dock variant="glow">...</Dock>
+  <Dock variant="retro">...</Dock>
+  <Dock variant="cyberpunk">...</Dock>
+</div>
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <DockRealWorldDemo />
+</ComponentPreview>
+
+## Component Concept
+
+`Dock` measures pointer horizontal position with Motion `useMotionValue` and transforms each `DockIcon` diameter smoothly through a spring physics curve (`useTransform` + `useSpring`).
+
+## Props
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Applies Vibe UI preset container & icon styles."
+  />
+  <PropRow
+    prop="iconMagnification"
+    type="number"
+    default="58"
+    description="Maximum icon width/height in pixels on cursor hover."
+  />
+</PropsTable>

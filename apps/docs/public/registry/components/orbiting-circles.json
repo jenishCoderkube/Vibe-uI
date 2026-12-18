@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orbiting-circles",
+  "type": "registry:ui",
+  "title": "Orbiting Circles",
+  "category": "animations",
+  "dependencies": [
+    "tailwind-variants",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "orbiting-circles.tsx",
+      "path": "components/ui/orbiting-circles.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { cn } from '../lib/utils'\n\nexport interface OrbitingCirclesProps\n  extends React.HTMLAttributes<HTMLDivElement> {\n  className?: string\n  children?: React.ReactNode\n  reverse?: boolean\n  duration?: number\n  delay?: number\n  radius?: number\n  path?: boolean\n  iconSize?: number\n  speed?: number\n}\n\nexport function OrbitingCircles({\n  className,\n  children,\n  reverse = false,\n  duration = 20,\n  radius = 120,\n  path = true,\n  iconSize = 32,\n  speed = 1,\n  ...props\n}: OrbitingCirclesProps) {\n  const calculatedDuration = duration / Math.max(0.1, speed)\n  const count = Math.max(1, React.Children.count(children))\n\n  return (\n    <>\n      {path && (\n        <svg\n          xmlns=\"http://www.w3.org/2000/svg\"\n          version=\"1.1\"\n          aria-hidden=\"true\"\n          data-slot=\"orbiting-circles-path\"\n          className=\"pointer-events-none absolute inset-0 size-full\"\n        >\n          <circle\n            className=\"stroke-border stroke-1\"\n            cx=\"50%\"\n            cy=\"50%\"\n            r={radius}\n            fill=\"none\"\n          />\n        </svg>\n      )}\n      {React.Children.map(children, (child, index) => {\n        const angle = (360 / count) * index\n        return (\n          <div\n            data-slot=\"orbiting-circle\"\n            style={\n              {\n                '--duration': calculatedDuration,\n                '--radius': radius,\n                '--angle': angle,\n                '--icon-size': `${iconSize}px`,\n                width: `${iconSize}px`,\n                height: `${iconSize}px`,\n              } as React.CSSProperties\n            }\n            className={cn(\n              'animate-orbit motion-reduce:animate-none absolute flex transform-gpu items-center justify-center rounded-full',\n              reverse && '[animation-direction:reverse]',\n              className,\n            )}\n            {...props}\n          >\n            {child}\n          </div>\n        )\n      })}\n    </>\n  )\n}\n"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-orbit": "orbit calc(var(--duration, 20) * 1s) linear infinite"
+    }
+  },
+  "css": {
+    "@keyframes orbit": {
+      "0%": {
+        "transform": "rotate(calc(var(--angle, 0) * 1deg)) translateY(calc(var(--radius, 120) * 1px)) rotate(calc(var(--angle, 0) * -1deg))"
+      },
+      "100%": {
+        "transform": "rotate(calc(var(--angle, 0) * 1deg + 360deg)) translateY(calc(var(--radius, 120) * 1px)) rotate(calc((var(--angle, 0) * -1deg) - 360deg))"
+      }
+    }
+  }
+}

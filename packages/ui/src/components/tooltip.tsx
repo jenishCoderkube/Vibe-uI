@@ -42,8 +42,13 @@ const TooltipContent = React.forwardRef<
   <TooltipPrimitive.Portal>
     <TooltipPrimitive.Content
       ref={ref}
+      data-slot="tooltip-content"
       sideOffset={sideOffset}
-      className={cn(tooltipContentVariants({ variant }), className)}
+      className={cn(
+        tooltipContentVariants({ variant }),
+        'motion-reduce:animate-none',
+        className,
+      )}
       {...props}
     />
   </TooltipPrimitive.Portal>

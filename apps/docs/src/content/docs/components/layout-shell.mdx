@@ -811,3 +811,41 @@ export default function LayoutDemoBilling() {
 ```
 </ComponentPreview>
 
+
+
+## Component Concept
+
+`LayoutShell` provides a shared Context (`isSidebarOpen`, `setSidebarOpen`, `isCollapsed`, `setCollapsed`) coordinating a responsive mobile drawer, collapsible desktop rail (`LayoutShellSidebar`), adaptive brand slot (`LayoutShellBrand`), navigation items (`LayoutShellNavItem`), header bar (`LayoutShellHeader`), and scrollable content region (`LayoutShellContent`).
+
+## Props
+
+### LayoutShellNavItem
+
+<PropsTable>
+  <PropRow
+    prop="active"
+    type="boolean"
+    default="false"
+    description="Highlights the navigation item as the active route."
+  />
+  <PropRow
+    prop="icon"
+    type="React.ReactNode"
+    description="Leading icon element preserved even when the desktop sidebar is collapsed."
+  />
+</PropsTable>
+
+### LayoutShell / LayoutShellSidebar / LayoutShellBrand / LayoutShellHeader / LayoutShellContent
+
+<PropsTable>
+  <PropRow
+    prop="className"
+    type="string"
+    description="Optional Tailwind classes merged into each shell subcomponent."
+  />
+  <PropRow
+    prop="children"
+    type="React.ReactNode"
+    description="Layout sections or expanded/collapsed brand nodes (first child expanded, second child collapsed)."
+  />
+</PropsTable>

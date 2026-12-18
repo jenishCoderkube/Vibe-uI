@@ -38,7 +38,7 @@ export interface BadgeProps
 
 const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
   ({ className, variant = 'default', asChild = false, ...props }, ref) => {
-    const Comp = (asChild ? Slot : 'span') as any
+    const Comp = asChild ? Slot : 'span'
     return (
       <Comp
         ref={ref}

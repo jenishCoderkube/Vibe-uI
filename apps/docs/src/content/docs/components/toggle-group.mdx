@@ -1,0 +1,87 @@
+# Toggle Group
+
+A set of two-state toggle buttons that can be toggled on or off in single or multiple selection mode.
+
+## Preview
+
+<ComponentPreview>
+  <ToggleGroupBasicDemo />
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { AlignLeft, AlignCenter, AlignRight } from 'lucide-react'
+
+export function ToggleGroupDemo() {
+  return (
+    <ToggleGroup type="single" defaultValue="center">
+      <ToggleGroupItem value="left" aria-label="Align left">
+        <AlignLeft className="h-4 w-4" />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="center" aria-label="Align center">
+        <AlignCenter className="h-4 w-4" />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="right" aria-label="Align right">
+        <AlignRight className="h-4 w-4" />
+      </ToggleGroupItem>
+    </ToggleGroup>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="toggle-group" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <ToggleGroupPresetsDemo />
+
+```tsx
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+  <ToggleGroup type="single" defaultValue="week" variant="glass">...</ToggleGroup>
+  <ToggleGroup type="single" defaultValue="week" variant="glow">...</ToggleGroup>
+  <ToggleGroup type="single" defaultValue="week" variant="retro">...</ToggleGroup>
+  <ToggleGroup type="single" defaultValue="week" variant="cyberpunk">...</ToggleGroup>
+</div>
+```
+
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <ToggleGroupRealWorldDemo />
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+```
+
+</ComponentPreview>
+
+## Component Concept
+
+`ToggleGroup` manages controlled and uncontrolled single or multi-select state via React Context and propagates the chosen aesthetic preset down to every `ToggleGroupItem`.
+
+## Props
+
+<PropsTable>
+  <PropRow
+    prop="type"
+    type="'single' | 'multiple'"
+    default="'single'"
+    description="Controls whether one or multiple items can be pressed simultaneously."
+  />
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Aesthetic preset propagated across all child ToggleGroupItem controls."
+  />
+  <PropRow
+    prop="size"
+    type="'sm' | 'default' | 'lg'"
+    default="'default'"
+    description="Controls item padding and height."
+  />
+</PropsTable>

@@ -22,7 +22,7 @@ const otpVariants = tv({
 })
 
 const slotVariants = tv({
-  base: 'relative w-10 h-10 flex items-center justify-center border text-base font-semibold transition-all duration-200 text-center outline-none select-none rounded-md',
+  base: 'relative w-10 h-10 flex items-center justify-center border text-base font-semibold transition-all duration-200 text-center outline-none select-none rounded-md aria-invalid:border-destructive data-[aria-invalid=true]:border-destructive',
   variants: {
     variant: {
       default:

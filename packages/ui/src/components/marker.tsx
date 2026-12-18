@@ -19,7 +19,7 @@ const markerVariants = tv({
         'border-2 border-foreground bg-background text-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_rgba(255,255,255,1)] px-3 py-1 w-fit rounded-none font-bold',
       glow: 'text-primary/70 font-semibold drop-shadow-[0_0_8px_rgba(168,85,247,0.4)]',
       cyberpunk:
-        "text-emerald-500 font-mono before:content-['>_'] animate-pulse",
+        "text-emerald-500 font-mono before:content-['>_'] animate-pulse motion-reduce:animate-none",
     },
   },
   defaultVariants: {
@@ -41,6 +41,7 @@ const Marker = React.forwardRef<HTMLDivElement, MarkerProps>(
       <Comp
         ref={ref}
         data-slot="marker"
+        data-variant={variant}
         className={cn(markerVariants({ variant }), className)}
         {...props}
       />
@@ -58,7 +59,7 @@ const MarkerIcon = React.forwardRef<HTMLSpanElement, MarkerIconProps>(
         ref={ref}
         data-slot="marker-icon"
         className={cn(
-          'size-4 shrink-0 flex items-center justify-center [&_svg]:size-4',
+          "size-4 shrink-0 flex items-center justify-center [&_svg:not([class*='size-'])]:size-4",
           className,
         )}
         {...props}

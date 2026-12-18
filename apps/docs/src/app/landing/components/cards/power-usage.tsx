@@ -37,14 +37,18 @@ export function PowerUsage() {
           role="img"
           aria-label="Power usage by hour"
         >
-          {chartData.map((item) => (
+          {chartData.map((item, idx) => (
             <div
               key={item.hour}
               className="flex h-full flex-1 flex-col justify-end gap-1.5"
             >
               <div
-                className="min-h-1.5 rounded-t bg-primary/70 hover:bg-primary transition-all duration-300"
-                style={{ height: `${(item.usage / maxUsage) * 100}%` }}
+                className="min-h-1.5 rounded-t transition-all duration-300 opacity-85 hover:opacity-100"
+                style={{
+                  height: `${(item.usage / maxUsage) * 100}%`,
+                  backgroundColor:
+                    idx % 2 === 0 ? 'var(--chart-1)' : 'var(--chart-2)',
+                }}
               />
               <span className="text-center text-[10px] text-muted-foreground font-semibold">
                 {item.hour}

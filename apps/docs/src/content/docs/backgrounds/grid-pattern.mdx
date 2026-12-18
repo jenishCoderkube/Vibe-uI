@@ -1,0 +1,58 @@
+# Grid Pattern
+
+A crisp SVG coordinate grid backdrop supporting custom cell sizes, dashed strokes, and highlighted accent tiles.
+
+## Preview
+
+<ComponentPreview noPadding>
+  <GridPatternBasicDemo />
+
+```tsx
+import { GridPattern } from '@/components/ui/grid-pattern'
+
+export function GridPatternDemo() {
+  return (
+    <div className="relative flex h-[400px] w-full items-center justify-center overflow-hidden bg-background">
+      <GridPattern squares={[[2, 1], [4, 2], [6, 1], [8, 3]]} />
+      <span className="relative z-10 text-xl font-bold">Grid Pattern</span>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="grid-pattern" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <GridPatternPresetsDemo />
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <GridPatternRealWorldDemo />
+</ComponentPreview>
+
+## Component Concept
+
+`GridPattern` builds an SVG pattern mesh of crisp coordinate paths paired with optional highlighted grid squares for structured SaaS and developer-tool backdrops.
+
+## Props
+
+<PropsTable>
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Controls grid line stroke and highlighted square fills."
+  />
+  <PropRow
+    prop="squares"
+    type="[number, number][]"
+    default="undefined"
+    description="Optional coordinate pairs to fill specific grid cells."
+  />
+</PropsTable>

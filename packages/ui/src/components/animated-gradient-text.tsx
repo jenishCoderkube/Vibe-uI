@@ -29,7 +29,7 @@ export function AnimatedGradientText({
       }
       data-slot="animated-gradient-text"
       className={cn(
-        `animate-gradient inline bg-linear-to-r from-(--color-from) via-(--color-to) to-(--color-from) bg-size-[var(--bg-size)_100%] bg-clip-text text-transparent`,
+        `animate-gradient motion-reduce:animate-none inline bg-linear-to-r from-(--color-from) via-(--color-to) to-(--color-from) bg-size-[var(--bg-size)_100%] bg-clip-text text-transparent`,
         className,
       )}
       {...props}

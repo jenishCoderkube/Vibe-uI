@@ -82,12 +82,16 @@ export function DividendIncome() {
                 role="img"
                 aria-label={`${holding.name} quarterly dividends`}
               >
-                {holding.data.map((item) => (
+                {holding.data.map((item, idx) => (
                   <div
                     key={item.q}
-                    className="min-h-[3px] flex-1 rounded-t-xs bg-primary/80 hover:bg-primary transition-colors"
+                    className="min-h-[3px] flex-1 rounded-t-xs transition-opacity opacity-85 hover:opacity-100"
                     style={{
                       height: `${(item.value / Math.max(...holding.data.map((point) => point.value))) * 100}%`,
+                      backgroundColor:
+                        idx === holding.data.length - 1
+                          ? 'var(--chart-1)'
+                          : 'var(--chart-2)',
                     }}
                   />
                 ))}

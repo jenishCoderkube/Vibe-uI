@@ -55,6 +55,24 @@
     ]
   },
   {
+    "name": "animated-beam",
+    "title": "Animated Beam",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "animated-beam.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
     "name": "animated-gradient-text",
     "title": "Animated Gradient Text",
     "type": "registry:ui",
@@ -66,6 +84,24 @@
       "tailwind-variants",
       "clsx",
       "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "animated-list",
+    "title": "Animated List",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "animated-list.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
     ],
     "registryDependencies": [
       "utils"
@@ -543,6 +579,41 @@
     ]
   },
   {
+    "name": "dock",
+    "title": "Dock",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "dock.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "dot-pattern",
+    "title": "Dot Pattern",
+    "type": "registry:ui",
+    "category": "backgrounds",
+    "files": [
+      "dot-pattern.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
     "name": "drawer",
     "title": "Drawer",
     "type": "registry:ui",
@@ -597,6 +668,25 @@
     ]
   },
   {
+    "name": "field",
+    "title": "Field",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "field.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils",
+      "label",
+      "separator"
+    ]
+  },
+  {
     "name": "form",
     "title": "Form",
     "type": "registry:ui",
@@ -614,6 +704,23 @@
     "registryDependencies": [
       "utils",
       "label"
+    ]
+  },
+  {
+    "name": "grid-pattern",
+    "title": "Grid Pattern",
+    "type": "registry:ui",
+    "category": "backgrounds",
+    "files": [
+      "grid-pattern.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
     ]
   },
   {
@@ -668,6 +775,26 @@
     ],
     "registryDependencies": [
       "utils"
+    ]
+  },
+  {
+    "name": "input-group",
+    "title": "Input Group",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "input-group.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils",
+      "button",
+      "input",
+      "textarea"
     ]
   },
   {
@@ -974,6 +1101,25 @@
     ]
   },
   {
+    "name": "navigation-menu",
+    "title": "Navigation Menu",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "navigation-menu.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-slot",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
     "name": "number-ticker",
     "title": "Number Ticker",
     "type": "registry:ui",
@@ -986,6 +1132,23 @@
       "clsx",
       "tailwind-merge",
       "motion"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "orbiting-circles",
+    "title": "Orbiting Circles",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "orbiting-circles.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
     ],
     "registryDependencies": [
       "utils"
@@ -1059,6 +1222,25 @@
       "clsx",
       "tailwind-merge",
       "@radix-ui/react-radio-group"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "resizable",
+    "title": "Resizable",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "resizable.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react",
+      "react-resizable-panels"
     ],
     "registryDependencies": [
       "utils"
@@ -1254,6 +1436,24 @@
     ]
   },
   {
+    "name": "sonner",
+    "title": "Sonner",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "sonner.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
     "name": "sparkles-text",
     "title": "Sparkles Text",
     "type": "registry:ui",
@@ -1371,6 +1571,24 @@
       "tailwind-variants",
       "clsx",
       "tailwind-merge"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "terminal",
+    "title": "Terminal",
+    "type": "registry:ui",
+    "category": "animations",
+    "files": [
+      "terminal.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "motion"
     ],
     "registryDependencies": [
       "utils"
@@ -1497,6 +1715,23 @@
       "tailwind-merge",
       "@radix-ui/react-toast",
       "lucide-react"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
+    "name": "toggle-group",
+    "title": "Toggle Group",
+    "type": "registry:ui",
+    "category": "components",
+    "files": [
+      "toggle-group.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge"
     ],
     "registryDependencies": [
       "utils"

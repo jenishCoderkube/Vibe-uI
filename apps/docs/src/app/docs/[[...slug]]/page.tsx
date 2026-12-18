@@ -249,6 +249,22 @@ import {
   BentoCardDescription,
   BentoCardContent,
   BorderBeam,
+  Field,
+  FieldGroup,
+  FieldLabel,
+  FieldDescription,
+  FieldError,
+  FieldSet,
+  FieldLegend,
+  FieldSeparator,
+  FieldContent,
+  FieldTitle,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupText,
+  InputGroupInput,
+  InputGroupTextarea,
 } from 'vibe-ui'
 import {
   AreaChartDemo,
@@ -350,6 +366,7 @@ import {
   CommandDemoThemes,
 } from '../../../components/command-demo'
 import * as NewDemos from '../../../components/new-components-demos'
+import * as ParityDemos from '../../../components/parity-demos'
 import { FormDemo, SignupFormDemo } from '../../../components/form-demo'
 import {
   TypingAnimationBasicDemo,
@@ -1867,6 +1884,7 @@ function HeadingAnchor({
 
 const mdxComponents = {
   ...NewDemos,
+  ...ParityDemos,
   FormDemo,
   SignupFormDemo,
   LightTunnelBasicDemo,
@@ -2023,6 +2041,22 @@ const mdxComponents = {
   BentoCardDescription,
   BentoCardContent,
   BorderBeam,
+  Field,
+  FieldGroup,
+  FieldLabel,
+  FieldDescription,
+  FieldError,
+  FieldSet,
+  FieldLegend,
+  FieldSeparator,
+  FieldContent,
+  FieldTitle,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupText,
+  InputGroupInput,
+  InputGroupTextarea,
   Label,
   Checkbox,
   Switch,

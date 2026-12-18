@@ -27,11 +27,11 @@ const TextGlitch = React.forwardRef<HTMLSpanElement, TextGlitchProps>(
         className={cn(
           'relative inline-block font-extrabold tracking-wider select-none',
           active && [
-            'animate-text-glitch',
+            'animate-text-glitch motion-reduce:animate-none',
             // Chromatic red glitch offset
-            'before:content-[attr(data-text)] before:absolute before:left-[2px] before:top-0 before:w-full before:h-full before:text-rose-500 before:opacity-85 before:mix-blend-screen before:animate-text-glitch before:[animation-duration:calc(var(--glitch-duration)*0.75)] before:[animation-delay:-0.15s] before:[text-shadow:-1.5px_0_#ef4444]',
+            'before:content-[attr(data-text)] before:absolute before:left-[2px] before:top-0 before:w-full before:h-full before:text-rose-500 before:opacity-85 before:mix-blend-screen before:animate-text-glitch motion-reduce:before:animate-none before:[animation-duration:calc(var(--glitch-duration)*0.75)] before:[animation-delay:-0.15s] before:[text-shadow:-1.5px_0_#ef4444]',
             // Chromatic cyan glitch offset
-            'after:content-[attr(data-text)] after:absolute after:left-[-2px] after:top-0 after:w-full after:h-full after:text-cyan-400 after:opacity-85 after:mix-blend-screen after:animate-text-glitch after:[animation-duration:calc(var(--glitch-duration)*1.25)] after:[animation-delay:-0.35s] after:[text-shadow:1.5px_0_#22d3ee]',
+            'after:content-[attr(data-text)] after:absolute after:left-[-2px] after:top-0 after:w-full after:h-full after:text-cyan-400 after:opacity-85 after:mix-blend-screen after:animate-text-glitch motion-reduce:after:animate-none after:[animation-duration:calc(var(--glitch-duration)*1.25)] after:[animation-delay:-0.35s] after:[text-shadow:1.5px_0_#22d3ee]',
           ],
           className,
         )}

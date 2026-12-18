@@ -139,12 +139,16 @@ export function Header() {
     { name: 'Blocks', href: '/blocks' },
     { name: 'Components', href: '/docs/components/accordion' },
     { name: 'Charts', href: '/charts' },
+    { name: 'Create', href: '/create' },
     { name: 'Contact', href: '/contact' },
   ]
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md transition-all duration-200">
+      <header
+        data-slot="site-header"
+        className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md transition-all duration-200"
+      >
         <div className="w-full flex h-[var(--header-height)] items-center justify-between px-2 sm:px-4 md:px-8">
           <div className="flex items-center gap-4 md:gap-6">
             {/* Mobile Hamburger Trigger */}
@@ -161,7 +165,10 @@ export function Header() {
               href="/"
               className="flex items-center space-x-2 font-bold text-foreground text-lg group"
             >
-              <div className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-foreground text-background shadow-md group-hover:scale-105 transition-all duration-200">
+              <div
+                data-slot="brand-mark"
+                className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-foreground text-background shadow-md group-hover:scale-105 transition-all duration-200"
+              >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
@@ -207,6 +214,8 @@ export function Header() {
                   <Link
                     key={item.href}
                     href={item.href}
+                    data-slot="nav-item"
+                    data-active={isActive ? 'true' : undefined}
                     className={cn(
                       'relative px-3 py-1.5 rounded-full transition-all duration-200 hover:text-foreground',
                       isActive
@@ -230,6 +239,7 @@ export function Header() {
                 href="https://github.com/jenishCoderkube/Vibe-uI"
                 target="_blank"
                 rel="noreferrer"
+                data-slot="header-action"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background/50 hover:bg-muted text-foreground/80 hover:text-foreground transition-all duration-200"
               >
                 <svg
@@ -250,6 +260,7 @@ export function Header() {
               {mounted ? (
                 <button
                   onClick={handleThemeToggle}
+                  data-slot="header-action"
                   className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background/50 hover:bg-muted text-foreground/80 hover:text-foreground transition-all duration-200 cursor-pointer overflow-hidden group"
                   aria-label="Toggle theme"
                 >

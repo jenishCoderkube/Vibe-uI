@@ -17,6 +17,8 @@ const calendarVariants = tv({
       retro:
         'border-2 border-foreground bg-background text-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] rounded-none',
       glow: 'bg-primary/5 border border-primary/25 shadow-[0_0_20px_rgba(168,85,247,0.1)] rounded-md',
+      cyberpunk:
+        'border border-emerald-500/60 bg-black text-emerald-400 font-mono shadow-[0_0_15px_rgba(16,185,129,0.2)] rounded-none',
     },
   },
   defaultVariants: {

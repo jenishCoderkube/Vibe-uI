@@ -1,0 +1,71 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navigation-menu",
+  "type": "registry:ui",
+  "title": "Navigation Menu",
+  "category": "components",
+  "dependencies": [
+    "tailwind-variants",
+    "clsx",
+    "tailwind-merge",
+    "@radix-ui/react-slot",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "navigation-menu.tsx",
+      "path": "components/ui/navigation-menu.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\n\nimport * as React from 'react'\nimport { Slot } from '@radix-ui/react-slot'\nimport { ChevronDown } from 'lucide-react'\nimport { tv, type VariantProps } from 'tailwind-variants'\nimport { cn } from '../lib/utils'\n\ntype NavMenuVariant = 'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'\n\nconst navigationMenuVariants = tv({\n  base: 'relative z-20 flex max-w-max flex-1 items-center justify-center',\n  variants: {\n    variant: {\n      default: '',\n      glass: '',\n      glow: '',\n      retro: '',\n      cyberpunk: 'font-mono',\n    },\n  },\n  defaultVariants: {\n    variant: 'default',\n  },\n})\n\nconst navigationMenuTriggerVariants = tv({\n  base: 'group inline-flex h-9 w-max items-center justify-center gap-1 rounded-md px-3.5 py-2 text-sm font-medium transition-all duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none',\n  variants: {\n    variant: {\n      default:\n        'bg-background text-foreground hover:bg-accent hover:text-accent-foreground data-[state=open]:bg-accent/70',\n      glass:\n        'bg-white/10 dark:bg-black/20 backdrop-blur-md border border-white/15 text-foreground hover:bg-white/20 data-[state=open]:bg-white/25',\n      glow: 'bg-primary/5 border border-primary/25 text-foreground hover:border-primary/55 hover:shadow-[0_0_14px_rgba(168,85,247,0.28)] data-[state=open]:border-primary/70',\n      retro:\n        'rounded-none border-2 border-foreground bg-background text-foreground font-bold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 data-[state=open]:bg-foreground data-[state=open]:text-background',\n      cyberpunk:\n        'rounded-none border border-emerald-500/50 bg-black text-emerald-400 hover:border-emerald-400 hover:shadow-[0_0_14px_rgba(16,185,129,0.3)] data-[state=open]:bg-emerald-500/15',\n    },\n  },\n  defaultVariants: {\n    variant: 'default',\n  },\n})\n\nconst navigationMenuContentVariants = tv({\n  base: 'absolute left-0 top-full mt-2 w-max min-w-[240px] rounded-xl border p-3 shadow-xl z-50 animate-fade-in motion-reduce:animate-none',\n  variants: {\n    variant: {\n      default: 'border-border bg-popover text-popover-foreground',\n      glass:\n        'border-white/20 dark:border-white/10 bg-white/80 dark:bg-zinc-950/75 backdrop-blur-xl text-foreground',\n      glow: 'border-primary/40 bg-card/95 backdrop-blur-md text-card-foreground shadow-[0_0_24px_rgba(168,85,247,0.25)]',\n      retro:\n        'rounded-none border-2 border-foreground bg-background text-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]',\n      cyberpunk:\n        'rounded-none border border-emerald-500/70 bg-black/95 text-emerald-300 shadow-[0_0_22px_rgba(16,185,129,0.28)]',\n    },\n  },\n  defaultVariants: {\n    variant: 'default',\n  },\n})\n\ninterface NavigationMenuContextValue {\n  variant: NavMenuVariant\n  openItem: string | null\n  setOpenItem: (id: string | null) => void\n}\n\nconst NavigationMenuContext =\n  React.createContext<NavigationMenuContextValue | null>(null)\n\nconst NavigationItemContext = React.createContext<string>('')\n\nfunction useNavigationMenu() {\n  const ctx = React.useContext(NavigationMenuContext)\n  if (!ctx) {\n    throw new Error(\n      'NavigationMenu subcomponents must be used inside <NavigationMenu />',\n    )\n  }\n  return ctx\n}\n\nexport interface NavigationMenuProps\n  extends\n    React.HTMLAttributes<HTMLElement>,\n    VariantProps<typeof navigationMenuVariants> {}\n\nconst NavigationMenu = React.forwardRef<HTMLElement, NavigationMenuProps>(\n  ({ className, variant = 'default', children, ...props }, ref) => {\n    const [openItem, setOpenItem] = React.useState<string | null>(null)\n    const navRef = React.useRef<HTMLElement | null>(null)\n\n    const setCombinedRef = React.useCallback(\n      (node: HTMLElement | null) => {\n        navRef.current = node\n        if (typeof ref === 'function') ref(node)\n        else if (ref) ref.current = node\n      },\n      [ref],\n    )\n\n    React.useEffect(() => {\n      if (!openItem) return\n      const handleOutside = (e: MouseEvent) => {\n        if (navRef.current && !navRef.current.contains(e.target as Node)) {\n          setOpenItem(null)\n        }\n      }\n      const handleEsc = (e: KeyboardEvent) => {\n        if (e.key === 'Escape') setOpenItem(null)\n      }\n      document.addEventListener('mousedown', handleOutside)\n      document.addEventListener('keydown', handleEsc)\n      return () => {\n        document.removeEventListener('mousedown', handleOutside)\n        document.removeEventListener('keydown', handleEsc)\n      }\n    }, [openItem])\n\n    return (\n      <NavigationMenuContext.Provider\n        value={{\n          variant: (variant ?? 'default') as NavMenuVariant,\n          openItem,\n          setOpenItem,\n        }}\n      >\n        <nav\n          ref={setCombinedRef}\n          data-slot=\"navigation-menu\"\n          data-variant={variant}\n          onMouseLeave={() => setOpenItem(null)}\n          className={cn(navigationMenuVariants({ variant }), className)}\n          {...props}\n        >\n          {children}\n        </nav>\n      </NavigationMenuContext.Provider>\n    )\n  },\n)\nNavigationMenu.displayName = 'NavigationMenu'\n\nconst NavigationMenuList = React.forwardRef<\n  HTMLUListElement,\n  React.HTMLAttributes<HTMLUListElement>\n>(({ className, ...props }, ref) => (\n  <ul\n    ref={ref}\n    data-slot=\"navigation-menu-list\"\n    className={cn(\n      'flex flex-1 list-none items-center justify-center gap-1.5',\n      className,\n    )}\n    {...props}\n  />\n))\nNavigationMenuList.displayName = 'NavigationMenuList'\n\nconst NavigationMenuItem = React.forwardRef<\n  HTMLLIElement,\n  React.LiHTMLAttributes<HTMLLIElement> & { value?: string }\n>(({ className, value, onMouseEnter, ...props }, ref) => {\n  const autoId = React.useId()\n  const itemId = value ?? autoId\n  const { setOpenItem } = useNavigationMenu()\n\n  return (\n    <NavigationItemContext.Provider value={itemId}>\n      <li\n        ref={ref}\n        data-slot=\"navigation-menu-item\"\n        onMouseEnter={(e) => {\n          setOpenItem(itemId)\n          onMouseEnter?.(e)\n        }}\n        className={cn('relative', className)}\n        {...props}\n      />\n    </NavigationItemContext.Provider>\n  )\n})\nNavigationMenuItem.displayName = 'NavigationMenuItem'\n\nconst NavigationMenuTrigger = React.forwardRef<\n  HTMLButtonElement,\n  React.ButtonHTMLAttributes<HTMLButtonElement>\n>(({ className, children, onClick, ...props }, ref) => {\n  const { variant, openItem, setOpenItem } = useNavigationMenu()\n  const itemId = React.useContext(NavigationItemContext)\n  const isOpen = openItem === itemId\n\n  return (\n    <button\n      ref={ref}\n      type=\"button\"\n      data-slot=\"navigation-menu-trigger\"\n      data-state={isOpen ? 'open' : 'closed'}\n      aria-expanded={isOpen}\n      onClick={(e) => {\n        setOpenItem(isOpen ? null : itemId)\n        onClick?.(e)\n      }}\n      className={cn(navigationMenuTriggerVariants({ variant }), className)}\n      {...props}\n    >\n      {children}\n      <ChevronDown\n        aria-hidden=\"true\"\n        className={cn(\n          'size-3.5 transition-transform duration-200',\n          isOpen && 'rotate-180',\n        )}\n      />\n    </button>\n  )\n})\nNavigationMenuTrigger.displayName = 'NavigationMenuTrigger'\n\nconst NavigationMenuContent = React.forwardRef<\n  HTMLDivElement,\n  React.HTMLAttributes<HTMLDivElement>\n>(({ className, ...props }, ref) => {\n  const { variant, openItem } = useNavigationMenu()\n  const itemId = React.useContext(NavigationItemContext)\n  if (openItem !== itemId) return null\n\n  return (\n    <div\n      ref={ref}\n      data-slot=\"navigation-menu-content\"\n      data-state=\"open\"\n      className={cn(navigationMenuContentVariants({ variant }), className)}\n      {...props}\n    />\n  )\n})\nNavigationMenuContent.displayName = 'NavigationMenuContent'\n\nconst NavigationMenuLink = React.forwardRef<\n  HTMLAnchorElement,\n  React.AnchorHTMLAttributes<HTMLAnchorElement> & { asChild?: boolean }\n>(({ className, asChild = false, onClick, ...props }, ref) => {\n  const { variant, setOpenItem } = useNavigationMenu()\n  const Comp = asChild ? Slot : 'a'\n\n  return (\n    <Comp\n      ref={ref}\n      data-slot=\"navigation-menu-link\"\n      onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {\n        setOpenItem(null)\n        onClick?.(e)\n      }}\n      className={cn(\n        'block select-none rounded-lg px-3 py-2 text-sm leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',\n        (variant === 'retro' || variant === 'cyberpunk') && 'rounded-none',\n        className,\n      )}\n      {...props}\n    />\n  )\n})\nNavigationMenuLink.displayName = 'NavigationMenuLink'\n\nexport {\n  NavigationMenu,\n  NavigationMenuList,\n  NavigationMenuItem,\n  NavigationMenuTrigger,\n  NavigationMenuContent,\n  NavigationMenuLink,\n  navigationMenuTriggerVariants,\n  navigationMenuContentVariants,\n}\n"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-fade-in": "fade-in 0.15s ease-out",
+      "animate-fade-out": "fade-out 0.15s ease-in",
+      "animate-zoom-in": "zoom-in 0.15s ease-out",
+      "animate-zoom-out": "zoom-out 0.15s ease-in"
+    }
+  },
+  "css": {
+    "@keyframes fade-in": {
+      "from": {
+        "opacity": "0"
+      },
+      "to": {
+        "opacity": "1"
+      }
+    },
+    "@keyframes fade-out": {
+      "from": {
+        "opacity": "1"
+      },
+      "to": {
+        "opacity": "0"
+      }
+    },
+    "@keyframes zoom-in": {
+      "from": {
+        "transform": "scale(0.95)",
+        "opacity": "0"
+      },
+      "to": {
+        "transform": "scale(1)",
+        "opacity": "1"
+      }
+    },
+    "@keyframes zoom-out": {
+      "from": {
+        "transform": "scale(1)",
+        "opacity": "1"
+      },
+      "to": {
+        "transform": "scale(0.95)",
+        "opacity": "0"
+      }
+    }
+  }
+}

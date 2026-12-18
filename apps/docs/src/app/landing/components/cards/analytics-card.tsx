@@ -39,11 +39,12 @@ export function AnalyticsCard() {
       <svg
         viewBox="0 0 100 86"
         preserveAspectRatio="none"
-        className="aspect-[1/0.35] w-full text-primary/10 dark:text-primary/20"
+        className="aspect-[1/0.35] w-full"
+        style={{ color: 'var(--chart-1)' }}
         role="img"
         aria-label="Visitor trend"
       >
-        <path d={areaPath} fill="currentColor" opacity="0.4" />
+        <path d={areaPath} fill="currentColor" opacity="0.22" />
         <path
           d={strokePath}
           fill="none"

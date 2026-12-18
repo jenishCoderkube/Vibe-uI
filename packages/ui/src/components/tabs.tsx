@@ -63,7 +63,13 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
           variant,
         }}
       >
-        <div ref={ref} className={cn('w-full', className)} {...props}>
+        <div
+          ref={ref}
+          data-slot="tabs"
+          data-variant={variant || 'default'}
+          className={cn('w-full', className)}
+          {...props}
+        >
           {children}
         </div>
       </TabsContext.Provider>
@@ -181,6 +187,8 @@ const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
     return (
       <div
         ref={setRef}
+        data-slot="tabs-list"
+        data-variant={variant || 'default'}
         onKeyDown={handleKeyDown}
         className={cn(tabsListVariants({ variant }), className)}
         {...props}
@@ -244,6 +252,7 @@ const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
         ref={ref}
         type="button"
         role="tab"
+        data-slot="tabs-trigger"
         tabIndex={isActive ? 0 : -1}
         aria-selected={isActive}
         data-state={isActive ? 'active' : 'inactive'}
@@ -271,6 +280,7 @@ const TabsContent = React.forwardRef<HTMLDivElement, TabsContentProps>(
       <div
         ref={ref}
         role="tabpanel"
+        data-slot="tabs-content"
         data-state={isActive ? 'active' : 'inactive'}
         className={cn(
           'mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',

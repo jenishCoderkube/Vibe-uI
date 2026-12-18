@@ -22,7 +22,7 @@ const SheetOverlay = React.forwardRef<
     ref={ref}
     data-slot="sheet-overlay"
     className={cn(
-      'fixed inset-0 z-50 bg-black/80 backdrop-blur-sm data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out',
+      'fixed inset-0 z-50 bg-black/80 backdrop-blur-sm data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out motion-reduce:animate-none',
       className,
     )}
     {...props}
@@ -31,7 +31,7 @@ const SheetOverlay = React.forwardRef<
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName
 
 const sheetContentVariants = tv({
-  base: 'fixed z-50 gap-4 bg-background p-6 shadow-lg flex flex-col justify-start',
+  base: 'fixed z-50 gap-4 bg-background p-6 shadow-lg flex flex-col justify-start motion-reduce:animate-none',
   variants: {
     side: {
       top: 'inset-x-0 top-0 border-b data-[state=open]:animate-slide-in-from-top data-[state=closed]:animate-slide-out-to-top',
@@ -46,6 +46,8 @@ const sheetContentVariants = tv({
       retro:
         'border-2 border-foreground bg-background text-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] rounded-none',
       glow: 'border-purple-500/30 shadow-[0_0_30px_rgba(168,85,247,0.15)] dark:shadow-[0_0_30px_rgba(168,85,247,0.25)] bg-card/95 dark:bg-zinc-950/95 text-foreground',
+      cyberpunk:
+        'border border-emerald-500/70 bg-card dark:bg-black text-emerald-600 dark:text-emerald-400 font-mono shadow-[0_0_20px_rgba(16,185,129,0.2)] rounded-none',
     },
   },
   defaultVariants: {

@@ -471,6 +471,7 @@ export const Scanner: React.FC<ScannerProps> = ({
   return (
     <div
       ref={containerRef}
+      data-slot="scanner"
       className={`relative h-full w-full overflow-hidden ${className}`.trim()}
     />
   )

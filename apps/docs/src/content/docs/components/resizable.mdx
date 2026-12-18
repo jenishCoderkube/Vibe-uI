@@ -1,0 +1,69 @@
+# Resizable
+
+Accessible resizable panel groups and split-pane layouts built on `react-resizable-panels`.
+
+## Preview
+
+<ComponentPreview>
+  <ResizableBasicDemo />
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from '@/components/ui/resizable'
+
+export function ResizableDemo() {
+  return (
+    <ResizablePanelGroup orientation="horizontal" className="min-h-[200px]">
+      <ResizablePanel defaultSize={35}>Sidebar</ResizablePanel>
+      <ResizableHandle withHandle />
+      <ResizablePanel defaultSize={65}>Main Content</ResizablePanel>
+    </ResizablePanelGroup>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="resizable" />
+
+## Aesthetic Presets
+
+<ComponentPreview>
+  <ResizablePresetsDemo />
+</ComponentPreview>
+
+## Real-World Examples
+
+<ComponentPreview>
+  <ResizableRealWorldDemo />
+</ComponentPreview>
+
+## Component Concept
+
+`ResizablePanelGroup`, `ResizablePanel`, and `ResizableHandle` wrap `react-resizable-panels` with Vibe UI variant styling propagated through context to split-pane borders and drag handles.
+
+## Props
+
+<PropsTable>
+  <PropRow
+    prop="orientation"
+    type="'horizontal' | 'vertical'"
+    default="'horizontal'"
+    description="Split axis orientation for ResizablePanelGroup."
+  />
+  <PropRow
+    prop="variant"
+    type="'default' | 'glass' | 'glow' | 'retro' | 'cyberpunk'"
+    default="'default'"
+    description="Styles panel borders, surface blur, and resize handle."
+  />
+  <PropRow
+    prop="withHandle"
+    type="boolean"
+    default="false"
+    description="Renders a centered grip badge inside ResizableHandle."
+  />
+</PropsTable>

@@ -41,10 +41,10 @@ npx vibe-ui-kit init
    - `lucide-react`
 
 > [!TIP]
-> To skip all interactive prompts and initialize using recommended defaults immediately, run:
+> Skip interactive prompts with `--yes`, or apply a custom design system exported from `/create` (`--preset v...` or a named style like `glass`, `glow`, `retro`, `cyberpunk`):
 >
 > ```bash
-> npx vibe-ui-kit init --yes
+> npx vibe-ui-kit init --yes --preset glass
 > ```
 
 ---
@@ -103,13 +103,18 @@ export default function Home() {
 
 ## Customizing Color Themes
 
-The components are bound to your Tailwind CSS variable `--primary`. You can change the primary color of the components dynamically by modifying your global CSS:
+The components are bound to your Tailwind CSS variables (`--primary`, `--radius`, `--chart-1..5`, and `--font-sans`). You can generate a custom OKLCH theme visually in the **`/create` Design System Builder**, copy its `--preset` code, and install it cleanly:
+
+```bash
+npx vibe-ui-kit init --preset <your-preset-code>
+```
+
+Or configure your CSS tokens directly inside `globals.css`:
 
 ```css
-@theme {
-  /* Set your primary theme color (HSL format) */
-  --primary: 262 83% 58%; /* Purple */
-  --color-primary: hsl(var(--primary));
+@theme inline {
+  --color-primary: var(--primary);
+  --radius-lg: var(--radius);
 }
 ```
 

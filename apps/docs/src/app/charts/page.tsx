@@ -656,6 +656,7 @@ export default function ChartsPage() {
             {chartData[activeTab].map((chart) => (
               <div
                 key={chart.title}
+                data-slot="card"
                 className="group flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-card/45 backdrop-blur-sm shadow-sm transition-all duration-300 hover:border-primary/40 hover:shadow-md"
               >
                 {/* Card Header */}
