@@ -150,6 +150,7 @@ import {
   BentoCardTitle,
   BentoCardDescription,
   BentoCardContent,
+  BorderBeam,
 } from 'vibe-ui'
 import {
   Home,
@@ -8904,6 +8905,157 @@ export function BentoGridDemoInteractive() {
         </BentoCardContent>
       </BentoCard>
     </BentoGrid>
+  )
+}
+
+// ==========================================
+// Border Beam Demos
+// ==========================================
+
+export function BorderBeamDemoBasic() {
+  return (
+    <div className="flex items-center justify-center p-6 w-full">
+      <div className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-card p-6 shadow-md w-full max-w-sm">
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-primary/10 text-primary border border-primary/20">
+            <Sparkles className="h-3 w-3" />
+            Animated Border
+          </div>
+          <h3 className="text-xl font-bold tracking-tight text-foreground">
+            Luminous Border Beam
+          </h3>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            A high-velocity luminous beam gracefully traveling around the border perimeter with zero DOM re-renders.
+          </p>
+        </div>
+        <div className="mt-6 flex items-center justify-between text-xs text-muted-foreground font-mono">
+          <span>Preset: Default</span>
+          <span className="text-primary font-bold">15s loop</span>
+        </div>
+        <BorderBeam size={220} duration={12} delay={0} />
+      </div>
+    </div>
+  )
+}
+
+export function BorderBeamDemoPresets() {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full max-w-4xl mx-auto p-4">
+      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-5">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Default</span>
+        <h4 className="text-base font-semibold mt-1">Amber & Violet</h4>
+        <p className="text-xs text-muted-foreground mt-1">Warm sunset transition</p>
+        <BorderBeam variant="default" size={160} duration={10} />
+      </div>
+
+      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-5">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-primary">Glow</span>
+        <h4 className="text-base font-semibold mt-1">Neon Ultraviolet</h4>
+        <p className="text-xs text-muted-foreground mt-1">Cyber violet to hot pink</p>
+        <BorderBeam variant="glow" size={160} duration={10} />
+      </div>
+
+      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-5">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-500">Cyberpunk</span>
+        <h4 className="text-base font-semibold mt-1 font-mono">CYBER_SYS</h4>
+        <p className="text-xs text-muted-foreground mt-1">Matrix emerald to cyan</p>
+        <BorderBeam variant="cyberpunk" size={160} duration={10} />
+      </div>
+
+      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-5">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-sky-500">Electric</span>
+        <h4 className="text-base font-semibold mt-1">Electric Surge</h4>
+        <p className="text-xs text-muted-foreground mt-1">Deep blue to hyper cyan</p>
+        <BorderBeam variant="electric" size={160} duration={10} />
+      </div>
+
+      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-5">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-pink-500">Rainbow</span>
+        <h4 className="text-base font-semibold mt-1">Prism Spectrum</h4>
+        <p className="text-xs text-muted-foreground mt-1">Multi-frequency prism beam</p>
+        <BorderBeam variant="rainbow" size={200} duration={8} />
+      </div>
+
+      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-5">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-foreground">Retro</span>
+        <h4 className="text-base font-semibold mt-1">Monochrome</h4>
+        <p className="text-xs text-muted-foreground mt-1">High-contrast stark strobe</p>
+        <BorderBeam variant="retro" size={160} duration={10} />
+      </div>
+    </div>
+  )
+}
+
+export function BorderBeamDemoDual() {
+  return (
+    <div className="flex items-center justify-center p-6 w-full">
+      <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card/80 backdrop-blur-md p-8 shadow-xl w-full max-w-md text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 border border-primary/20 text-primary mb-3">
+          <Zap className="h-6 w-6" />
+        </div>
+        <h3 className="text-2xl font-bold tracking-tight text-foreground">
+          Dual Orbit Beam
+        </h3>
+        <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+          Two beams orbiting in opposing directions create an electrifying synchronous quantum field effect.
+        </p>
+        {/* Forward beam */}
+        <BorderBeam size={220} duration={10} colorFrom="#a855f7" colorTo="#ec4899" />
+        {/* Opposing reverse beam */}
+        <BorderBeam size={220} duration={10} delay={5} reverse colorFrom="#06b6d4" colorTo="#3b82f6" />
+      </div>
+    </div>
+  )
+}
+
+export function BorderBeamDemoButton() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-4 p-6 w-full">
+      <button className="relative overflow-hidden rounded-full border border-border bg-foreground px-6 py-3 text-xs font-bold text-background transition-all hover:scale-105 active:scale-95 shadow-lg flex items-center gap-2 cursor-pointer">
+        <span>Upgrade to Enterprise</span>
+        <ArrowRight className="h-3.5 w-3.5" />
+        <BorderBeam size={80} duration={6} borderWidth={2} colorFrom="#ffaa40" colorTo="#9c40ff" />
+      </button>
+
+      <button className="relative overflow-hidden rounded-xl border border-border bg-card px-5 py-2.5 text-xs font-semibold text-foreground transition-all hover:border-primary/40 shadow-sm flex items-center gap-2 cursor-pointer">
+        <Sparkles className="h-3.5 w-3.5 text-primary" />
+        <span>Deploy Node</span>
+        <BorderBeam variant="glow" size={70} duration={5} borderWidth={1.5} />
+      </button>
+    </div>
+  )
+}
+
+export function BorderBeamDemoSpotlight() {
+  return (
+    <div className="flex items-center justify-center p-6 w-full">
+      <SpotlightCard variant="glass" className="w-full max-w-md relative">
+        <SpotlightCardHeader>
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-primary flex items-center gap-1">
+              <Sparkles className="h-3 w-3" />
+              Synergy Stack
+            </span>
+            <span className="font-mono text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full border border-primary/20">
+              Spotlight + Beam
+            </span>
+          </div>
+          <SpotlightCardTitle className="text-xl mt-2">
+            Dual Interactive Core
+          </SpotlightCardTitle>
+          <SpotlightCardDescription className="text-xs">
+            Hover to activate radial cursor spotlight while the autonomous border beam loops continuously.
+          </SpotlightCardDescription>
+        </SpotlightCardHeader>
+        <SpotlightCardContent>
+          <div className="p-3 rounded-lg bg-muted/40 border border-border/70 text-xs font-mono text-muted-foreground flex justify-between items-center">
+            <span>&lt;SpotlightCard&gt;</span>
+            <span className="text-emerald-500 font-bold">&lt;BorderBeam /&gt;</span>
+          </div>
+        </SpotlightCardContent>
+        <BorderBeam variant="glow" size={240} duration={12} borderWidth={1.5} />
+      </SpotlightCard>
+    </div>
   )
 }
 

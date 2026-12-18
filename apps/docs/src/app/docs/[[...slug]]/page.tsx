@@ -247,6 +247,7 @@ import {
   BentoCardTitle,
   BentoCardDescription,
   BentoCardContent,
+  BorderBeam,
 } from 'vibe-ui'
 import {
   AreaChartDemo,
@@ -2020,6 +2021,7 @@ const mdxComponents = {
   BentoCardTitle,
   BentoCardDescription,
   BentoCardContent,
+  BorderBeam,
   Label,
   Checkbox,
   Switch,

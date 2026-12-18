@@ -83,6 +83,11 @@ export const docsConfig: DocsConfig = {
           isNew: true,
         },
         {
+          title: 'Border Beam',
+          href: '/docs/components/border-beam',
+          isNew: true,
+        },
+        {
           title: 'Breadcrumb',
           href: '/docs/components/breadcrumb',
         },

@@ -163,6 +163,21 @@
     ]
   },
   {
+    "name": "border-beam",
+    "files": [
+      "border-beam.tsx"
+    ],
+    "dependencies": [
+      "tailwind-variants",
+      "clsx",
+      "tailwind-merge",
+      "@radix-ui/react-slot"
+    ],
+    "registryDependencies": [
+      "utils"
+    ]
+  },
+  {
     "name": "breadcrumb",
     "files": [
       "breadcrumb.tsx"

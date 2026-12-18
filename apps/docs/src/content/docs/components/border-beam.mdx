@@ -1,0 +1,359 @@
+# Border Beam
+
+An animated luminous beam that travels along the border perimeter of any container, card, or button.
+
+## Preview
+
+<ComponentPreview>
+  <BorderBeamDemoBasic />
+
+```tsx
+import { BorderBeam } from '@/components/ui/border-beam'
+import { Sparkles } from 'lucide-react'
+
+export default function BorderBeamDemo() {
+  return (
+    <div className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-card p-6 shadow-md w-full max-w-sm">
+      <div className="space-y-2">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-primary/10 text-primary border border-primary/20">
+          <Sparkles className="h-3 w-3" />
+          Animated Border
+        </div>
+        <h3 className="text-xl font-bold tracking-tight text-foreground">
+          Luminous Border Beam
+        </h3>
+        <p className="text-xs text-muted-foreground leading-relaxed">
+          A high-velocity luminous beam gracefully traveling around the border perimeter with zero DOM re-renders.
+        </p>
+      </div>
+      <div className="mt-6 flex items-center justify-between text-xs text-muted-foreground font-mono">
+        <span>Preset: Default</span>
+        <span className="text-primary font-bold">15s loop</span>
+      </div>
+      <BorderBeam size={220} duration={12} delay={0} />
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+<Installation name="border-beam" npmDeps="@radix-ui/react-slot, tailwind-variants">
+
+```tsx
+// @/components/ui/border-beam.tsx
+'use client'
+
+import * as React from 'react'
+import { Slot } from '@radix-ui/react-slot'
+import { tv, type VariantProps } from 'tailwind-variants'
+import { cn } from '@/lib/utils'
+
+const borderBeamVariants = tv({
+  base: 'pointer-events-none absolute inset-0 rounded-[inherit] [border:calc(var(--border-width,1.5)*1px)_solid_transparent]',
+  variants: {
+    variant: {
+      default: '[--color-from:#ffaa40] [--color-to:#9c40ff]',
+      glow: '[--color-from:#a855f7] [--color-to:#ec4899]',
+      cyberpunk: '[--color-from:#10b981] [--color-to:#06b6d4]',
+      rainbow:
+        '[--color-from:#3b82f6] [--color-to:#ec4899] after:![background:linear-gradient(to_left,#3b82f6,#8b5cf6,#ec4899,#f59e0b,transparent)]',
+      retro:
+        '[--color-from:#000000] [--color-to:#ffffff] dark:[--color-from:#ffffff] dark:[--color-to:#71717a]',
+      electric: '[--color-from:#3b82f6] [--color-to:#06b6d4]',
+    },
+  },
+  defaultVariants: {
+    variant: 'default',
+  },
+})
+
+export interface BorderBeamProps
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof borderBeamVariants> {
+  asChild?: boolean
+  size?: number
+  duration?: number
+  delay?: number
+  borderWidth?: number
+  anchor?: number
+  colorFrom?: string
+  colorTo?: string
+  reverse?: boolean
+  initialOffset?: number
+}
+
+const BorderBeam = React.forwardRef<HTMLDivElement, BorderBeamProps>(
+  (
+    {
+      className,
+      variant,
+      asChild = false,
+      size = 200,
+      duration = 15,
+      delay = 0,
+      borderWidth = 1.5,
+      anchor = 90,
+      colorFrom,
+      colorTo,
+      reverse = false,
+      initialOffset = 0,
+      style,
+      ...props
+    },
+    ref,
+  ) => {
+    const Comp = asChild ? Slot : 'div'
+
+    return (
+      <Comp
+        ref={ref}
+        data-slot="border-beam"
+        style={
+          {
+            '--size': size,
+            '--duration': `${duration}s`,
+            '--anchor': `${anchor}%`,
+            '--border-width': borderWidth,
+            '--delay': `-${delay}s`,
+            '--direction': reverse ? 'reverse' : 'normal',
+            '--initial-offset': `${initialOffset}%`,
+            ...(colorFrom && { ['--color-from']: colorFrom }),
+            ...(colorTo && { ['--color-to']: colorTo }),
+            ...style,
+          } as React.CSSProperties
+        }
+        className={cn(
+          borderBeamVariants({ variant }),
+          '![mask-clip:padding-box,border-box] ![mask-composite:intersect] [mask:linear-gradient(transparent,transparent),linear-gradient(white,white)]',
+          'after:absolute after:aspect-square after:w-[calc(var(--size)*1px)] after:animate-[border-beam_var(--duration)_infinite_linear_var(--direction)] after:[animation-delay:var(--delay)] after:[background:linear-gradient(to_left,var(--color-from),var(--color-to),transparent)] after:[offset-anchor:var(--anchor)_50%] after:[offset-path:rect(0_auto_auto_0_round_calc(var(--size)*1px))]',
+          className,
+        )}
+        {...props}
+      />
+    )
+  },
+)
+BorderBeam.displayName = 'BorderBeam'
+
+export { BorderBeam, borderBeamVariants }
+```
+
+</Installation>
+
+## Preset Variations
+
+Border Beam comes packaged with high-frequency aesthetic color presets including Default sunset, Neon Glow, Cyberpunk emerald, Electric cyan, Prism Spectrum, and Retro monochrome.
+
+<ComponentPreview>
+  <BorderBeamDemoPresets />
+
+```tsx
+import { BorderBeam } from '@/components/ui/border-beam'
+
+export default function PresetDemo() {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-5">
+        <h4>Default</h4>
+        <BorderBeam variant="default" size={160} duration={10} />
+      </div>
+
+      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-5">
+        <h4>Neon Glow</h4>
+        <BorderBeam variant="glow" size={160} duration={10} />
+      </div>
+
+      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-5">
+        <h4>Cyberpunk</h4>
+        <BorderBeam variant="cyberpunk" size={160} duration={10} />
+      </div>
+
+      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-5">
+        <h4>Electric</h4>
+        <BorderBeam variant="electric" size={160} duration={10} />
+      </div>
+
+      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-5">
+        <h4>Rainbow</h4>
+        <BorderBeam variant="rainbow" size={200} duration={8} />
+      </div>
+
+      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-5">
+        <h4>Retro</h4>
+        <BorderBeam variant="retro" size={160} duration={10} />
+      </div>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Dual Opposing Orbits
+
+Layer multiple `<BorderBeam />` instances on the same container with opposing directions and delay offsets to create synchronized quantum particle orbits.
+
+<ComponentPreview>
+  <BorderBeamDemoDual />
+
+```tsx
+import { BorderBeam } from '@/components/ui/border-beam'
+import { Zap } from 'lucide-react'
+
+export default function DualBeam() {
+  return (
+    <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-border bg-card/80 p-8 shadow-xl max-w-md text-center">
+      <Zap className="h-8 w-8 text-primary mb-3" />
+      <h3 className="text-2xl font-bold">Dual Orbit Beam</h3>
+      <p className="text-xs text-muted-foreground mt-2">
+        Two beams orbiting in opposite directions.
+      </p>
+
+      {/* Primary forward beam */}
+      <BorderBeam size={220} duration={10} colorFrom="#a855f7" colorTo="#ec4899" />
+      {/* Reverse counter-orbit beam */}
+      <BorderBeam size={220} duration={10} delay={5} reverse colorFrom="#06b6d4" colorTo="#3b82f6" />
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Buttons & CTA Badges
+
+Apply Border Beam directly inside buttons, badges, or pill links to instantly draw user attention to high-conversion actions.
+
+<ComponentPreview>
+  <BorderBeamDemoButton />
+
+```tsx
+import { BorderBeam } from '@/components/ui/border-beam'
+import { ArrowRight, Sparkles } from 'lucide-react'
+
+export default function BeamButtons() {
+  return (
+    <div className="flex gap-4">
+      <button className="relative overflow-hidden rounded-full border border-border bg-foreground px-6 py-3 text-xs font-bold text-background shadow-lg flex items-center gap-2">
+        <span>Upgrade to Enterprise</span>
+        <ArrowRight className="h-3.5 w-3.5" />
+        <BorderBeam size={80} duration={6} borderWidth={2} colorFrom="#ffaa40" colorTo="#9c40ff" />
+      </button>
+
+      <button className="relative overflow-hidden rounded-xl border border-border bg-card px-5 py-2.5 text-xs font-semibold text-foreground shadow-sm flex items-center gap-2">
+        <Sparkles className="h-3.5 w-3.5 text-primary" />
+        <span>Deploy Node</span>
+        <BorderBeam variant="glow" size={70} duration={5} borderWidth={1.5} />
+      </button>
+    </div>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Spotlight Card Synergy
+
+Nest Border Beam inside `<SpotlightCard>` to combine cursor-following radial illumination with an autonomous orbiting border perimeter.
+
+<ComponentPreview>
+  <BorderBeamDemoSpotlight />
+
+```tsx
+import {
+  SpotlightCard,
+  SpotlightCardHeader,
+  SpotlightCardTitle,
+  SpotlightCardDescription,
+  SpotlightCardContent,
+} from '@/components/ui/spotlight-card'
+import { BorderBeam } from '@/components/ui/border-beam'
+
+export default function SpotlightBeamSynergy() {
+  return (
+    <SpotlightCard variant="glass" className="w-full max-w-md relative">
+      <SpotlightCardHeader>
+        <SpotlightCardTitle>Dual Interactive Core</SpotlightCardTitle>
+        <SpotlightCardDescription>
+          Hover to activate cursor spotlight while border beam loops continuously.
+        </SpotlightCardDescription>
+      </SpotlightCardHeader>
+      <SpotlightCardContent>
+        <p className="text-xs text-muted-foreground font-mono">
+          Integrated synergy between SpotlightCard and BorderBeam.
+        </p>
+      </SpotlightCardContent>
+      <BorderBeam variant="glow" size={240} duration={12} borderWidth={1.5} />
+    </SpotlightCard>
+  )
+}
+```
+
+</ComponentPreview>
+
+## Props
+
+<PropsTable>
+  <PropRow
+    prop="size"
+    type="number"
+    default="200"
+    description="The length of the beam in pixels as it travels along the container perimeter."
+  />
+  <PropRow
+    prop="duration"
+    type="number"
+    default="15"
+    description="The duration in seconds for the beam to complete a full orbit around the border."
+  />
+  <PropRow
+    prop="delay"
+    type="number"
+    default="0"
+    description="Animation delay in seconds before the beam starts orbiting."
+  />
+  <PropRow
+    prop="borderWidth"
+    type="number"
+    default="1.5"
+    description="The stroke thickness in pixels of the border mask."
+  />
+  <PropRow
+    prop="anchor"
+    type="number"
+    default="90"
+    description="The anchor position offset percentage of the beam along the path."
+  />
+  <PropRow
+    prop="colorFrom"
+    type="string"
+    default="'#ffaa40'"
+    description="Custom starting hex, RGB, or HSL color for the beam gradient."
+  />
+  <PropRow
+    prop="colorTo"
+    type="string"
+    default="'#9c40ff'"
+    description="Custom ending hex, RGB, or HSL color for the beam gradient."
+  />
+  <PropRow
+    prop="variant"
+    type="'default' | 'glow' | 'cyberpunk' | 'rainbow' | 'retro' | 'electric'"
+    default="'default'"
+    description="Pre-configured multi-stop aesthetic color theme preset."
+  />
+  <PropRow
+    prop="reverse"
+    type="boolean"
+    default="false"
+    description="Reverses the orbit direction around the border clockwise or counter-clockwise."
+  />
+  <PropRow
+    prop="asChild"
+    type="boolean"
+    default="false"
+    description="Merge props and behaviors with child element using Radix Slot."
+  />
+</PropsTable>

@@ -97,6 +97,13 @@
   --animate-shimmer: shimmer var(--shimmer-duration, 2.5s) infinite linear;
   --animate-shine: shine var(--shine-duration, 0.75s) ease-in-out;
   --animate-progress: progress var(--progress-duration, 2s) ease-in-out infinite;
+  --animate-border-beam: border-beam var(--duration, 15s) infinite linear;
+
+  @keyframes border-beam {
+    100% {
+      offset-distance: 100%;
+    }
+  }
 
   @keyframes shimmer {
     0% {
