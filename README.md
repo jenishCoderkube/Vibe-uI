@@ -17,7 +17,7 @@
 
 ---
 
-**Vibe UI** is a professional collection of **96 curated React & Next.js items** built on top of **Radix UI** primitives, **Tailwind CSS (v3 & v4)**, and **Motion**. It provides copy-and-paste components, text animations, WebGL background shaders, and full application blocks with native support for multiple design styles.
+**Vibe UI** is a professional collection of **119 curated React & Next.js items** built on top of **Radix UI** primitives, **Tailwind CSS (v3 & v4)**, and **Motion**. It provides copy-and-paste components, interactive animations, WebGL & canvas backgrounds, and full application blocks with native support for multiple design styles.
 
 > [!NOTE]
 > **How Vibe UI Works:** Vibe UI is a **copy-and-paste component system** (like shadcn/ui). Do **not** run `npm i vibe-ui` (that is an unrelated package). Instead, use the official CLI: `npx vibe-ui-kit init` and `npx vibe-ui-kit add <component>` to add components directly into your project with 100% code ownership.
@@ -28,7 +28,7 @@
 - **Tailwind v3 & v4 Dual-Compatible:** Works out of the box with modern Tailwind CSS v4 `@theme` setups as well as classic Tailwind CSS v3 `@tailwind base` configurations.
 - **Copy-Paste CLI Architecture:** Install components directly into your own codebase with automatic dependency tracking, overwrite safety, and zero vendor lock-in.
 - **Accessible & Type-Safe:** 100% WAI-ARIA compliant keyboard navigation out of the box, fully written in strict TypeScript.
-- **Production-Grade CI/CD:** Monorepo tested with 86 test files (212 unit tests), automated registry graph validation, Gitleaks secret detection, and CodeQL static security analysis.
+- **Production-Grade CI/CD:** Monorepo tested with 121 test files (332 unit tests), automated registry graph validation, Gitleaks secret detection, and CodeQL static security analysis.
 
 ---
 
