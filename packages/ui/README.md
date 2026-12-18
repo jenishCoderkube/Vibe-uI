@@ -11,13 +11,13 @@
 
 <br/>
 
-**[📖 Vibe UI Documentation](https://vibe-ui-kit.vercel.app/)** · **[🧩 94+ Components & Blocks](https://vibe-ui-kit.vercel.app/docs/components)** · **[🎨 Vibe Studio](https://vibe-ui-kit.vercel.app/studio)**
+**[📖 Vibe UI Documentation](https://vibe-ui-kit.vercel.app/)** · **[🧩 110+ Components & Blocks](https://vibe-ui-kit.vercel.app/docs/components)** · **[🎨 Vibe Studio](https://vibe-ui-kit.vercel.app/studio)**
 
 </div>
 
 ---
 
-`vibe-ui-kit` is the official package distribution of Vibe UI. It contains **94+ beautiful, highly accessible React components, WebGL background shaders, and blocks** built with **React 19**, **Radix UI**, and **Tailwind CSS v4**, featuring custom styling variants (`glass`, `glow`, `retro`, `cyberpunk`).
+`vibe-ui-kit` is the official package distribution of Vibe UI. It contains **110+ beautiful, highly accessible React components, animations, WebGL background shaders, and blocks** built with **React 19**, **Radix UI**, and **Tailwind CSS v4**, featuring custom styling variants (`glass`, `glow`, `retro`, `cyberpunk`).
 
 ## ⚙️ Installation
 
@@ -99,7 +99,7 @@ export default function Composed() {
 
 ---
 
-## 🧩 Component Library (94+ Items)
+## 🧩 Component Library (119 Registry Items)
 
 - **Forms & Inputs:** Button, Button-Group, Input, Checkbox, Switch, Textarea, Select, Combobox, Multi-Select, Radio-Group, Slider, Date-Picker, InputOTP, Uploader, Form
 - **Layout & Structure:** Card, Carousel, Tabs, Breadcrumb, Pagination, Table, Scroll-Area, Separator, Accordion, Collapsible, Layout-Shell, Sidebar

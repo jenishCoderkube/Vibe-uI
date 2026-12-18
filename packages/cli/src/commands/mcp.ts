@@ -102,7 +102,7 @@ async function fetchRegistryIndex(): Promise<RegistryIndexItem[]> {
 
 export async function handleMcpRequest(
   req: JsonRpcRequest,
-  cliVersion = '0.1.35',
+  cliVersion = '0.2.0',
 ): Promise<Record<string, any> | null> {
   const id = req.id ?? null
 

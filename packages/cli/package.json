@@ -1,7 +1,7 @@
 {
   "name": "vibe-ui-kit",
-  "version": "0.1.35",
-  "description": "The official CLI companion for Vibe UI - A premium themed React and Next.js component library featuring 94+ accessible components, WebGL shaders, and application blocks.",
+  "version": "0.2.0",
+  "description": "The official CLI companion for Vibe UI - A premium themed React and Next.js component library featuring 110+ accessible components, animations, WebGL shaders, and application blocks.",
   "license": "MIT",
   "keywords": [
     "react",
@@ -47,8 +47,8 @@
   ],
   "type": "module",
   "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch",
+    "build": "node init && tsc",
+    "dev": "node init && tsc --watch",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest"

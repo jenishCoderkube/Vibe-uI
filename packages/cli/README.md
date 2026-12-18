@@ -10,13 +10,13 @@
 <h1 align="center">✦ Vibe UI Kit ✦</h1>
 
 <p align="center">
-  <strong>The modern React & Tailwind CSS component library featuring 94+ accessible UI primitives, WebGL background shaders, and application blocks.</strong><br/>
+  <strong>The modern React & Tailwind CSS component library featuring 110+ accessible UI primitives, animations, WebGL background shaders, and application blocks.</strong><br/>
   Built with <b>React 19</b> · <b>TypeScript</b> · <b>Tailwind CSS v4</b> · <b>Radix UI</b>
 </p>
 
 <p align="center">
   <a href="https://vibe-ui-kit.vercel.app/"><b>📖 Vibe UI Documentation</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://vibe-ui-kit.vercel.app/docs/components"><b>🧩 94+ Components</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://vibe-ui-kit.vercel.app/docs/components"><b>🧩 110+ Components</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://vibe-ui-kit.vercel.app/studio"><b>🎨 Vibe Studio</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://github.com/jenishCoderkube/Vibe-uI"><b>⭐ GitHub</b></a>
 </p>
@@ -33,7 +33,7 @@ Most component libraries install into `node_modules` — you get **zero design c
 
 | Feature              | Vibe UI                                               | Traditional Libraries                    |
 | :------------------- | :---------------------------------------------------- | :--------------------------------------- |
-| **Components Count** | **94+ premium, production-ready**                     | Typically 15-20                          |
+| **Components Count** | **110+ premium, production-ready**                    | Typically 15-20                          |
 | **Install Location** | Your local `src/components/ui/` folder                | Bundled inside `node_modules/`           |
 | **Customization**    | Full control — modify and customize the code directly | Override styles with wrapper css hacks   |
 | **Bundle Size**      | Minimal — only components you add are compiled        | Heavy — loads the entire package library |
@@ -203,7 +203,7 @@ my-vibe-app/
 
 ---
 
-## 🧩 Components, Shaders & Application Blocks (94+ Items)
+## 🧩 Components, Shaders & Application Blocks (119 Items)
 
 ### 🎛️ Inputs & Controls (13)
 
